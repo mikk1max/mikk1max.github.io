@@ -1,7 +1,0 @@
-import { Onest } from "next/font/google";
-
-export const onest = Onest({
-  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
-  variable: "--font-onest",
-  display: "swap",
-});

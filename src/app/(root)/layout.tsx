@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
-import { onest } from "@/lib/fonts";
-import "@/app/globals.css";
+import "@/app/root.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={onest.variable}>
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

@@ -5,7 +5,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { langNames, langs, site, type Lang } from "@/content/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { variantHref } from "@/lib/variants";
 
 export type NavItem = { id: string; label: string };
 
@@ -68,7 +67,7 @@ function LangSwitch({ lang, label, up = false, inline = false }: { lang: Lang; l
         {langs.map((l) => (
           <li key={l}>
             <a
-              href={variantHref("b", l)}
+              href={`/${l}/`}
               lang={l}
               hrefLang={l}
               aria-current={l === lang ? "true" : undefined}

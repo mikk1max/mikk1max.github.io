@@ -10,7 +10,7 @@ import { ProjectIndex } from "./ProjectIndex";
 import { Approach, Contact, Education, Experience, Proof, Services, Tools } from "./Sections";
 import { Work } from "./Work";
 
-export function DesignB({ lang, dict }: { lang: Lang; dict: Dict }) {
+export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
   const items: NavItem[] = [
     { id: "work", label: dict.nav.work },
     { id: "projects", label: dict.projects.title },
