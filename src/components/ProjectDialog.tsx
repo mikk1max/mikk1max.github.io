@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import type { Dict } from "@/content/en";
 import { demoData, projectById } from "@/content/site";
 import { Viewer } from "./Viewer";
+import "./viewer.css";
 
 // A native <dialog>: focus is trapped, Escape closes it and the page behind is inert.
 export function ProjectDialog({ id, dict, onClose }: { id: string; dict: Dict; onClose: () => void }) {
@@ -50,9 +51,9 @@ export function ProjectDialog({ id, dict, onClose }: { id: string; dict: Dict; o
           <p className="dlg-text">{t.text}</p>
           <p className="dlg-stack">{project.stack.join(", ")}</p>
           {project.url && (
-            <a className="btn btn-primary" href={project.url} target="_blank" rel="noopener noreferrer">
+            <a className="dlg-link" href={project.url} target="_blank" rel="noopener noreferrer">
               {dict.ui.visit}
-              <span className="sr-only"> ({t.name})</span>
+              <span className="dlg-sr"> ({t.name})</span>
             </a>
           )}
         </div>
