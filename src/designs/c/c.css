@@ -1,0 +1,4 @@
+/* Design C: every selector is scoped under .dc so nothing leaks into the other designs. */
+.dc {
+  min-height: 100svh;
+}

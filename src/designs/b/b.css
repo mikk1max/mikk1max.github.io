@@ -1,0 +1,4 @@
+/* Design B: every selector is scoped under .db so nothing leaks into the other designs. */
+.db {
+  min-height: 100svh;
+}

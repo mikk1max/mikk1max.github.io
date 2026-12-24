@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { langs, site } from "@/content/site";
 import { getDict } from "@/lib/i18n";
 import { onest } from "@/lib/fonts";
-import "../globals.css";
+import { DesignSwitcher } from "@/components/DesignSwitcher";
+import { ThemeScript } from "@/components/ThemeScript";
+import type { Lang } from "@/content/site";
+import "@/app/globals.css";
 
 export function generateStaticParams() {
   return langs.map((lang) => ({ lang }));
@@ -44,17 +47,15 @@ export default async function LangLayout({
   return (
     <html lang={lang} className={onest.variable} suppressHydrationWarning>
       <head>
-        <script
-          // Applies a stored theme choice before first paint, so there is no flash.
-          dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}`,
-          }}
-        />
+        <ThemeScript />
         <noscript>
           <style>{`[style*="opacity: 0"],[style*="opacity:0"]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <DesignSwitcher lang={lang as Lang} current="a" />
+      </body>
     </html>
   );
 }
