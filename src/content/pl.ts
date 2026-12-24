@@ -28,6 +28,8 @@ const pl: Dict = {
       next: "Następny ekran",
       screens: "Ekran {n} z {total}",
       open: "Więcej ekranów",
+      pdf: "Zobacz PDF",
+      scan: "Zobacz dokument",
       close: "Zamknij podgląd",
     },
   },
@@ -173,25 +175,25 @@ const pl: Dict = {
     title: "Doświadczenie",
     items: [
       {
-        role: "Junior React Native Developer",
+        role: "React Native Developer",
         org: "Iterators Mobile",
         when: "od gru 2025",
         where: "Warszawa, hybrydowo",
-        text: "Rozwijam funkcje produkcyjnej aplikacji mobilnej w zespole agile, razem z seniorami i dbając o spójną jakość kodu.",
+        text: "Rozwijam funkcje produkcyjnej aplikacji mobilnej w zespole agile. Pracuję obok seniorów i trzymam się standardów code review oraz jakości przyjętych w zespole.",
       },
       {
         role: "React Developer, freelance",
         org: "Działalność własna",
         when: "od maj 2025",
         where: "Polska, zdalnie",
-        text: "Strony i aplikacje webowe dla klientów z różnych branż, od pierwszej rozmowy do publikacji: dwa portale administracji, strona kliniki z panelem, dwie strony B2B z USA i aplikacja mobilna.",
+        text: "Prowadzę klientów od pierwszej rozmowy do publikacji, samodzielnie. Dotąd: dwa portale administracji, strona kliniki z panelem administratora, dwie strony dla firm B2B z USA i aplikacja mobilna.",
       },
       {
         role: "Full Stack Web Developer i Team Lead",
         org: "NGO Ecological News",
         when: "lut do paź 2025",
         where: "Ukraina, zdalnie",
-        text: "Prowadziłem zespół do 10 osób przy Repair & Reuse Center, platformie gospodarki obiegu zamkniętego z publiczną aplikacją i panelem administratora.",
+        text: "Prowadziłem do 10 programistów i projektantów przy Repair & Reuse Center, platformie gospodarki obiegu zamkniętego. Odpowiadałem za architekturę backendu, frontendu, bazy i panelu administratora oraz za koordynację i dowożenie.",
       },
     ],
   },
@@ -234,42 +236,82 @@ const pl: Dict = {
     universities: {
       title: "Uczelnie",
       items: [
-        { name: "Neoversity", detail: "Magister, Computer Software Engineering", when: "2025 do 2027" },
-        { name: "Politechnika Lubelska", detail: "Inżynier, Computer Software Engineering, ocena 4,5 z 5", when: "2021 do 2025" },
-        { name: "Kijowski Instytut Lotnictwa", detail: "Rok informatyki ze specjalizacją w cyberbezpieczeństwie, przed przeprowadzką do Lublina", when: "2021 do 2022" },
+        { id: "neoversity", name: "Neoversity / WOOLF", detail: "Magister, Computer Software Engineering", when: "2025 do 2027" },
+        { id: "lut", name: "Politechnika Lubelska", detail: "Inżynier, Computer Software Engineering, ocena 4,5 z 5", when: "2021 do 2025" },
+        {
+          id: "kai",
+          name: "Kijowski Instytut Lotnictwa",
+          detail: "Cyberbezpieczeństwo, studia licencjackie w języku angielskim",
+          when: "2021 do 2022",
+          moved: "Przeniosłem się do Lublina w 2022",
+        },
       ],
     },
     certificates: {
       title: "Certyfikaty i kursy",
       items: [
-        { name: "Google AI Professional Certificate", detail: "Google", when: "wrz 2026" },
-        { name: "Angielski CEFR B2, wynik Very Good", detail: "Princeton Language Academy, 30 godzin", when: "gru 2025" },
-        { name: "Full Stack JS Developer", detail: "GoIT: HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Git", when: "maj 2025" },
-        { name: "Podstawy tworzenia stron internetowych", detail: "IT-Elit: HTML i CSS", when: "sty 2018" },
+        { id: "google-ai", name: "Google AI Professional Certificate", detail: "Google", when: "wrz 2026" },
+        { id: "princeton-b2", name: "Angielski CEFR B2, wynik Very Good", detail: "Princeton Language Academy, 30 godzin", when: "gru 2025" },
+        { id: "goit", name: "Full Stack JS Developer", detail: "GoIT: HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Git", when: "maj 2025" },
+        { id: "it-elit", name: "Podstawy tworzenia stron internetowych", detail: "IT-Elit: HTML i CSS", when: "sty 2018" },
       ],
     },
   },
-  more: {
-    title: "Języki i publikacje",
-    languages: {
-      title: "Języki",
+  languages: {
+    title: "Języki",
+    items: [
+      { name: "Polski", level: "Zawodowy" },
+      { name: "Angielski", level: "B2, egzamin w grudniu 2025" },
+      { name: "Ukraiński", level: "Ojczysty" },
+    ],
+  },
+  recognition: {
+    title: "Publikacje i nagrody",
+    publications: {
+      title: "Publikacje",
       items: [
-        { name: "Ukraiński", level: "Ojczysty" },
-        { name: "Polski", level: "Zawodowy" },
-        { name: "Angielski", level: "B2, egzamin w grudniu 2025" },
+        {
+          id: "pub-auth",
+          name: "„Authentication Technologies in Our Lives”",
+          detail: "Konferencja „Challenges of Science Today”, Narodowy Uniwersytet Lotniczy, Kijów",
+          when: "maj 2022",
+        },
       ],
     },
-    publication: {
-      title: "Publikacja",
-      name: "„Authentication Technologies in Our Lives”",
-      detail: "Konferencja „Challenges of Science Today”, Narodowy Uniwersytet Lotniczy, Kijów",
-      when: "maj 2022",
+    awards: {
+      title: "Nagrody",
+      items: [
+        { id: "award-komora", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News, za budowę strony projektu", when: "wrz 2025" },
+      ],
     },
-    award: {
-      title: "Wyróżnienie",
-      name: "Certificate of Appreciation",
-      detail: "Spilna Komora | Ecological News, za budowę strony projektu",
-      when: "wrz 2025",
+  },
+  packages: {
+    title: "Jak możemy pracować razem",
+    intro: "Wybierz punkt startowy. Dokładną wycenę podaję po krótkiej rozmowie, bo o cenie decyduje zakres.",
+    quote: "Wycena po krótkiej rozmowie",
+    ask: "Poproś o wycenę",
+    subject: "Projekt",
+    items: {
+      website: {
+        name: "Strona internetowa",
+        for: "Strony firmowe, portale i landing page",
+        points: ["Responsywne wykonanie z Twojego projektu lub mojego układu", "Dostępny, szybki kod przyjazny wyszukiwarkom", "Panel treści do samodzielnej edycji: headless WordPress lub własny admin", "Wdrożenie i czyste przekazanie"],
+      },
+      webapp: {
+        name: "Aplikacja webowa",
+        for: "Panele, narzędzia wewnętrzne i instalowalne PWA",
+        points: ["Logowanie, role i panel administratora", "Baza i API: Supabase, Node.js lub MongoDB", "Praca offline tam, gdzie ma to sens", "Wdrożenie i dokumentacja"],
+      },
+      mobile: {
+        name: "Aplikacja mobilna",
+        for: "iOS i Android z jednego kodu",
+        points: ["React Native i Expo", "Backend na Firebase lub Supabase", "Buildy wydaniowe w EAS", "Pomoc do publikacji w sklepach"],
+      },
+      team: {
+        name: "Dołączam do zespołu",
+        for: "Na część lub pełen etat, w Twoim produkcie",
+        points: ["Funkcje w Twoim kodzie React lub React Native", "Code review i rutyny agile", "Jasna komunikacja pisemna po angielsku, polsku lub ukraińsku", "Notatki przekazania do wszystkiego, czego dotknę"],
+      },
     },
   },
   contact: {

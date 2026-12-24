@@ -26,6 +26,8 @@ const en = {
       next: "Next screen",
       screens: "Screen {n} of {total}",
       open: "More screens",
+      pdf: "View PDF",
+      scan: "View document",
       close: "Close preview",
     },
   },
@@ -171,25 +173,25 @@ const en = {
     title: "Experience",
     items: [
       {
-        role: "Junior React Native Developer",
+        role: "React Native Developer",
         org: "Iterators Mobile",
         when: "Dec 2025 to now",
         where: "Warsaw, hybrid",
-        text: "Building features of a production cross-platform mobile app in an agile team, with senior developers and consistent code quality.",
+        text: "I ship features in a production cross-platform mobile app as part of an agile team. I work next to senior developers and keep to the team’s code-review and quality standards.",
       },
       {
         role: "React Developer, freelance",
         org: "Independent",
         when: "May 2025 to now",
         where: "Poland, remote",
-        text: "Websites and web apps for clients in different industries, from first call to launch: two government portals, a dental clinic site with an admin panel, two US B2B sites and a mobile app.",
+        text: "I take clients from the first call to launch, on my own. So far: two government portals, a dental clinic site with an admin panel, two sites for US B2B companies and a mobile app.",
       },
       {
         role: "Full Stack Web Developer and Team Lead",
         org: "NGO Ecological News",
         when: "Feb to Oct 2025",
         where: "Ukraine, remote",
-        text: "Led a team of up to 10 on the Repair & Reuse Center, a community platform for circular economy, with a public app and an admin dashboard.",
+        text: "Led up to 10 developers and designers on the Repair & Reuse Center, a community platform for the circular economy. I owned the architecture across backend, frontend, database and admin dashboard, plus coordination and delivery.",
       },
     ],
   },
@@ -232,42 +234,82 @@ const en = {
     universities: {
       title: "Universities",
       items: [
-        { name: "Neoversity", detail: "MSc, Computer Software Engineering", when: "2025 to 2027" },
-        { name: "Lublin University of Technology", detail: "BEng, Computer Software Engineering, grade 4.5 of 5", when: "2021 to 2025" },
-        { name: "Kyiv Aviation Institute", detail: "One year of Information Technology with a focus on cybersecurity, before moving to Lublin", when: "2021 to 2022" },
+        { id: "neoversity", name: "Neoversity / WOOLF", detail: "MSc, Computer Software Engineering", when: "2025 to 2027" },
+        { id: "lut", name: "Lublin University of Technology", detail: "BEng, Computer Software Engineering, grade 4.5 of 5", when: "2021 to 2025" },
+        {
+          id: "kai",
+          name: "Kyiv Aviation Institute",
+          detail: "Cybersecurity, a bachelor’s programme taught in English",
+          when: "2021 to 2022",
+          moved: "Transferred to Lublin in 2022",
+        },
       ],
     },
     certificates: {
       title: "Certificates and courses",
       items: [
-        { name: "Google AI Professional Certificate", detail: "Google", when: "Sep 2026" },
-        { name: "English CEFR B2, result Very Good", detail: "Princeton Language Academy, 30 hours", when: "Dec 2025" },
-        { name: "Full Stack JS Developer", detail: "GoIT: HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Git", when: "May 2025" },
-        { name: "Fundamentals of Website Development", detail: "IT-Elit: HTML and CSS", when: "Jan 2018" },
+        { id: "google-ai", name: "Google AI Professional Certificate", detail: "Google", when: "Sep 2026" },
+        { id: "princeton-b2", name: "English CEFR B2, result Very Good", detail: "Princeton Language Academy, 30 hours", when: "Dec 2025" },
+        { id: "goit", name: "Full Stack JS Developer", detail: "GoIT: HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Git", when: "May 2025" },
+        { id: "it-elit", name: "Fundamentals of Website Development", detail: "IT-Elit: HTML and CSS", when: "Jan 2018" },
       ],
     },
   },
-  more: {
-    title: "Languages and publications",
-    languages: {
-      title: "Languages",
+  languages: {
+    title: "Languages",
+    items: [
+      { name: "Polish", level: "Professional" },
+      { name: "English", level: "B2, assessed in Dec 2025" },
+      { name: "Ukrainian", level: "Native" },
+    ],
+  },
+  recognition: {
+    title: "Publications and awards",
+    publications: {
+      title: "Publications",
       items: [
-        { name: "Ukrainian", level: "Native" },
-        { name: "Polish", level: "Professional" },
-        { name: "English", level: "B2, assessed in Dec 2025" },
+        {
+          id: "pub-auth",
+          name: "“Authentication Technologies in Our Lives”",
+          detail: "Conference “Challenges of Science Today”, National Aviation University, Kyiv",
+          when: "May 2022",
+        },
       ],
     },
-    publication: {
-      title: "Publication",
-      name: "“Authentication Technologies in Our Lives”",
-      detail: "Conference “Challenges of Science Today”, National Aviation University, Kyiv",
-      when: "May 2022",
+    awards: {
+      title: "Awards",
+      items: [
+        { id: "award-komora", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News, for building the project website", when: "Sep 2025" },
+      ],
     },
-    award: {
-      title: "Recognition",
-      name: "Certificate of Appreciation",
-      detail: "Spilna Komora | Ecological News, for building the project website",
-      when: "Sep 2025",
+  },
+  packages: {
+    title: "Ways to work together",
+    intro: "Pick a starting point. The exact quote comes after a short call, because the scope decides the price.",
+    quote: "Quote after a short call",
+    ask: "Ask for a quote",
+    subject: "Project",
+    items: {
+      website: {
+        name: "Website",
+        for: "Company sites, portals and landing pages",
+        points: ["Responsive build from your design or my layout", "Accessible, fast, search-friendly markup", "A content panel your team can edit: headless WordPress or a custom admin", "Deployment and a clean handover"],
+      },
+      webapp: {
+        name: "Web app",
+        for: "Dashboards, internal tools and installable PWAs",
+        points: ["Sign-in, roles and an admin panel", "Database and API: Supabase, Node.js or MongoDB", "Offline support where it matters", "Deployment and documentation"],
+      },
+      mobile: {
+        name: "Mobile app",
+        for: "iOS and Android from one codebase",
+        points: ["React Native and Expo", "Backend with Firebase or Supabase", "Release builds with EAS", "Support through store submission"],
+      },
+      team: {
+        name: "Join your team",
+        for: "Part-time or full-time, inside your product",
+        points: ["Features in your React or React Native codebase", "Code review and agile routines", "Clear written communication in English, Polish or Ukrainian", "Handover notes for everything I touch"],
+      },
     },
   },
   contact: {

@@ -143,7 +143,7 @@ export const projects: Project[] = [
   },
   {
     id: "cv",
-    year: "2024",
+    year: "2023",
     status: "live",
     url: "https://cv-generator-mern.vercel.app/",
     stack: ["React", "Node.js", "MongoDB"],
@@ -170,9 +170,9 @@ export const heroShots = { main: "genichesk", phones: ["bilozerka", "frekwencjom
 export const demoData = ["frekwencjomat", "hourflow", "fitplan", "cv"] as const;
 
 export const stack = {
-  mobile: ["React Native", "Expo", "EAS Build"],
-  web: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "HTML5", "CSS", "PWA"],
-  state: ["Redux", "MobX", "Zustand"],
-  data: ["Node.js", "REST", "JWT", "Supabase", "Firebase", "MongoDB", "MySQL", "WordPress", "PHP", "Python"],
-  tools: ["Git", "Vite", "Webpack", "ESLint", "Prettier", "Vercel", "Netlify", "VS Code", "WebStorm"],
+  mobile: ["React Native", "Expo", "Expo Router", "EAS Build"],
+  web: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "HTML5", "CSS", "PWA", "Headless WordPress", "Responsive design"],
+  state: ["Redux Toolkit", "MobX", "Zustand", "TanStack Query", "Formik"],
+  data: ["Node.js", "REST", "Swagger / OpenAPI", "JWT", "Supabase", "Firebase", "MongoDB", "MySQL", "SQL", "WordPress", "PHP", "Python"],
+  tools: ["Git", "Vite", "Webpack", "ESLint", "Prettier", "Figma handoff", "Vercel", "Netlify", "VS Code", "WebStorm"],
 } as const;
