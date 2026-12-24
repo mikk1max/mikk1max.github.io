@@ -1,0 +1,116 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { Dict } from "@/content/en";
+import { projectById } from "@/content/site";
+import { shots } from "@/content/shots";
+import { DeviceShowcase } from "@/components/DeviceShowcase";
+
+// A native <dialog>: focus is trapped, Escape closes it and the page behind is inert.
+// The screens of the project can be paged with the arrows, the buttons or the dots.
+export function ProjectDialog({ id, dict, onClose }: { id: string; dict: Dict; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const project = projectById(id);
+  const t = dict.projects.items[id as keyof typeof dict.projects.items];
+  const total = shots[id].screens;
+  const [screen, setScreen] = useState(1);
+  const labels = dict.ui.viewer;
+  const counter = labels.screens.replace("{n}", String(screen)).replace("{total}", String(total));
+
+  useEffect(() => {
+    const el = ref.current;
+    if (el && !el.open) el.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
+
+  const go = (to: number) => setScreen(((to - 1 + total) % total) + 1);
+
+  return (
+    <dialog
+      ref={ref}
+      className="db-dlg"
+      aria-labelledby="dlg-title"
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === ref.current) ref.current?.close();
+      }}
+      onKeyDown={(e) => {
+        if ((e.target as HTMLElement).closest('[role="slider"]')) return;
+        if (e.key === "ArrowRight" || e.key === "PageDown") {
+          e.preventDefault();
+          go(screen + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          go(screen - 1);
+        }
+      }}
+    >
+      <div className="db-dlg-body">
+        <header className="db-dlg-head">
+          <div>
+            <p className="db-dlg-meta">
+              {project.year} · {t.role}
+            </p>
+            <h3 id="dlg-title" className="db-dlg-title">
+              {t.name}
+            </h3>
+          </div>
+          <button type="button" className="db-dlg-close" onClick={() => ref.current?.close()} aria-label={labels.close}>
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+
+        <div className="db-dlg-stage">
+          <DeviceShowcase id={id} screen={screen} alt={`${t.name}, ${counter}`} labels={labels} priority />
+          {total > 1 ? (
+            <>
+              <button type="button" className="db-dlg-arrow is-prev" onClick={() => go(screen - 1)} aria-label={labels.prev}>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" aria-hidden="true">
+                  <path d="M15 5l-7 7 7 7" />
+                </svg>
+              </button>
+              <button type="button" className="db-dlg-arrow is-next" onClick={() => go(screen + 1)} aria-label={labels.next}>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </>
+          ) : null}
+        </div>
+
+        {total > 1 ? (
+          <div className="db-dlg-pager">
+            <p className="db-dlg-count" aria-live="polite">
+              {counter}
+            </p>
+            <div className="db-dlg-dots">
+              {Array.from({ length: total }, (_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={labels.screens.replace("{n}", String(i + 1)).replace("{total}", String(total))}
+                  aria-current={i + 1 === screen ? "true" : undefined}
+                  onClick={() => setScreen(i + 1)}
+                />
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        <div className="db-dlg-foot">
+          <p className="db-dlg-text">{t.text}</p>
+          <p className="db-dlg-stack">{project.stack.join(", ")}</p>
+          {project.url ? (
+            <a className="db-btn" href={project.url} target="_blank" rel="noopener noreferrer">
+              {dict.ui.visit}
+              <span className="db-sr"> ({t.name})</span>
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </dialog>
+  );
+}

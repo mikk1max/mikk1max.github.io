@@ -114,25 +114,71 @@ export function Proof({ dict }: { dict: Dict }) {
   );
 }
 
-export function Education({ dict }: { dict: Dict }) {
+type Entry = { name: string; detail: string; when: string };
+
+function EntryList({ title, items, id }: { title: string; items: readonly Entry[]; id: string }) {
   return (
-    <section id="education" className="db-section" aria-labelledby="education-title">
-      <SectionHead id="education" title={dict.education.title} />
-      <ul className="db-rows">
-        {dict.education.items.map((e) => (
+    <div className="db-edu-block">
+      <h3 className="db-h3 db-edu-sub" id={id}>
+        {title}
+      </h3>
+      <ul className="db-rows" aria-labelledby={id}>
+        {items.map((e) => (
           <li key={e.name + e.when} className="db-row-grid db-edu">
             <Rule />
             <p className="db-edu-when">{e.when}</p>
-            <h3 className="db-h3">{e.name}</h3>
+            <h4 className="db-edu-name">{e.name}</h4>
             <p className="db-edu-detail">{e.detail}</p>
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+export function Education({ dict }: { dict: Dict }) {
+  const e = dict.education;
+  return (
+    <section id="education" className="db-section" aria-labelledby="education-title">
+      <SectionHead id="education" title={e.title} />
+      <EntryList id="edu-uni" title={e.universities.title} items={e.universities.items} />
+      <EntryList id="edu-cert" title={e.certificates.title} items={e.certificates.items} />
       <Rule />
-      <div className="db-edu-foot">
-        <p>{dict.education.languages}</p>
-        <p>{dict.education.publication}</p>
+    </section>
+  );
+}
+
+export function More({ dict }: { dict: Dict }) {
+  const m = dict.more;
+  return (
+    <section id="languages" className="db-section" aria-labelledby="languages-title">
+      <SectionHead id="languages" title={m.title} />
+      <div className="db-edu-block">
+        <h3 className="db-h3 db-edu-sub" id="more-lang">
+          {m.languages.title}
+        </h3>
+        <ul className="db-langs" aria-labelledby="more-lang">
+          {m.languages.items.map((l) => (
+            <li key={l.name}>
+              <Rule />
+              <p className="db-lang-name">{l.name}</p>
+              <p className="db-lang-level">{l.level}</p>
+            </li>
+          ))}
+        </ul>
       </div>
+      <div className="db-edu-block db-pubs">
+        {[m.publication, m.award].map((x) => (
+          <article key={x.title} className="db-pub">
+            <Rule />
+            <h3 className="db-h3 db-edu-sub">{x.title}</h3>
+            <p className="db-pub-name">{x.name}</p>
+            <p className="db-edu-detail">{x.detail}</p>
+            <p className="db-edu-when">{x.when}</p>
+          </article>
+        ))}
+      </div>
+      <Rule />
     </section>
   );
 }

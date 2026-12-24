@@ -19,16 +19,13 @@ const en = {
     screenNote: "Screenshots of the live site",
     demoNote: "Screenshots of the live app with demo data",
     viewer: {
-      device: "Device",
-      theme: "Preview theme",
-      desktop: "Desktop",
-      tablet: "Tablet",
-      phone: "Phone",
+      compare: "Compare light and dark",
       light: "Light",
       dark: "Dark",
-      note: "Only this preview changes, not the site.",
-      noDark: "This one has no dark mode.",
-      open: "View screens",
+      prev: "Previous screen",
+      next: "Next screen",
+      screens: "Screen {n} of {total}",
+      open: "More screens",
       close: "Close preview",
     },
   },
@@ -55,7 +52,7 @@ const en = {
   },
   work: {
     title: "Selected work",
-    intro: "Five projects you can open and test. On each one, switch device and theme to see how it holds up.",
+    intro: "Some projects you can open and test. Where a product has a dark mode, drag the slider to compare both themes.",
     items: {
       genichesk: {
         name: "Henichesk District State Administration",
@@ -83,13 +80,13 @@ const en = {
       },
       fitplan: {
         name: "FitPlan",
-        kicker: "Gym plan app, in development, 2026",
+        kicker: "Gym plan app, 2026",
         body: "A training plan built from your profile, with the next workout always in front and an illustration for every exercise. It installs as an app, works offline and syncs through Supabase.",
         role: "Own product",
       },
       vitadent: {
         name: "Vitadent",
-        kicker: "Dental clinic website, in development, 2025–26",
+        kicker: "Dental clinic website, 2025–26",
         body: "A website for a dental clinic in Warsaw with an admin panel, so the clinic team can edit prices, the gallery and notices itself. The preview is public while the launch is prepared.",
         role: "Sole developer",
       },
@@ -231,16 +228,47 @@ const en = {
     ],
   },
   education: {
-    title: "Education and certificates",
-    items: [
-      { name: "Neoversity", detail: "MSc, Computer Software Engineering", when: "2025 to 2027" },
-      { name: "Lublin University of Technology", detail: "BEng, Computer Software Engineering, grade 4.5 of 5", when: "2021 to 2025" },
-      { name: "GoIT", detail: "Full Stack JS Developer certificate", when: "2024 to 2025" },
-      { name: "Google", detail: "AI Professional Certificate", when: "Sep 2026" },
-      { name: "Princeton Language Academy", detail: "English CEFR B2, result Very Good", when: "Dec 2025" },
-    ],
-    languages: "Languages: Ukrainian (native), Polish (professional), English (B2).",
-    publication: "Published: “Authentication Technologies in Our Lives”, POLIT conference, 2022.",
+    title: "Education",
+    universities: {
+      title: "Universities",
+      items: [
+        { name: "Neoversity", detail: "MSc, Computer Software Engineering", when: "2025 to 2027" },
+        { name: "Lublin University of Technology", detail: "BEng, Computer Software Engineering, grade 4.5 of 5", when: "2021 to 2025" },
+        { name: "Kyiv Aviation Institute", detail: "One year of Information Technology with a focus on cybersecurity, before moving to Lublin", when: "2021 to 2022" },
+      ],
+    },
+    certificates: {
+      title: "Certificates and courses",
+      items: [
+        { name: "Google AI Professional Certificate", detail: "Google", when: "Sep 2026" },
+        { name: "English CEFR B2, result Very Good", detail: "Princeton Language Academy, 30 hours", when: "Dec 2025" },
+        { name: "Full Stack JS Developer", detail: "GoIT: HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Git", when: "May 2025" },
+        { name: "Fundamentals of Website Development", detail: "IT-Elit: HTML and CSS", when: "Jan 2018" },
+      ],
+    },
+  },
+  more: {
+    title: "Languages and publications",
+    languages: {
+      title: "Languages",
+      items: [
+        { name: "Ukrainian", level: "Native" },
+        { name: "Polish", level: "Professional" },
+        { name: "English", level: "B2, assessed in Dec 2025" },
+      ],
+    },
+    publication: {
+      title: "Publication",
+      name: "“Authentication Technologies in Our Lives”",
+      detail: "Conference “Challenges of Science Today”, National Aviation University, Kyiv",
+      when: "May 2022",
+    },
+    award: {
+      title: "Recognition",
+      name: "Certificate of Appreciation",
+      detail: "Spilna Komora | Ecological News, for building the project website",
+      when: "Sep 2025",
+    },
   },
   contact: {
     title: "Let’s build something people use.",

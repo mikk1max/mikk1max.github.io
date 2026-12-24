@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { projects, type Project } from "@/content/site";
 import { shots, shotSrc } from "@/content/shots";
-import { ProjectDialog } from "@/components/ProjectDialog";
+import { ProjectDialog } from "./ProjectDialog";
 import { useMedia } from "./hooks";
 import { Rule, SectionHead } from "./primitives";
 
