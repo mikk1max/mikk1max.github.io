@@ -21,16 +21,13 @@ const pl: Dict = {
     screenNote: "Zrzuty ekranu działającej strony",
     demoNote: "Zrzuty ekranu działającej aplikacji z danymi demo",
     viewer: {
-      device: "Urządzenie",
-      theme: "Motyw podglądu",
-      desktop: "Komputer",
-      tablet: "Tablet",
-      phone: "Telefon",
+      compare: "Porównaj jasny i ciemny motyw",
       light: "Jasny",
       dark: "Ciemny",
-      note: "Zmienia się tylko ten podgląd, nie strona.",
-      noDark: "Ten projekt nie ma trybu ciemnego.",
-      open: "Zobacz ekrany",
+      prev: "Poprzedni ekran",
+      next: "Następny ekran",
+      screens: "Ekran {n} z {total}",
+      open: "Więcej ekranów",
       close: "Zamknij podgląd",
     },
   },
@@ -57,7 +54,7 @@ const pl: Dict = {
   },
   work: {
     title: "Wybrane prace",
-    intro: "Pięć projektów, które możesz otworzyć i sprawdzić. Przy każdym przełącz urządzenie i motyw, żeby zobaczyć, jak się sprawdza.",
+    intro: "Kilka projektów, które możesz otworzyć i sprawdzić. Tam, gdzie produkt ma tryb ciemny, przesuń suwak, żeby porównać oba motywy.",
     items: {
       genichesk: {
         name: "Heniczeska Rejonowa Administracja Państwowa",
@@ -85,13 +82,13 @@ const pl: Dict = {
       },
       fitplan: {
         name: "FitPlan",
-        kicker: "Aplikacja z planem treningowym, w budowie, 2026",
+        kicker: "Aplikacja z planem treningowym, 2026",
         body: "Plan treningowy z twojego profilu: następny trening zawsze na wierzchu i rysunek do każdego ćwiczenia. Instaluje się jak aplikacja, działa offline i synchronizuje się przez Supabase.",
         role: "Własny produkt",
       },
       vitadent: {
         name: "Vitadent",
-        kicker: "Strona kliniki stomatologicznej, w budowie, 2025–26",
+        kicker: "Strona kliniki stomatologicznej, 2025–26",
         body: "Strona warszawskiej kliniki stomatologicznej z panelem administracyjnym, dzięki któremu zespół kliniki sam edytuje cennik, galerię i komunikaty. Podgląd jest publiczny, a start jest w przygotowaniu.",
         role: "Jedyny programista",
       },
@@ -233,16 +230,47 @@ const pl: Dict = {
     ],
   },
   education: {
-    title: "Edukacja i certyfikaty",
-    items: [
-      { name: "Neoversity", detail: "Magister, Computer Software Engineering", when: "2025 do 2027" },
-      { name: "Politechnika Lubelska", detail: "Inżynier, Computer Software Engineering, ocena 4,5 z 5", when: "2021 do 2025" },
-      { name: "GoIT", detail: "Certyfikat Full Stack JS Developer", when: "2024 do 2025" },
-      { name: "Google", detail: "AI Professional Certificate", when: "wrz 2026" },
-      { name: "Princeton Language Academy", detail: "Angielski CEFR B2, wynik Very Good", when: "gru 2025" },
-    ],
-    languages: "Języki: ukraiński (ojczysty), polski (zawodowy), angielski (B2).",
-    publication: "Publikacja: „Authentication Technologies in Our Lives”, konferencja POLIT, 2022.",
+    title: "Edukacja",
+    universities: {
+      title: "Uczelnie",
+      items: [
+        { name: "Neoversity", detail: "Magister, Computer Software Engineering", when: "2025 do 2027" },
+        { name: "Politechnika Lubelska", detail: "Inżynier, Computer Software Engineering, ocena 4,5 z 5", when: "2021 do 2025" },
+        { name: "Kijowski Instytut Lotnictwa", detail: "Rok informatyki ze specjalizacją w cyberbezpieczeństwie, przed przeprowadzką do Lublina", when: "2021 do 2022" },
+      ],
+    },
+    certificates: {
+      title: "Certyfikaty i kursy",
+      items: [
+        { name: "Google AI Professional Certificate", detail: "Google", when: "wrz 2026" },
+        { name: "Angielski CEFR B2, wynik Very Good", detail: "Princeton Language Academy, 30 godzin", when: "gru 2025" },
+        { name: "Full Stack JS Developer", detail: "GoIT: HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Git", when: "maj 2025" },
+        { name: "Podstawy tworzenia stron internetowych", detail: "IT-Elit: HTML i CSS", when: "sty 2018" },
+      ],
+    },
+  },
+  more: {
+    title: "Języki i publikacje",
+    languages: {
+      title: "Języki",
+      items: [
+        { name: "Ukraiński", level: "Ojczysty" },
+        { name: "Polski", level: "Zawodowy" },
+        { name: "Angielski", level: "B2, egzamin w grudniu 2025" },
+      ],
+    },
+    publication: {
+      title: "Publikacja",
+      name: "„Authentication Technologies in Our Lives”",
+      detail: "Konferencja „Challenges of Science Today”, Narodowy Uniwersytet Lotniczy, Kijów",
+      when: "maj 2022",
+    },
+    award: {
+      title: "Wyróżnienie",
+      name: "Certificate of Appreciation",
+      detail: "Spilna Komora | Ecological News, za budowę strony projektu",
+      when: "wrz 2025",
+    },
   },
   contact: {
     title: "Zbudujmy coś, z czego ludzie korzystają.",

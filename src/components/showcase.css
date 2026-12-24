@@ -1,0 +1,220 @@
+/* A laptop, a tablet and a phone with the same screen of one project.
+   Everything is sized in container units so the cluster scales as one object. */
+.sc,
+.dlg {
+  --sc-accent: var(--accent, #ff4b1f);
+  --sc-ink: var(--ink, #0e0e0f);
+  --sc-paper: var(--paper, #ecece8);
+  --sc-line: var(--line, rgb(14 14 15 / 0.2));
+  --sc-muted: var(--muted, #55555a);
+}
+.sc {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sc.is-compare {
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+.sc-layers {
+  position: relative;
+  aspect-ratio: 100 / 56;
+}
+.sc-cluster {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sc-light {
+  background: radial-gradient(120% 90% at 30% 10%, #f4f4f1, #deded9);
+}
+.sc-dark {
+  background: radial-gradient(120% 90% at 30% 10%, #26262b, #0d0d10);
+}
+.sc-darkside {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--split, 50%));
+}
+
+/* devices */
+.sc-mac {
+  position: absolute;
+  left: 4cqw;
+  top: 4.5cqw;
+  width: 72cqw;
+  filter: drop-shadow(0 2.2cqw 2.6cqw rgb(0 0 0 / 0.28));
+}
+.sc-lid {
+  position: relative;
+  padding: 1cqw 1cqw 1.3cqw;
+  border-radius: 1.5cqw 1.5cqw 0.3cqw 0.3cqw;
+  background: #0b0b0d;
+  box-shadow: inset 0 0 0 0.12cqw #44444a;
+}
+.sc-lid::before {
+  content: "";
+  position: absolute;
+  top: 0.4cqw;
+  left: 50%;
+  width: 0.55cqw;
+  height: 0.55cqw;
+  margin-left: -0.28cqw;
+  border-radius: 50%;
+  background: #1c1d24;
+  box-shadow: inset 0 0 0 0.1cqw #34353d;
+}
+.sc-base {
+  position: relative;
+  height: 1.5cqw;
+  margin: 0 -3.4cqw;
+  border-radius: 0 0 2.6cqw 2.6cqw / 0 0 1.4cqw 1.4cqw;
+  background: linear-gradient(#d9dade 0%, #b4b6bc 60%, #9ea0a7 100%);
+  box-shadow: inset 0 0.12cqw 0 #f4f4f6;
+}
+.sc-base::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 11cqw;
+  height: 0.55cqw;
+  transform: translateX(-50%);
+  border-radius: 0 0 0.8cqw 0.8cqw;
+  background: linear-gradient(#8e9097, #b9bbc1);
+}
+.sc-ipad {
+  position: absolute;
+  left: 62cqw;
+  bottom: 4cqw;
+  width: 22cqw;
+  padding: 0.85cqw;
+  border-radius: 2.2cqw;
+  background: #0b0b0d;
+  box-shadow:
+    inset 0 0 0 0.12cqw #44444a,
+    0 2.2cqw 2.6cqw rgb(0 0 0 / 0.32);
+}
+.sc-iphone {
+  position: absolute;
+  left: 84cqw;
+  bottom: 2.2cqw;
+  width: 12.6cqw;
+  padding: 0.6cqw;
+  border-radius: 2.4cqw;
+  background: #0b0b0d;
+  box-shadow:
+    inset 0 0 0 0.12cqw #4d4d54,
+    0 2cqw 2.4cqw rgb(0 0 0 / 0.36);
+}
+.sc-iphone::after {
+  content: "";
+  position: absolute;
+  top: 1.15cqw;
+  left: 50%;
+  width: 3.4cqw;
+  height: 0.95cqw;
+  transform: translateX(-50%);
+  border-radius: 1cqw;
+  background: #000;
+  z-index: 2;
+}
+.sc-screen {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+.sc-lid .sc-screen {
+  border-radius: 0.35cqw;
+}
+.sc-ipad .sc-screen {
+  border-radius: 1.5cqw;
+}
+.sc-iphone .sc-screen {
+  border-radius: 1.9cqw;
+}
+.sc-screen img {
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* light | dark divider */
+.sc-tag {
+  position: absolute;
+  top: 1.2cqw;
+  z-index: 3;
+  padding: 0.35em 0.8em;
+  border-radius: 999px;
+  font: 600 max(0.72rem, 1.5cqw) / 1.2 var(--font-text, system-ui, sans-serif);
+  pointer-events: none;
+}
+.sc-tag-l {
+  left: 1.2cqw;
+  background: #0e0e0f;
+  color: #f3f3ef;
+}
+.sc-tag-r {
+  right: 1.2cqw;
+  background: #f3f3ef;
+  color: #0e0e0f;
+}
+.sc-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 50%);
+  z-index: 4;
+  width: 3rem;
+  margin-left: -1.5rem;
+  display: grid;
+  place-items: center;
+  cursor: ew-resize;
+  touch-action: none;
+  outline: none;
+}
+.sc-handle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--sc-accent);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.55);
+}
+.sc-knob {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--sc-accent);
+  color: #fff;
+  box-shadow:
+    0 0.5rem 1.25rem rgb(0 0 0 / 0.35),
+    0 0 0 2px rgb(255 255 255 / 0.9);
+  transition: transform 0.2s var(--ease, ease);
+}
+.sc-handle:hover .sc-knob {
+  transform: scale(1.06);
+}
+.sc-handle:active .sc-knob {
+  transform: scale(0.95);
+}
+.sc-handle:focus-visible .sc-knob {
+  outline: 3px solid var(--sc-ink);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-knob {
+    transition: none;
+  }
+}

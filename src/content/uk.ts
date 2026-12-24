@@ -21,16 +21,13 @@ const uk: Dict = {
     screenNote: "Знімки екрана чинного сайту",
     demoNote: "Знімки екрана чинного застосунку з демо-даними",
     viewer: {
-      device: "Пристрій",
-      theme: "Тема перегляду",
-      desktop: "Комп'ютер",
-      tablet: "Планшет",
-      phone: "Телефон",
+      compare: "Порівняти світлу й темну теми",
       light: "Світла",
       dark: "Темна",
-      note: "Змінюється лише цей перегляд, не сайт.",
-      noDark: "Цей проєкт не має темного режиму.",
-      open: "Дивитися екрани",
+      prev: "Попередній екран",
+      next: "Наступний екран",
+      screens: "Екран {n} із {total}",
+      open: "Більше екранів",
       close: "Закрити перегляд",
     },
   },
@@ -57,7 +54,7 @@ const uk: Dict = {
   },
   work: {
     title: "Вибрані роботи",
-    intro: "П'ять проєктів, які можна відкрити й перевірити. У кожному перемикайте пристрій і тему, щоб побачити, як він виглядає.",
+    intro: "Кілька проєктів, які можна відкрити й перевірити. Якщо в продукту є темний режим, посуньте повзунок, щоб порівняти обидві теми.",
     items: {
       genichesk: {
         name: "Генічеська районна державна адміністрація",
@@ -85,13 +82,13 @@ const uk: Dict = {
       },
       fitplan: {
         name: "FitPlan",
-        kicker: "Застосунок із планом тренувань, у розробці, 2026",
+        kicker: "Застосунок із планом тренувань, 2026",
         body: "План тренувань за вашим профілем: наступне тренування завжди на видноті, до кожної вправи є малюнок. Встановлюється як застосунок, працює офлайн і синхронізується через Supabase.",
         role: "Власний продукт",
       },
       vitadent: {
         name: "Vitadent",
-        kicker: "Сайт стоматологічної клініки, у розробці, 2025–26",
+        kicker: "Сайт стоматологічної клініки, 2025–26",
         body: "Сайт стоматологічної клініки у Варшаві з панеллю адміністратора, у якій команда клініки сама редагує прайс, галерею й оголошення. Перегляд публічний, поки готується запуск.",
         role: "Єдиний розробник",
       },
@@ -233,16 +230,47 @@ const uk: Dict = {
     ],
   },
   education: {
-    title: "Освіта і сертифікати",
-    items: [
-      { name: "Neoversity", detail: "Магістр, Computer Software Engineering", when: "2025 до 2027" },
-      { name: "Люблінська політехніка", detail: "Бакалавр-інженер, Computer Software Engineering, оцінка 4,5 з 5", when: "2021 до 2025" },
-      { name: "GoIT", detail: "Сертифікат Full Stack JS Developer", when: "2024 до 2025" },
-      { name: "Google", detail: "AI Professional Certificate", when: "вер. 2026" },
-      { name: "Princeton Language Academy", detail: "Англійська CEFR B2, результат Very Good", when: "груд. 2025" },
-    ],
-    languages: "Мови: українська (рідна), польська (професійна), англійська (B2).",
-    publication: "Публікація: «Authentication Technologies in Our Lives», конференція POLIT, 2022.",
+    title: "Освіта",
+    universities: {
+      title: "Університети",
+      items: [
+        { name: "Neoversity", detail: "Магістр, Computer Software Engineering", when: "2025 до 2027" },
+        { name: "Люблінська політехніка", detail: "Бакалавр-інженер, Computer Software Engineering, оцінка 4,5 з 5", when: "2021 до 2025" },
+        { name: "Київський авіаційний інститут", detail: "Рік інформаційних технологій зі спеціалізацією з кібербезпеки, перед переїздом до Любліна", when: "2021 до 2022" },
+      ],
+    },
+    certificates: {
+      title: "Сертифікати й курси",
+      items: [
+        { name: "Google AI Professional Certificate", detail: "Google", when: "вер. 2026" },
+        { name: "Англійська CEFR B2, результат Very Good", detail: "Princeton Language Academy, 30 годин", when: "груд. 2025" },
+        { name: "Full Stack JS Developer", detail: "GoIT: HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Git", when: "трав. 2025" },
+        { name: "Основи створення вебсайтів", detail: "IT-Elit: HTML і CSS", when: "січ. 2018" },
+      ],
+    },
+  },
+  more: {
+    title: "Мови та публікації",
+    languages: {
+      title: "Мови",
+      items: [
+        { name: "Українська", level: "Рідна" },
+        { name: "Польська", level: "Професійна" },
+        { name: "Англійська", level: "B2, оцінювання в грудні 2025" },
+      ],
+    },
+    publication: {
+      title: "Публікація",
+      name: "«Authentication Technologies in Our Lives»",
+      detail: "Конференція «Challenges of Science Today», Національний авіаційний університет, Київ",
+      when: "трав. 2022",
+    },
+    award: {
+      title: "Відзнака",
+      name: "Certificate of Appreciation",
+      detail: "Spilna Komora | Ecological News, за створення сайту проєкту",
+      when: "вер. 2025",
+    },
   },
   contact: {
     title: "Створімо те, чим користуються люди.",
