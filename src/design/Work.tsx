@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Dict } from "@/content/en";
 import { flagship, projectById, type FlagshipId } from "@/content/site";
 import { DeviceShowcase } from "@/components/DeviceShowcase";
@@ -16,7 +16,7 @@ import { SectionHead } from "./primitives";
 const SLIDE = { type: "spring", stiffness: 110, damping: 22, mass: 0.9 } as const;
 const HYSTERESIS = 0.035; // share of the pinned scroll a visitor must pass before the next project takes over
 
-export function Work({ dict }: { dict: Dict }) {
+function WorkPinned({ dict, onOpen }: { dict: Dict; onOpen: (id: string, el: HTMLElement) => void }) {
   const n = flagship.length;
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -26,8 +26,6 @@ export function Work({ dict }: { dict: Dict }) {
   const indexRef = useRef(0);
   const x = useMotionValue(0);
   const line = useMotionValue((1 / n) * 1);
-  const [open, setOpen] = useState<string | null>(null);
-  const opener = useRef<HTMLElement | null>(null);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
@@ -68,8 +66,7 @@ export function Work({ dict }: { dict: Dict }) {
   const xPct = useTransform(x, (v) => `${v}%`);
 
   return (
-    <section id="work" className="db-section" aria-labelledby="work-title">
-      <SectionHead id="work" title={dict.work.title} intro={dict.work.intro} />
+    <>
       <div ref={ref} className={`db-pin${pinned ? " is-pinned" : ""}`} style={{ ["--n" as string]: n }}>
         <div className="db-pin-frame">
           <div className="db-pin-bar" aria-hidden="true">
@@ -85,26 +82,13 @@ export function Work({ dict }: { dict: Dict }) {
                 dict={dict}
                 priority={idx === 0}
                 onFocus={() => focusPanel(idx)}
-                onMore={(el) => {
-                  opener.current = el;
-                  setOpen(id);
-                }}
+                onMore={(el) => onOpen(id, el)}
               />
             ))}
           </motion.ul>
         </div>
       </div>
-      {open ? (
-        <ProjectDialog
-          id={open}
-          dict={dict}
-          onClose={() => {
-            setOpen(null);
-            opener.current?.focus();
-          }}
-        />
-      ) : null}
-    </section>
+    </>
   );
 }
 
@@ -142,5 +126,173 @@ function Panel({ id, dict, priority, onFocus, onMore }: { id: FlagshipId; dict: 
         <DeviceShowcase id={id} alt={t.name} labels={dict.ui.viewer} priority={priority} />
       </div>
     </li>
+  );
+}
+
+function WorkStage({ dict, onOpen }: { dict: Dict; onOpen: (id: string, el: HTMLElement) => void }) {
+  const [i, setI] = useState(0);
+  const id = flagship[i];
+  const t = dict.work.items[id];
+  const p = projectById(id);
+  const more = shots[id].screens > 1;
+  return (
+    <div className="db-stage">
+      <ul className="db-stage-list" role="tablist" aria-label={dict.work.title} aria-orientation="vertical">
+        {flagship.map((f, k) => (
+          <li key={f} role="presentation">
+            <button
+              type="button"
+              role="tab"
+              id={`stage-tab-${f}`}
+              aria-selected={k === i}
+              aria-controls="stage-panel"
+              tabIndex={k === i ? 0 : -1}
+              className={`db-stage-tab${k === i ? " is-on" : ""}`}
+              onClick={() => setI(k)}
+              onKeyDown={(e) => {
+                const d = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+                if (!d) return;
+                e.preventDefault();
+                const n = (k + d + flagship.length) % flagship.length;
+                setI(n);
+                document.getElementById(`stage-tab-${flagship[n]}`)?.focus();
+              }}
+            >
+              <span className="db-stage-name">{dict.work.items[f].name}</span>
+              <span className="db-stage-kick">{dict.work.items[f].kicker}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="db-stage-main" role="tabpanel" id="stage-panel" aria-labelledby={`stage-tab-${id}`}>
+        <motion.div key={id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}>
+          <DeviceShowcase id={id} alt={t.name} labels={dict.ui.viewer} priority />
+          <div className="db-stage-text">
+            <p className="db-panel-body">{t.body}</p>
+            <p className="db-panel-meta">
+              <span>{t.role}</span>
+              <span>{p.stack.join(", ")}</span>
+              {p.status === "building" ? <span className="db-tag">{dict.ui.soon}</span> : null}
+            </p>
+            <div className="db-panel-actions">
+              {p.url ? (
+                <a className="db-link" href={p.url} target="_blank" rel="noopener noreferrer">
+                  {dict.ui.visit}
+                  <span className="db-sr"> ({t.name})</span>
+                </a>
+              ) : null}
+              {more ? (
+                <button type="button" className="db-panel-more" onClick={(e) => onOpen(id, e.currentTarget)}>
+                  {dict.ui.viewer.open}
+                  <span className="db-sr"> ({t.name})</span>
+                </button>
+              ) : null}
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+function WorkStack({ dict, onOpen }: { dict: Dict; onOpen: (id: string, el: HTMLElement) => void }) {
+  return (
+    <ul className="db-track db-stack">
+      {flagship.map((id, k) => (
+        <Panel key={id} id={id} dict={dict} priority={k === 0} onFocus={() => {}} onMore={(el) => onOpen(id, el)} />
+      ))}
+    </ul>
+  );
+}
+
+function WorkRail({ dict, onOpen }: { dict: Dict; onOpen: (id: string, el: HTMLElement) => void }) {
+  const ref = useRef<HTMLUListElement>(null);
+  const go = (d: number) => {
+    const el = ref.current;
+    if (!el) return;
+    el.scrollBy({ left: d * el.clientWidth * 0.92, behavior: "smooth" });
+  };
+  return (
+    <div className="db-car-wrap">
+      <ul className="db-track db-car" ref={ref} tabIndex={0} aria-label={dict.work.title}>
+        {flagship.map((id, k) => (
+          <Panel key={id} id={id} dict={dict} priority={k === 0} onFocus={() => {}} onMore={(el) => onOpen(id, el)} />
+        ))}
+      </ul>
+      <div className="db-car-ctl">
+        <button type="button" onClick={() => go(-1)} aria-label={dict.ui.viewer.prev}>
+          ←
+        </button>
+        <button type="button" onClick={() => go(1)} aria-label={dict.ui.viewer.next}>
+          →
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// TEMPORARY: four layouts of the same section to compare. The choice lives in the address (?work=).
+const VARIANTS = [
+  { id: "pinned", label: "Pinned", hint: "scroll moves the gallery" },
+  { id: "stage", label: "Stage", hint: "a list, one big view" },
+  { id: "stack", label: "Stack", hint: "all projects one under another" },
+  { id: "rail", label: "Rail", hint: "swipe sideways" },
+] as const;
+type Variant = (typeof VARIANTS)[number]["id"];
+
+const listeners = new Set<() => void>();
+const readVariant = (): Variant => {
+  const v = new URLSearchParams(window.location.search).get("work");
+  return VARIANTS.some((x) => x.id === v) ? (v as Variant) : "pinned";
+};
+const subscribe = (cb: () => void) => {
+  listeners.add(cb);
+  window.addEventListener("popstate", cb);
+  return () => {
+    listeners.delete(cb);
+    window.removeEventListener("popstate", cb);
+  };
+};
+
+export function Work({ dict }: { dict: Dict }) {
+  const variant = useSyncExternalStore(subscribe, readVariant, () => "pinned" as Variant);
+  const [open, setOpen] = useState<string | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const onOpen = (id: string, el: HTMLElement) => {
+    opener.current = el;
+    setOpen(id);
+  };
+  const pick = (v: Variant) => {
+    const u = new URL(window.location.href);
+    u.searchParams.set("work", v);
+    window.history.replaceState(null, "", u);
+    listeners.forEach((l) => l());
+  };
+  return (
+    <section id="work" className="db-section" aria-labelledby="work-title">
+      <SectionHead id="work" title={dict.work.title} intro={dict.work.intro} />
+      <div className="db-variants" role="group" aria-label="Layout options (temporary)">
+        <span>Compare layouts:</span>
+        {VARIANTS.map((v) => (
+          <button key={v.id} type="button" aria-pressed={variant === v.id} onClick={() => pick(v.id)} title={v.hint}>
+            {v.label}
+          </button>
+        ))}
+      </div>
+      {variant === "pinned" ? <WorkPinned dict={dict} onOpen={onOpen} /> : null}
+      {variant === "stage" ? <WorkStage dict={dict} onOpen={onOpen} /> : null}
+      {variant === "stack" ? <WorkStack dict={dict} onOpen={onOpen} /> : null}
+      {variant === "rail" ? <WorkRail dict={dict} onOpen={onOpen} /> : null}
+      {open ? (
+        <ProjectDialog
+          id={open}
+          dict={dict}
+          onClose={() => {
+            setOpen(null);
+            opener.current?.focus();
+          }}
+        />
+      ) : null}
+    </section>
   );
 }
