@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { Lang } from "@/content/site";
 import { LangList, LangMenu } from "./LangMenu";
+import { ThemeToggle } from "./ThemeToggle";
 import type { Dict } from "@/content/en";
 
 const ids = ["work", "approach", "services", "experience", "contact"] as const;
@@ -58,6 +59,7 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dict }) {
         ))}
       </nav>
       <LangMenu lang={lang} label={dict.ui.language} />
+      <ThemeToggle label={dict.ui.theme} />
       <button
         className="menu-btn"
         type="button"
