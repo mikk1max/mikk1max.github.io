@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { langNames, langs, type Lang } from "@/content/site";
+import type { Lang } from "@/content/site";
+import { LangList, LangMenu } from "./LangMenu";
 import type { Dict } from "@/content/en";
 
 const ids = ["work", "approach", "services", "experience", "contact"] as const;
@@ -41,12 +42,6 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dict }) {
     };
   }, [open]);
 
-  const remember = (l: Lang) => {
-    try {
-      localStorage.setItem("lang", l);
-    } catch {}
-  };
-
   return (
     <header className={`header${scrolled ? " is-scrolled" : ""}`}>
       <a className="skip" href="#main">
@@ -62,21 +57,7 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dict }) {
           </a>
         ))}
       </nav>
-      <div className="langs" role="group" aria-label={dict.ui.language}>
-        {langs.map((l) => (
-          <a
-            key={l}
-            href={`/${l}/`}
-            hrefLang={l}
-            lang={l}
-            title={langNames[l]}
-            aria-current={l === lang ? "true" : undefined}
-            onClick={() => remember(l)}
-          >
-            {l.toUpperCase()}
-          </a>
-        ))}
-      </div>
+      <LangMenu lang={lang} label={dict.ui.language} />
       <button
         className="menu-btn"
         type="button"
@@ -101,20 +82,7 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dict }) {
                 {dict.nav[id]}
               </a>
             ))}
-            <div className="langs langs-m" role="group" aria-label={dict.ui.language}>
-              {langs.map((l) => (
-                <a
-                  key={l}
-                  href={`/${l}/`}
-                  hrefLang={l}
-                  lang={l}
-                  aria-current={l === lang ? "true" : undefined}
-                  onClick={() => remember(l)}
-                >
-                  {langNames[l]}
-                </a>
-              ))}
-            </div>
+            <LangList lang={lang} label={dict.ui.language} />
           </motion.div>
         )}
       </AnimatePresence>
