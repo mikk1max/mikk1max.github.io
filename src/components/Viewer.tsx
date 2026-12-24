@@ -4,6 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 import type { Dict } from "@/content/en";
+import "./viewer.css";
 import { devices, shots, shotSrc, type Device, type Theme } from "@/content/shots";
 
 type Labels = Dict["ui"]["viewer"];
