@@ -1,0 +1,229 @@
+import type { Dict } from "./en";
+
+const pl: Dict = {
+  meta: {
+    title: "Maksym Shepeta | Programista React i React Native",
+    description:
+      "Programista React i React Native z Warszawy. Aplikacje mobilne, strony dla klientów i PWA, od pomysłu do wdrożenia. Otwarty na zlecenia i pracę na etacie.",
+  },
+  ui: {
+    skip: "Przejdź do treści",
+    menu: "Menu",
+    close: "Zamknij",
+    language: "Język",
+    visit: "Otwórz stronę",
+    openRepo: "Otwórz wydania",
+    copy: "Kopiuj e-mail",
+    copied: "Skopiowano",
+    soon: "W budowie",
+    privateWork: "Prace dla klientów, niepubliczne",
+    screenNote: "Zrzut ekranu działającej strony",
+    loginNote: "Zrzut ekranu działającego ekranu logowania",
+  },
+  nav: {
+    work: "Prace",
+    approach: "Jak pracuję",
+    services: "Usługi",
+    experience: "Doświadczenie",
+    contact: "Kontakt",
+  },
+  hero: {
+    title: "Aplikacje mobilne i strony, od pomysłu do wdrożenia.",
+    context:
+      "Jestem Maksym Shepeta, programista React i React Native z Warszawy. Pracuję samodzielnie z klientami, prowadzę małe zespoły i piszę kod produktowy w Iterators.",
+    primary: "Napisz do mnie",
+    secondary: "Zobacz prace",
+    status: "Otwarty na zlecenia i pracę na etacie.",
+    alt: {
+      main: "Strona Heniczeskiej Rejonowej Administracji Państwowej, wykonana przez Maksyma Shepetę",
+      a: "Strona wspólnoty Biłozerka na telefonie",
+      b: "Aplikacja do frekwencji Frekwencjomat na telefonie",
+      c: "Aplikacja do czasu pracy HourFlow na telefonie",
+    },
+  },
+  work: {
+    title: "Wybrane prace",
+    intro: "Cztery produkty, które możesz otworzyć od razu.",
+    items: {
+      genichesk: {
+        name: "Heniczeska Rejonowa Administracja Państwowa",
+        kicker: "Oficjalny portal administracji, 2025",
+        body: "Mieszkańcy i firmy znajdują dokumenty, wiadomości i usługi w jednym miejscu. Byłem jedynym programistą: architektura, wdrożenie, dostępność i publikacja.",
+        role: "Jedyny programista",
+      },
+      bilozerka: {
+        name: "Wspólnota terytorialna Biłozerka",
+        kicker: "Oficjalna strona wspólnoty, 2025",
+        body: "Główna wizytówka cyfrowa wspólnoty: lokalne wiadomości, decyzje rady i usługi. Zbudowana od zera i przekazana tak, żeby zespół klienta zarządzał treścią bez wiedzy technicznej.",
+        role: "Jedyny programista",
+      },
+      frekwencjomat: {
+        name: "Frekwencjomat",
+        kicker: "Aplikacja do frekwencji, 2026",
+        body: "Darmowa aplikacja dla słuchaczy szkół policealnych i zaocznych: plan zjazdów, zaznaczanie obecności i frekwencja z każdego przedmiotu w godzinach i procentach. Wersja webowa działa, aplikacja na iPhone'a jest w drodze.",
+        role: "Aplikacja webowa i mobilna",
+      },
+      hourflow: {
+        name: "HourFlow",
+        kicker: "Ewidencja godzin i zarobków, 2026",
+        body: "Dla osób na polskich umowach o pracę, które mają kłopot ze śledzeniem godzin, zarobków netto i nadgodzin w okresach rozliczeniowych. Produkt, UX, kod i wdrożenie to moja praca, a aplikację rozwijam na podstawie opinii użytkowników.",
+        role: "Własny produkt",
+      },
+    },
+  },
+  projects: {
+    title: "Wszystkie projekty",
+    intro: "Zlecenia, własne produkty i projekty zespołowe.",
+    items: {
+      frekwencjomat: { name: "Frekwencjomat", role: "Aplikacja webowa i mobilna", text: "Śledzenie frekwencji dla słuchaczy szkół zaocznych." },
+      hourflow: { name: "HourFlow", role: "Własny produkt", text: "Godziny pracy, nadgodziny i zarobki netto w jednej aplikacji do zainstalowania." },
+      fitplan: { name: "FitPlan", role: "Własny produkt", text: "Plan treningowy na siłownię z twojego profilu, działający offline. W trakcie tworzenia." },
+      vitadent: { name: "Vitadent", role: "Jedyny programista", text: "Strona kliniki stomatologicznej z panelem do zarządzania treścią. Wkrótce online." },
+      genichesk: { name: "Heniczeska administracja rejonowa", role: "Jedyny programista", text: "Oficjalny portal rejonowej administracji państwowej na Ukrainie." },
+      bilozerka: { name: "Wspólnota Biłozerka", role: "Jedyny programista", text: "Oficjalna strona wspólnoty terytorialnej w obwodzie chersońskim." },
+      repair: { name: "Portal Naprawa i Ponowne Użycie", role: "Team lead", text: "Platforma gospodarki obiegu zamkniętego dla NGO Ecological News, zespół do 10 osób." },
+      b2b: { name: "Dwie strony B2B", role: "Jedyny programista", text: "Strony firmowe dla amerykańskiego hurtownika i firmy z finansowania handlu." },
+      rent: { name: "RENT & WEAR", role: "Praca inżynierska", text: "Aplikacja do wypożyczania ubrań w React Native i Firebase, wydana jako wersja na Androida." },
+      cv: { name: "CV Generator", role: "Full-stack", text: "Aplikacja MERN z uwierzytelnianiem JWT, zbudowana z zespołem na uczelni." },
+      spendy: { name: "Spendy: Money Guard", role: "Front-end", text: "Aplikacja do finansów ze stanem w Redux i walidowanymi formularzami, praca zespołowa." },
+      yachtjet: { name: "YachtJet", role: "Team lead", text: "Strona czarteru jachtów, prowadzona jako lider techniczny." },
+    },
+  },
+  approach: {
+    title: "Jeden programista albo część twojego zespołu.",
+    intro: "Pracowałem w czterech rolach. Wybierz tę, która pasuje do twojego projektu.",
+    roles: [
+      {
+        name: "Jedyny programista",
+        text: "Jedna osoba do rozmowy. Biorę brief i prowadzę do wdrożenia: wymagania, architektura, wykonanie, dostępność, publikacja i przekazanie.",
+        proof: "Administracja w Heniczesku, wspólnota Biłozerka, dwie strony B2B z USA",
+      },
+      {
+        name: "Team lead",
+        text: "Prowadziłem do 10 programistów i projektantów przy platformie z publiczną stroną i panelem administratora: decyzje techniczne, koordynacja i dostarczenie.",
+        proof: "Portal Naprawa i Ponowne Użycie, YachtJet",
+      },
+      {
+        name: "Twórca produktu",
+        text: "Zaczynam od prawdziwego problemu, projektuję funkcje i UX, piszę kod, a potem poprawiam na podstawie opinii.",
+        proof: "HourFlow, Frekwencjomat, FitPlan",
+      },
+      {
+        name: "Członek zespołu",
+        text: "W zespole agile dostarczam funkcje produkcyjnej aplikacji React Native, współpracuję z seniorami i trzymam standard code review.",
+        proof: "Iterators Mobile",
+      },
+    ],
+  },
+  services: {
+    title: "Do czego możesz mnie zatrudnić",
+    items: [
+      {
+        name: "Aplikacje mobilne",
+        text: "Aplikacje w React Native i Expo na iOS i Androida: interfejs, nawigacja, integracja z backendem w Firebase lub Supabase i buildy wydaniowe w EAS.",
+        tags: ["React Native", "Expo", "Firebase", "Supabase"],
+      },
+      {
+        name: "Strony i portale",
+        text: "Strony firmowe, portale instytucji i landing pages w React i Next.js. Przy dużej ilości treści używam headless WordPressa, żeby redaktorzy pracowali w znanym panelu.",
+        tags: ["React", "Next.js", "WordPress", "Dostępność"],
+      },
+      {
+        name: "Aplikacje webowe i PWA",
+        text: "Panele, narzędzia administracyjne i aplikacje do zainstalowania z logowaniem, bazą danych i trybem offline tam, gdzie ma to sens.",
+        tags: ["TypeScript", "PWA", "MongoDB", "Supabase"],
+      },
+      {
+        name: "Czyste przekazanie",
+        text: "Kod o przejrzystej strukturze, łatwy do przejęcia, żeby twój zespół prowadził produkt beze mnie.",
+        tags: ["Dokumentacja", "Git", "Code review"],
+      },
+    ],
+  },
+  experience: {
+    title: "Doświadczenie",
+    items: [
+      {
+        role: "Junior React Native Developer",
+        org: "Iterators Mobile",
+        when: "od gru 2025",
+        where: "Warszawa, hybrydowo",
+        text: "Rozwijam funkcje produkcyjnej aplikacji mobilnej w zespole agile, razem z seniorami i dbając o spójną jakość kodu.",
+      },
+      {
+        role: "React Developer, freelance",
+        org: "Działalność własna",
+        when: "od maj 2025",
+        where: "Polska, zdalnie",
+        text: "Strony i aplikacje webowe dla klientów z różnych branż, od pierwszej rozmowy do publikacji: dwa portale administracji, strona kliniki z panelem, dwie strony B2B z USA i aplikacja mobilna.",
+      },
+      {
+        role: "Full Stack Web Developer i Team Lead",
+        org: "NGO Ecological News",
+        when: "lut do paź 2025",
+        where: "Ukraina, zdalnie",
+        text: "Prowadziłem zespół do 10 osób przy Repair & Reuse Center, platformie gospodarki obiegu zamkniętego z publiczną aplikacją i panelem administratora.",
+      },
+    ],
+  },
+  stack: {
+    title: "Narzędzia, z którymi pracuję",
+    groups: {
+      mobile: "Mobile",
+      web: "Web",
+      state: "Stan aplikacji",
+      data: "Backend i dane",
+      tools: "Narzędzia",
+    },
+  },
+  proof: {
+    title: "Co mówią o mnie inni",
+    note: "Streszczenia rekomendacji z LinkedIn.",
+    items: [
+      {
+        name: "Nataliya Pasenko",
+        role: "Dyrektorka, Center for Electronic Government",
+        relation: "Klientka",
+        text: "Podziękowała za stronę projektu: działa, jest przyjazna i niezawodna. Te same słowa znajdują się w Certyfikacie uznania od Spilna Komora | Ecological News (wrzesień 2025).",
+      },
+      {
+        name: "Veronika Karpina",
+        role: "Junior Front-end Developer",
+        relation: "Ten sam zespół",
+        text: "Opisuje mnie jako dobrego technicznego team leada: architektura backendu, frontendu, bazy i panelu admina, jasna komunikacja i przywództwo.",
+      },
+      {
+        name: "Eduard Parkhomenko",
+        role: "Senior Frontend Developer, React i React Native",
+        relation: "Wspólna nauka w GoIT",
+        text: "Podkreśla odpowiedzialność, pomoc zespołowi w pracy z Gitem i dbanie o wydajność. Poleca mnie do ról programistycznych i project managementu.",
+      },
+    ],
+  },
+  education: {
+    title: "Edukacja i certyfikaty",
+    items: [
+      { name: "Neoversity", detail: "Magister, Computer Software Engineering", when: "2025 do 2027" },
+      { name: "Politechnika Lubelska", detail: "Inżynier, Computer Software Engineering, ocena 4,5 z 5", when: "2021 do 2025" },
+      { name: "GoIT", detail: "Certyfikat Full Stack JS Developer", when: "2024 do 2025" },
+      { name: "Google", detail: "AI Professional Certificate", when: "wrz 2026" },
+      { name: "Princeton Language Academy", detail: "Angielski CEFR B2, wynik Very Good", when: "gru 2025" },
+    ],
+    languages: "Języki: ukraiński (ojczysty), polski (zawodowy), angielski (B2).",
+    publication: "Publikacja: „Authentication Technologies in Our Lives”, konferencja POLIT, 2022.",
+  },
+  contact: {
+    title: "Zbudujmy coś, z czego ludzie korzystają.",
+    text: "Napisz, czego potrzebujesz: aplikacji mobilnej, strony albo produktu, który jest jeszcze pomysłem.",
+    email: "E-mail",
+    linkedin: "LinkedIn",
+    location: "Warszawa, Polska. Chętnie zdalnie. Pracowałem z klientami z Ukrainy i USA.",
+  },
+  footer: {
+    rights: "© 2026 Maksym Shepeta",
+    built: "Zbudowane w Next.js. Krój: Onest.",
+    top: "Do góry",
+  },
+};
+
+export default pl;
