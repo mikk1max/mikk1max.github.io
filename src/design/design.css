@@ -889,7 +889,7 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 .db-dlg-stage {
   position: relative;
   width: 100%;
-  max-width: max(22rem, calc((100svh - 18rem) * 1.78));
+  max-width: max(22rem, calc((100svh - 22rem) * 1.78));
   margin-inline: auto;
 }
 .db-dlg-stage .sc {
