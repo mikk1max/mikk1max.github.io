@@ -11,7 +11,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  return variantMetadata(lang, "c");
+  return variantMetadata(lang);
 }
 
 export default async function Layout({
