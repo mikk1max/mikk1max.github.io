@@ -4,7 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "motion/react";
 import { useRef, useState } from "react";
 import type { Dict } from "@/content/en";
-import { projects, type Project } from "@/content/site";
+import { projectKinds, projects, type ProjectKind } from "@/content/site";
 import { shots, shotSrc } from "@/content/shots";
 import { ProjectDialog } from "./ProjectDialog";
 import { useMedia } from "./hooks";
@@ -12,11 +12,16 @@ import { Rule, SectionHead } from "./primitives";
 
 type Item = Dict["projects"]["items"][keyof Dict["projects"]["items"]];
 
+// The archive shows this many rows until the visitor asks for the rest.
+const FOLD = 8;
+
 export function ProjectIndex({ dict }: { dict: Dict }) {
   const fine = useMedia("(hover: hover) and (pointer: fine)");
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
+  const [kind, setKind] = useState<ProjectKind | "all">("all");
+  const [all, setAll] = useState(false);
   const opener = useRef<HTMLElement | null>(null);
 
   const mx = useMotionValue(0);
@@ -39,17 +44,33 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
     }
   };
 
-  const label = (p: Project) => {
-    if (p.status === "building") return dict.ui.soon;
-    if (p.status === "private") return dict.ui.privateWork;
-    return null;
-  };
+  const lab = dict.projects.labels;
+  const matching = projects.filter((p) => kind === "all" || p.kind === kind);
+  const shown = all ? matching : matching.slice(0, FOLD);
+  const count = (k: ProjectKind | "all") => projects.filter((p) => k === "all" || p.kind === k).length;
 
   return (
     <section id="projects" className="db-section" aria-labelledby="projects-title">
       <SectionHead id="projects" title={dict.projects.title} intro={dict.projects.intro} />
+      <div className="db-filter" role="group" aria-label={dict.projects.title}>
+        {(["all", ...projectKinds] as const).map((k) => (
+          <button
+            key={k}
+            type="button"
+            aria-pressed={kind === k}
+            onClick={() => {
+              setKind(k);
+              setAll(false);
+              setHover(null);
+            }}
+          >
+            {k === "all" ? lab.all : lab.kinds[k]}
+            <span>{count(k)}</span>
+          </button>
+        ))}
+      </div>
       <ul className="db-list" onPointerMove={fine ? track : undefined} onPointerLeave={() => setHover(null)}>
-        {projects.map((p) => {
+        {shown.map((p) => {
           const t = dict.projects.items[p.id as keyof typeof dict.projects.items] as Item;
           const hasShots = p.id in shots;
           const action = hasShots ? dict.ui.viewer.open : p.url ? dict.ui.visit : null;
@@ -58,12 +79,15 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
               <span className="db-row-year">{p.year}</span>
               <span className="db-row-name">{t.name}</span>
               <span className="db-row-meta">
-                <span className="db-row-role">{t.role}</span>
-                <span className="db-row-stack">{p.stack.join(", ")}</span>
-                <span className="db-row-state">
-                  {label(p) ? <span className="db-tag">{label(p)}</span> : null}
-                  {action ? <span className="db-row-act">{action}</span> : null}
+                <span className="db-row-role">{lab.types[p.type]}</span>
+                <span>{lab.roles[p.role]}</span>
+              </span>
+              <span className="db-row-stack">{p.stack.join(", ")}</span>
+              <span className="db-row-state">
+                <span className="db-status" data-status={p.status}>
+                  {lab.status[p.status]}
                 </span>
+                {action ? <span className="db-row-act">{action}</span> : null}
               </span>
             </>
           );
@@ -98,6 +122,11 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
         })}
       </ul>
       <Rule />
+      {matching.length > FOLD ? (
+        <button type="button" className="db-more" aria-expanded={all} onClick={() => setAll((v) => !v)}>
+          {all ? lab.showLess : lab.showAll.replace("{n}", String(matching.length))}
+        </button>
+      ) : null}
 
       {fine ? (
         <motion.div className="db-preview" aria-hidden="true" style={{ x: sx, y: sy }}>

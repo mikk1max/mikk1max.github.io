@@ -20,12 +20,24 @@ export const langNames: Record<Lang, string> = {
   uk: "Українська",
 };
 
-export type ProjectStatus = "live" | "building" | "private";
+// Every project is described by the same independent facts, so nothing is mixed on one label:
+//   kind   where it came from      client | own | study
+//   type   what it is              website | webapp | mobile | tool
+//   role   what I did              sole | lead | member
+//   status where it stands now     live (public) | building | delivered (finished, not public)
+export type ProjectStatus = "live" | "building" | "delivered";
+export type ProjectKind = "client" | "own" | "study";
+export type ProjectType = "website" | "webapp" | "mobile" | "tool";
+export type ProjectRole = "sole" | "lead" | "member";
+export const projectKinds: ProjectKind[] = ["client", "own", "study"];
 
 export type Project = {
   id: string;
   year: string;
   status: ProjectStatus;
+  kind: ProjectKind;
+  type: ProjectType;
+  role: ProjectRole;
   url?: string;
   stack: string[];
 };
@@ -36,6 +48,9 @@ export const projects: Project[] = [
     id: "frekwencjomat",
     year: "2026",
     status: "live",
+    kind: "own",
+    type: "webapp",
+    role: "sole",
     url: "https://frekwencjomat.vercel.app/",
     stack: ["React 19", "TypeScript", "Tailwind CSS 4", "Supabase"],
   },
@@ -43,6 +58,9 @@ export const projects: Project[] = [
     id: "hourflow",
     year: "2026",
     status: "live",
+    kind: "own",
+    type: "webapp",
+    role: "sole",
     url: "https://hourflow-web.vercel.app/",
     stack: ["PWA", "TypeScript", "Supabase"],
   },
@@ -50,6 +68,9 @@ export const projects: Project[] = [
     id: "fitplan",
     year: "2026",
     status: "building",
+    kind: "own",
+    type: "webapp",
+    role: "sole",
     url: "https://fitplan-eta.vercel.app/",
     stack: ["React 19", "TypeScript", "Supabase", "Offline PWA"],
   },
@@ -57,18 +78,27 @@ export const projects: Project[] = [
     id: "warranty",
     year: "2026",
     status: "building",
+    kind: "own",
+    type: "mobile",
+    role: "sole",
     stack: ["React Native", "Expo Router", "Supabase", "TanStack Query"],
   },
   {
     id: "cipher",
     year: "2026",
-    status: "private",
+    status: "delivered",
+    kind: "own",
+    type: "tool",
+    role: "sole",
     stack: ["TypeScript", "Node.js", "Video pipeline"],
   },
   {
     id: "foodies",
     year: "2026",
     status: "live",
+    kind: "study",
+    type: "webapp",
+    role: "member",
     url: "https://project-nexus-sooty.vercel.app/",
     stack: ["React 19", "TypeScript", "Redux Toolkit", "Vite"],
   },
@@ -76,6 +106,9 @@ export const projects: Project[] = [
     id: "trucks",
     year: "2026",
     status: "live",
+    kind: "study",
+    type: "webapp",
+    role: "sole",
     url: "https://goit-travel-trucks-xi.vercel.app/",
     stack: ["React", "Redux", "Vite"],
   },
@@ -83,6 +116,9 @@ export const projects: Project[] = [
     id: "vitadent",
     year: "2025–26",
     status: "building",
+    kind: "client",
+    type: "website",
+    role: "sole",
     url: "https://vitadent-web-dev.vercel.app/",
     stack: ["React 19", "Tailwind CSS 4", "Admin panel"],
   },
@@ -90,6 +126,9 @@ export const projects: Project[] = [
     id: "genichesk",
     year: "2025",
     status: "live",
+    kind: "client",
+    type: "website",
+    role: "sole",
     url: "https://genichesk-rda.gov.ua/",
     stack: ["React", "WordPress (headless)"],
   },
@@ -97,6 +136,9 @@ export const projects: Project[] = [
     id: "bilozerka",
     year: "2025",
     status: "live",
+    kind: "client",
+    type: "website",
+    role: "sole",
     url: "https://bilozerka-otg.gov.ua/",
     stack: ["React", "WordPress (headless)"],
   },
@@ -104,6 +146,9 @@ export const projects: Project[] = [
     id: "repair",
     year: "2025",
     status: "live",
+    kind: "client",
+    type: "webapp",
+    role: "lead",
     url: "https://sk.econews.org.ua/",
     stack: ["React", "Admin dashboard"],
   },
@@ -111,19 +156,28 @@ export const projects: Project[] = [
   {
     id: "b2bTrade",
     year: "2025",
-    status: "private",
+    status: "delivered",
+    kind: "client",
+    type: "website",
+    role: "sole",
     stack: ["React", "Responsive website"],
   },
   {
     id: "b2bFinance",
     year: "2025",
-    status: "private",
+    status: "delivered",
+    kind: "client",
+    type: "website",
+    role: "sole",
     stack: ["React", "Responsive website"],
   },
   {
     id: "spendy",
     year: "2025",
     status: "live",
+    kind: "study",
+    type: "webapp",
+    role: "member",
     url: "https://final-byte-frontend.vercel.app/",
     stack: ["React", "Redux", "Formik"],
   },
@@ -131,6 +185,9 @@ export const projects: Project[] = [
     id: "rental",
     year: "2025",
     status: "live",
+    kind: "study",
+    type: "webapp",
+    role: "sole",
     url: "https://rental-car-nine-phi.vercel.app/",
     stack: ["React", "Redux"],
   },
@@ -138,6 +195,9 @@ export const projects: Project[] = [
     id: "rent",
     year: "2024–25",
     status: "live",
+    kind: "study",
+    type: "mobile",
+    role: "sole",
     url: "https://github.com/mikk1max/rent-and-wear-app/releases",
     stack: ["React Native", "Expo", "Firebase"],
   },
@@ -145,6 +205,9 @@ export const projects: Project[] = [
     id: "cv",
     year: "2023",
     status: "live",
+    kind: "study",
+    type: "webapp",
+    role: "sole",
     url: "https://cv-generator-mern.vercel.app/",
     stack: ["React", "Node.js", "MongoDB"],
   },
@@ -152,6 +215,9 @@ export const projects: Project[] = [
     id: "yachtjet",
     year: "2024",
     status: "live",
+    kind: "study",
+    type: "website",
+    role: "lead",
     url: "https://mikk1max.github.io/goit-yachtjet/",
     stack: ["HTML", "CSS", "JavaScript", "Vite"],
   },

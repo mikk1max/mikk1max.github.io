@@ -152,15 +152,15 @@ function EntryList({ title, items, id, dict }: { title: string; items: readonly 
       <ul className="db-rows" aria-labelledby={id}>
         {items.map((e) => (
           <Fragment key={e.id}>
-            {e.moved ? (
-              <li className="db-moved" role="img" aria-label={e.moved}>
-                <svg viewBox="0 0 24 40" width="22" height="36" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true">
-                  <path d="M12 38V5M4 13l8-8 8 8" />
-                </svg>
-              </li>
-            ) : null}
             <li className={`db-row-grid db-edu${credentials[e.id] ? " has-doc" : ""}`}>
               <Rule />
+              {e.moved ? (
+                <span className="db-moved" role="img" aria-label={e.moved}>
+                  <svg viewBox="0 0 24 28" width="20" height="26" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true">
+                    <path d="M12 26V4M4 12l8-8 8 8" />
+                  </svg>
+                </span>
+              ) : null}
               <p className="db-edu-when">{e.when}</p>
               <h4 className="db-edu-name">{e.name}</h4>
               <p className="db-edu-detail">{e.detail}</p>

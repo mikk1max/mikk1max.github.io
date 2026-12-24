@@ -15,14 +15,31 @@ function Facts({ id, dict, onOpen }: { id: FlagshipId; dict: Dict; onOpen: Open 
   const t = dict.work.items[id];
   const p = projectById(id);
   const more = shots[id].screens > 1;
+  const lab = dict.projects.labels;
+  const f = lab.fields;
   return (
     <>
       <p className="db-panel-body">{t.body}</p>
-      <p className="db-panel-meta">
-        <span>{t.role}</span>
-        <span>{p.stack.join(", ")}</span>
-        {p.status === "building" ? <span className="db-tag">{dict.ui.soon}</span> : null}
-      </p>
+      <dl className="db-facts">
+        <div>
+          <dt>{f.type}</dt>
+          <dd>{lab.types[p.type]}</dd>
+        </div>
+        <div>
+          <dt>{f.role}</dt>
+          <dd>{lab.roles[p.role]}</dd>
+        </div>
+        <div>
+          <dt>{f.stack}</dt>
+          <dd>{p.stack.join(", ")}</dd>
+        </div>
+        <div>
+          <dt>{f.status}</dt>
+          <dd className="db-status" data-status={p.status}>
+            {lab.status[p.status]}
+          </dd>
+        </div>
+      </dl>
       <div className="db-panel-actions">
         {p.url ? (
           <a className="db-link" href={p.url} target="_blank" rel="noopener noreferrer">
