@@ -219,14 +219,14 @@ const uk: Dict = {
       },
       {
         name: "Вероніка Карпіна",
-        role: "Junior Front-end Developer",
+        role: "Frontend Developer",
         relation: "З однієї команди",
         text: "Описує мене як сильного технічного тімліда: архітектура бекенду, фронтенду, бази даних і адмінпанелі, чітка комунікація та лідерство.",
       },
       {
         name: "Едуард Пархоменко",
         role: "Senior Frontend Developer, React і React Native",
-        relation: "Разом навчалися в GoIT",
+        relation: "Одна команда, разом навчалися в GoIT",
         text: "Відзначає відповідальність, допомогу команді з Git і турботу про продуктивність. Рекомендує мене на ролі розробника і в управління проєктами.",
       },
     ],
@@ -265,29 +265,21 @@ const uk: Dict = {
       { name: "Українська", level: "Рідна" },
     ],
   },
-  recognition: {
-    title: "Публікації та нагороди",
-    publications: {
-      title: "Публікації",
-      items: [
-        {
+  awards: {
+    title: "Нагороди та публікації",
+    items: [
+      { id: "award-komora", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News, за створення сайту проєкту", when: "вер. 2025" },
+      {
           id: "pub-auth",
           name: "«Authentication Technologies in Our Lives»",
           detail: "Конференція «Challenges of Science Today», Національний авіаційний університет, Київ",
           when: "трав. 2022",
         },
-      ],
-    },
-    awards: {
-      title: "Нагороди",
-      items: [
-        { id: "award-komora", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News, за створення сайту проєкту", when: "вер. 2025" },
-      ],
-    },
+    ],
   },
   packages: {
-    title: "Як ми можемо працювати разом",
-    intro: "Оберіть відправну точку. Точну вартість називаю після короткої розмови, бо ціну визначає обсяг.",
+    title: "Розпочнімо проєкт",
+    intro: "Оберіть найближче до вашого випадку та напишіть мені. Точну вартість називаю після короткої розмови, бо ціну визначає обсяг.",
     quote: "Вартість після короткої розмови",
     ask: "Запитати вартість",
     subject: "Проєкт",

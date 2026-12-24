@@ -219,14 +219,14 @@ const pl: Dict = {
       },
       {
         name: "Veronika Karpina",
-        role: "Junior Front-end Developer",
+        role: "Frontend Developer",
         relation: "Ten sam zespół",
         text: "Opisuje mnie jako dobrego technicznego team leada: architektura backendu, frontendu, bazy i panelu admina, jasna komunikacja i przywództwo.",
       },
       {
         name: "Eduard Parkhomenko",
         role: "Senior Frontend Developer, React i React Native",
-        relation: "Wspólna nauka w GoIT",
+        relation: "Ten sam zespół, razem uczyliśmy się w GoIT",
         text: "Podkreśla odpowiedzialność, pomoc zespołowi w pracy z Gitem i dbanie o wydajność. Poleca mnie do ról programistycznych i project managementu.",
       },
     ],
@@ -265,29 +265,21 @@ const pl: Dict = {
       { name: "Ukraiński", level: "Ojczysty" },
     ],
   },
-  recognition: {
-    title: "Publikacje i nagrody",
-    publications: {
-      title: "Publikacje",
-      items: [
-        {
+  awards: {
+    title: "Nagrody i publikacje",
+    items: [
+      { id: "award-komora", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News, za budowę strony projektu", when: "wrz 2025" },
+      {
           id: "pub-auth",
           name: "„Authentication Technologies in Our Lives”",
           detail: "Konferencja „Challenges of Science Today”, Narodowy Uniwersytet Lotniczy, Kijów",
           when: "maj 2022",
         },
-      ],
-    },
-    awards: {
-      title: "Nagrody",
-      items: [
-        { id: "award-komora", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News, za budowę strony projektu", when: "wrz 2025" },
-      ],
-    },
+    ],
   },
   packages: {
-    title: "Jak możemy pracować razem",
-    intro: "Wybierz punkt startowy. Dokładną wycenę podaję po krótkiej rozmowie, bo o cenie decyduje zakres.",
+    title: "Zacznijmy projekt",
+    intro: "Wybierz to, co jest najbliżej, i napisz do mnie. Dokładną wycenę podaję po krótkiej rozmowie, bo o cenie decyduje zakres.",
     quote: "Wycena po krótkiej rozmowie",
     ask: "Poproś o wycenę",
     subject: "Projekt",

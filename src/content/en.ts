@@ -217,14 +217,14 @@ const en = {
       },
       {
         name: "Veronika Karpina",
-        role: "Junior Front-end Developer",
+        role: "Frontend Developer",
         relation: "Same team",
         text: "Describes me as a strong technical team lead: architecture across backend, frontend, database and admin panel, clear communication and leadership.",
       },
       {
         name: "Eduard Parkhomenko",
         role: "Senior Frontend Developer, React and React Native",
-        relation: "Studied together at GoIT",
+        relation: "Same team, and we studied together at GoIT",
         text: "Highlights responsibility, helping the team with Git and care for performance. Recommends me for development roles and project management.",
       },
     ],
@@ -263,29 +263,21 @@ const en = {
       { name: "Ukrainian", level: "Native" },
     ],
   },
-  recognition: {
-    title: "Publications and awards",
-    publications: {
-      title: "Publications",
-      items: [
-        {
+  awards: {
+    title: "Awards",
+    items: [
+      { id: "award-komora", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News, for building the project website", when: "Sep 2025" },
+      {
           id: "pub-auth",
           name: "“Authentication Technologies in Our Lives”",
           detail: "Conference “Challenges of Science Today”, National Aviation University, Kyiv",
           when: "May 2022",
         },
-      ],
-    },
-    awards: {
-      title: "Awards",
-      items: [
-        { id: "award-komora", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News, for building the project website", when: "Sep 2025" },
-      ],
-    },
+    ],
   },
   packages: {
-    title: "Ways to work together",
-    intro: "Pick a starting point. The exact quote comes after a short call, because the scope decides the price.",
+    title: "Start a project",
+    intro: "Pick the closest match, then write to me. The exact quote comes after a short call, because the scope decides the price.",
     quote: "Quote after a short call",
     ask: "Ask for a quote",
     subject: "Project",

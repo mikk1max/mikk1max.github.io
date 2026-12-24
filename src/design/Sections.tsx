@@ -153,11 +153,10 @@ function EntryList({ title, items, id, dict }: { title: string; items: readonly 
         {items.map((e) => (
           <Fragment key={e.id}>
             {e.moved ? (
-              <li className="db-moved" aria-hidden="false">
-                <svg viewBox="0 0 24 40" width="20" height="34" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" aria-hidden="true">
-                  <path d="M12 38V6M4 14l8-8 8 8" />
+              <li className="db-moved" role="img" aria-label={e.moved}>
+                <svg viewBox="0 0 24 40" width="22" height="36" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true">
+                  <path d="M12 38V5M4 13l8-8 8 8" />
                 </svg>
-                <span>{e.moved}</span>
               </li>
             ) : null}
             <li className={`db-row-grid db-edu${credentials[e.id] ? " has-doc" : ""}`}>
@@ -176,98 +175,118 @@ function EntryList({ title, items, id, dict }: { title: string; items: readonly 
 
 export function Education({ dict }: { dict: Dict }) {
   const e = dict.education;
+  const m = dict.languages;
   return (
     <section id="education" className="db-section" aria-labelledby="education-title">
       <SectionHead id="education" title={e.title} />
       <EntryList id="edu-uni" title={e.universities.title} items={e.universities.items} dict={dict} />
       <EntryList id="edu-cert" title={e.certificates.title} items={e.certificates.items} dict={dict} />
-      <Rule />
-    </section>
-  );
-}
-
-export function Languages({ dict }: { dict: Dict }) {
-  const m = dict.languages;
-  return (
-    <section id="languages" className="db-section db-section-slim" aria-labelledby="languages-title">
-      <SectionHead id="languages" title={m.title} />
-      <ul className="db-langs">
-        {m.items.map((l) => (
-          <li key={l.name}>
-            <Rule />
-            <p className="db-lang-name">{l.name}</p>
-            <p className="db-lang-level">{l.level}</p>
-          </li>
-        ))}
-      </ul>
-      <Rule />
-    </section>
-  );
-}
-
-function MiniList({ title, items, id, dict }: { title: string; items: readonly Entry[]; id: string; dict: Dict }) {
-  return (
-    <div className="db-mini-block">
-      <h3 className="db-h3 db-edu-sub" id={id}>
-        {title}
-      </h3>
-      <ul className="db-mini" aria-labelledby={id}>
-        {items.map((e) => (
-          <li key={e.id}>
-            <Rule />
-            <p className="db-edu-when">{e.when}</p>
-            <h4 className="db-pub-name">{e.name}</h4>
-            <p className="db-edu-detail">{e.detail}</p>
-            <Docs id={e.id} dict={dict} name={e.name} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-// Publications and awards are two lists that can grow: add entries to the dictionaries.
-export function Recognition({ dict }: { dict: Dict }) {
-  const r = dict.recognition;
-  return (
-    <section id="recognition" className="db-section db-section-slim" aria-labelledby="recognition-title">
-      <SectionHead id="recognition" title={r.title} />
-      <div className="db-recog">
-        <MiniList id="rec-pub" title={r.publications.title} items={r.publications.items} dict={dict} />
-        <MiniList id="rec-awd" title={r.awards.title} items={r.awards.items} dict={dict} />
+      <div className="db-edu-block">
+        <h3 className="db-h3 db-edu-sub" id="edu-lang">
+          {m.title}
+        </h3>
+        <ul className="db-langs" aria-labelledby="edu-lang">
+          {m.items.map((l) => (
+            <li key={l.name}>
+              <p className="db-lang-name">{l.name}</p>
+              <p className="db-lang-level">{l.level}</p>
+            </li>
+          ))}
+        </ul>
       </div>
       <Rule />
     </section>
   );
 }
 
-export function Packages({ dict }: { dict: Dict }) {
-  const k = dict.packages;
+// Awards and publications live in one list. Add an entry to `awards.items` in the dictionaries (and,
+// optionally, a scan or PDF in src/content/credentials.ts) and a new card appears.
+export function Awards({ dict }: { dict: Dict }) {
+  const r = dict.awards;
   return (
-    <section id="packages" className="db-section db-packs" aria-labelledby="packages-title">
-      <div className="db-slab">
-        <SectionHead id="packages" title={k.title} intro={k.intro} />
-        <ul className="db-pack-grid">
-          {packagesList.map((pk) => {
-            const t = k.items[pk.id];
-            return (
-              <li key={pk.id} className="db-pack">
-                <h3 className="db-pack-name">{t.name}</h3>
-                <p className="db-pack-for">{t.for}</p>
-                <ul className="db-pack-points">
-                  {t.points.map((x) => (
-                    <li key={x}>{x}</li>
-                  ))}
-                </ul>
-                <p className="db-pack-price">{pk.price ?? k.quote}</p>
-                <a className="db-btn" href={`mailto:${site.email}?subject=${encodeURIComponent(`${k.subject}: ${t.name}`)}`}>
-                  {k.ask}
-                  <span className="db-sr"> ({t.name})</span>
+    <section id="awards" className="db-section" aria-labelledby="awards-title">
+      <SectionHead id="awards" title={r.title} />
+      <ul className="db-awards">
+        {r.items.map((e) => {
+          const c = credentials[e.id];
+          return (
+            <li key={e.id} className="db-award">
+              {c?.image ? (
+                <a className="db-award-doc" href={c.image} target="_blank" rel="noopener noreferrer">
+                  <Image src={c.image} alt="" width={640} height={450} sizes="(min-width: 900px) 24rem, 90vw" />
+                  <span className="db-sr">
+                    {dict.ui.viewer.scan} ({e.name})
+                  </span>
                 </a>
-              </li>
+              ) : null}
+              <p className="db-edu-when">{e.when}</p>
+              <h3 className="db-award-name">{e.name}</h3>
+              <p className="db-edu-detail">{e.detail}</p>
+              {c?.pdf ? (
+                <a className="db-link" href={c.pdf} target="_blank" rel="noopener noreferrer">
+                  {dict.ui.viewer.pdf}
+                  <span className="db-sr"> ({e.name})</span>
+                </a>
+              ) : null}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+// Which kind of work are you after? One choice, one clear next step.
+export function Start({ dict }: { dict: Dict }) {
+  const k = dict.packages;
+  const [sel, setSel] = useState<(typeof packagesList)[number]["id"]>(packagesList[0].id);
+  const t = k.items[sel];
+  const price = packagesList.find((x) => x.id === sel)?.price;
+  return (
+    <section id="start" className="db-section" aria-labelledby="start-title">
+      <SectionHead id="start" title={k.title} intro={k.intro} />
+      <div className="db-start">
+        <div className="db-start-pick" role="radiogroup" aria-label={k.title}>
+          {packagesList.map((pk) => {
+            const on = pk.id === sel;
+            return (
+              <button
+                key={pk.id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                className={`db-start-opt${on ? " is-on" : ""}`}
+                onClick={() => setSel(pk.id)}
+                onKeyDown={(e) => {
+                  const i = packagesList.findIndex((x) => x.id === sel);
+                  const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+                  if (!d) return;
+                  e.preventDefault();
+                  const n = packagesList[(i + d + packagesList.length) % packagesList.length].id;
+                  setSel(n);
+                  (e.currentTarget.parentElement?.querySelector(`[data-id="${n}"]`) as HTMLElement | null)?.focus();
+                }}
+                data-id={pk.id}
+                tabIndex={on ? 0 : -1}
+              >
+                {k.items[pk.id].name}
+              </button>
             );
           })}
-        </ul>
+        </div>
+        <div className="db-start-detail" aria-live="polite">
+          <p className="db-start-for">{t.for}</p>
+          <ul className="db-start-points">
+            {t.points.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+          <p className="db-start-price">{price ?? k.quote}</p>
+          <a className="db-btn" href={`mailto:${site.email}?subject=${encodeURIComponent(`${k.subject}: ${t.name}`)}`}>
+            {k.ask}
+            <span className="db-sr"> ({t.name})</span>
+          </a>
+        </div>
       </div>
     </section>
   );
