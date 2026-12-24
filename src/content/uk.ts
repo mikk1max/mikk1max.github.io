@@ -28,6 +28,8 @@ const uk: Dict = {
       next: "Наступний екран",
       screens: "Екран {n} із {total}",
       open: "Більше екранів",
+      pdf: "Дивитися PDF",
+      scan: "Дивитися документ",
       close: "Закрити перегляд",
     },
   },
@@ -173,25 +175,25 @@ const uk: Dict = {
     title: "Досвід",
     items: [
       {
-        role: "Junior React Native Developer",
+        role: "React Native Developer",
         org: "Iterators Mobile",
         when: "з груд. 2025",
         where: "Варшава, гібридно",
-        text: "Розробляю функції продакшн-застосунку для двох платформ в agile-команді, разом із сеніорами та з єдиною якістю коду.",
+        text: "Випускаю функції в продакшн-застосунку для двох платформ у складі agile-команди. Працюю поруч із сеніорами й дотримуюся командних стандартів code review та якості.",
       },
       {
         role: "React Developer, фриланс",
         org: "Власна практика",
         when: "з трав. 2025",
         where: "Польща, віддалено",
-        text: "Сайти і вебзастосунки для клієнтів із різних галузей, від першої розмови до запуску: два урядові портали, сайт клініки з адмінпанеллю, два B2B-сайти з США і мобільний застосунок.",
+        text: "Веду клієнтів від першої розмови до запуску, самостійно. Досі: два урядові портали, сайт клініки з адмінпанеллю, два сайти для B2B-компаній із США і мобільний застосунок.",
       },
       {
         role: "Full Stack Web Developer і Team Lead",
         org: "ГО Ecological News",
         when: "лют. до жовт. 2025",
         where: "Україна, віддалено",
-        text: "Керував командою до 10 людей на Repair & Reuse Center, платформі циркулярної економіки з публічним застосунком і адмінпанеллю.",
+        text: "Керував до 10 розробниками й дизайнерами на Repair & Reuse Center, платформі циркулярної економіки. Відповідав за архітектуру бекенду, фронтенду, бази та адмінпанелі, а також за координацію і доставку.",
       },
     ],
   },
@@ -234,42 +236,82 @@ const uk: Dict = {
     universities: {
       title: "Університети",
       items: [
-        { name: "Neoversity", detail: "Магістр, Computer Software Engineering", when: "2025 до 2027" },
-        { name: "Люблінська політехніка", detail: "Бакалавр-інженер, Computer Software Engineering, оцінка 4,5 з 5", when: "2021 до 2025" },
-        { name: "Київський авіаційний інститут", detail: "Рік інформаційних технологій зі спеціалізацією з кібербезпеки, перед переїздом до Любліна", when: "2021 до 2022" },
+        { id: "neoversity", name: "Neoversity / WOOLF", detail: "Магістр, Computer Software Engineering", when: "2025 до 2027" },
+        { id: "lut", name: "Люблінська політехніка", detail: "Бакалавр-інженер, Computer Software Engineering, оцінка 4,5 з 5", when: "2021 до 2025" },
+        {
+          id: "kai",
+          name: "Київський авіаційний інститут",
+          detail: "Кібербезпека, бакалаврська програма англійською мовою",
+          when: "2021 до 2022",
+          moved: "Перевівся до Любліна у 2022",
+        },
       ],
     },
     certificates: {
       title: "Сертифікати й курси",
       items: [
-        { name: "Google AI Professional Certificate", detail: "Google", when: "вер. 2026" },
-        { name: "Англійська CEFR B2, результат Very Good", detail: "Princeton Language Academy, 30 годин", when: "груд. 2025" },
-        { name: "Full Stack JS Developer", detail: "GoIT: HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Git", when: "трав. 2025" },
-        { name: "Основи створення вебсайтів", detail: "IT-Elit: HTML і CSS", when: "січ. 2018" },
+        { id: "google-ai", name: "Google AI Professional Certificate", detail: "Google", when: "вер. 2026" },
+        { id: "princeton-b2", name: "Англійська CEFR B2, результат Very Good", detail: "Princeton Language Academy, 30 годин", when: "груд. 2025" },
+        { id: "goit", name: "Full Stack JS Developer", detail: "GoIT: HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Git", when: "трав. 2025" },
+        { id: "it-elit", name: "Основи створення вебсайтів", detail: "IT-Elit: HTML і CSS", when: "січ. 2018" },
       ],
     },
   },
-  more: {
-    title: "Мови та публікації",
-    languages: {
-      title: "Мови",
+  languages: {
+    title: "Мови",
+    items: [
+      { name: "Польська", level: "Професійна" },
+      { name: "Англійська", level: "B2, оцінювання в грудні 2025" },
+      { name: "Українська", level: "Рідна" },
+    ],
+  },
+  recognition: {
+    title: "Публікації та нагороди",
+    publications: {
+      title: "Публікації",
       items: [
-        { name: "Українська", level: "Рідна" },
-        { name: "Польська", level: "Професійна" },
-        { name: "Англійська", level: "B2, оцінювання в грудні 2025" },
+        {
+          id: "pub-auth",
+          name: "«Authentication Technologies in Our Lives»",
+          detail: "Конференція «Challenges of Science Today», Національний авіаційний університет, Київ",
+          when: "трав. 2022",
+        },
       ],
     },
-    publication: {
-      title: "Публікація",
-      name: "«Authentication Technologies in Our Lives»",
-      detail: "Конференція «Challenges of Science Today», Національний авіаційний університет, Київ",
-      when: "трав. 2022",
+    awards: {
+      title: "Нагороди",
+      items: [
+        { id: "award-komora", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News, за створення сайту проєкту", when: "вер. 2025" },
+      ],
     },
-    award: {
-      title: "Відзнака",
-      name: "Certificate of Appreciation",
-      detail: "Spilna Komora | Ecological News, за створення сайту проєкту",
-      when: "вер. 2025",
+  },
+  packages: {
+    title: "Як ми можемо працювати разом",
+    intro: "Оберіть відправну точку. Точну вартість називаю після короткої розмови, бо ціну визначає обсяг.",
+    quote: "Вартість після короткої розмови",
+    ask: "Запитати вартість",
+    subject: "Проєкт",
+    items: {
+      website: {
+        name: "Вебсайт",
+        for: "Сайти компаній, портали та лендинги",
+        points: ["Адаптивна верстка за вашим дизайном або моїм макетом", "Доступний, швидкий код, дружній до пошуку", "Панель контенту для самостійного редагування: headless WordPress або власна адмінка", "Розгортання та чітка передача"],
+      },
+      webapp: {
+        name: "Вебзастосунок",
+        for: "Панелі, внутрішні інструменти та PWA, що встановлюються",
+        points: ["Вхід, ролі й адмінпанель", "База та API: Supabase, Node.js або MongoDB", "Робота офлайн, де це доречно", "Розгортання та документація"],
+      },
+      mobile: {
+        name: "Мобільний застосунок",
+        for: "iOS і Android з одного коду",
+        points: ["React Native та Expo", "Бекенд на Firebase або Supabase", "Релізні збірки в EAS", "Допомога з публікацією в магазинах"],
+      },
+      team: {
+        name: "Долучаюся до команди",
+        for: "На частину або повну ставку, у вашому продукті",
+        points: ["Функції у вашому коді React чи React Native", "Code review та agile-практики", "Чітка письмова комунікація англійською, польською чи українською", "Нотатки передачі до всього, чого торкнуся"],
+      },
     },
   },
   contact: {

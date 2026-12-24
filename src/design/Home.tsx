@@ -7,7 +7,7 @@ import { Chrome, type NavItem } from "./Chrome";
 import { extra } from "./copy";
 import { Hero } from "./Hero";
 import { ProjectIndex } from "./ProjectIndex";
-import { Approach, Contact, Education, Experience, More, Proof, Services, Tools } from "./Sections";
+import { Approach, Contact, Education, Experience, Languages, Packages, Proof, Recognition, Services, Tools } from "./Sections";
 import { Work } from "./Work";
 
 export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
@@ -16,11 +16,13 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
     { id: "projects", label: dict.projects.title },
     { id: "approach", label: dict.nav.approach },
     { id: "services", label: dict.nav.services },
+    { id: "packages", label: extra[lang].packages },
     { id: "experience", label: dict.nav.experience },
     { id: "tools", label: dict.stack.title },
     { id: "proof", label: dict.proof.title },
     { id: "education", label: dict.education.title },
-    { id: "languages", label: dict.more.title },
+    { id: "languages", label: dict.languages.title },
+    { id: "recognition", label: dict.recognition.title },
     { id: "contact", label: dict.nav.contact },
   ];
   const [active, setActive] = useState("");
@@ -62,11 +64,13 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
         <ProjectIndex dict={dict} />
         <Approach dict={dict} />
         <Services dict={dict} />
+        <Packages dict={dict} />
         <Experience dict={dict} />
         <Tools dict={dict} />
         <Proof dict={dict} />
         <Education dict={dict} />
-        <More dict={dict} />
+        <Languages dict={dict} />
+        <Recognition dict={dict} />
         <Contact dict={dict} />
       </main>
       <footer className="db-foot">
