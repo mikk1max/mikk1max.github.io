@@ -4,7 +4,8 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import type { Dict } from "@/content/en";
-import { site } from "@/content/site";
+import { heroShots, site } from "@/content/site";
+import { shotSrc, shots } from "@/content/shots";
 import { Words } from "./Reveal";
 
 const ease = [0.2, 0.7, 0.2, 1] as const;
@@ -36,10 +37,10 @@ export function Hero({ dict }: { dict: Dict }) {
     <section id="top" className="hero" ref={ref}>
       <motion.figure className="hero-work" style={{ y: workY }} {...reveal(0.15)}>
         <Image
-          src="/work/genichesk-d.webp"
+          src={shotSrc(heroShots.main, "desktop", "light")}
           alt={dict.hero.alt.main}
-          width={1440}
-          height={900}
+          width={shots[heroShots.main].size.desktop[0]}
+          height={shots[heroShots.main].size.desktop[1]}
           priority
           sizes="(max-width: 900px) 100vw, 58vw"
         />
@@ -47,12 +48,19 @@ export function Hero({ dict }: { dict: Dict }) {
 
       <motion.div className="hero-phones" style={{ y: phoneY }}>
         {[
-          { src: "/work/bilozerka-m.webp", alt: dict.hero.alt.a },
-          { src: "/work/frekwencjomat-m.webp", alt: dict.hero.alt.b },
-          { src: "/work/hourflow-m.webp", alt: dict.hero.alt.c },
+          { id: heroShots.phones[0], alt: dict.hero.alt.a },
+          { id: heroShots.phones[1], alt: dict.hero.alt.b },
+          { id: heroShots.phones[2], alt: dict.hero.alt.c },
         ].map((p, i) => (
-          <motion.figure key={p.src} className="phone" {...rise(0.55 + i * 0.12)}>
-            <Image src={p.src} alt={p.alt} width={430} height={932} sizes="(max-width: 900px) 30vw, 11vw" priority />
+          <motion.figure key={p.id} className="phone" {...rise(0.55 + i * 0.12)}>
+            <Image
+              src={shotSrc(p.id, "phone", "light")}
+              alt={p.alt}
+              width={shots[p.id].size.phone[0]}
+              height={shots[p.id].size.phone[1]}
+              sizes="(max-width: 900px) 30vw, 11vw"
+              priority
+            />
           </motion.figure>
         ))}
       </motion.div>
