@@ -125,6 +125,7 @@ const uk: Dict = {
   approach: {
     title: "Один розробник або частина вашої команди.",
     intro: "Я працював у чотирьох ролях. Оберіть ту, що пасує вашому проєкту.",
+    proofLabel: "Видно в",
     roles: [
       {
         name: "Єдиний розробник",
@@ -201,6 +202,9 @@ const uk: Dict = {
   },
   stack: {
     title: "Інструменти, з якими працюю",
+    hint: "Оберіть інструмент, щоб побачити проєкти, де я його використав.",
+    pick: "Оберіть інструмент: число показує, у скількох проєктах він є.",
+    usedIn: " використано в: ",
     groups: {
       mobile: "Мобільна розробка",
       web: "Веб",
@@ -238,12 +242,12 @@ const uk: Dict = {
     universities: {
       title: "Університети",
       items: [
-        { id: "neoversity", name: "Neoversity / WOOLF", detail: "Магістр, Computer Software Engineering", when: "2025 до 2027" },
-        { id: "lut", name: "Люблінська політехніка", detail: "Бакалавр-інженер, Computer Software Engineering, оцінка 4,5 з 5", when: "2021 до 2025" },
+        { id: "neoversity", name: "Neoversity / WOOLF", detail: "Computer Software Engineering, магістр", when: "2025 до 2027" },
+        { id: "lut", name: "Люблінська політехніка", detail: "Computer Software Engineering, бакалавр-інженер", when: "2021 до 2025" },
         {
           id: "kai",
           name: "Київський авіаційний інститут",
-          detail: "Кібербезпека, бакалаврська програма англійською мовою",
+          detail: "Кібербезпека, бакалавр",
           when: "2021 до 2022",
           moved: "Перевівся до Любліна у 2022",
         },
@@ -253,9 +257,9 @@ const uk: Dict = {
       title: "Сертифікати й курси",
       items: [
         { id: "google-ai", name: "Google AI Professional Certificate", detail: "Google", when: "вер. 2026" },
-        { id: "princeton-b2", name: "Англійська CEFR B2, результат Very Good", detail: "Princeton Language Academy, 30 годин", when: "груд. 2025" },
-        { id: "goit", name: "Full Stack JS Developer", detail: "GoIT: HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Git", when: "трав. 2025" },
-        { id: "it-elit", name: "Основи створення вебсайтів", detail: "IT-Elit: HTML і CSS", when: "січ. 2018" },
+        { id: "princeton-b2", name: "Англійська, CEFR B2", detail: "Princeton Language Academy", when: "груд. 2025" },
+        { id: "goit", name: "Full Stack JS Developer", detail: "GoIT", when: "трав. 2025" },
+        { id: "it-elit", name: "Основи створення вебсайтів", detail: "IT-Elit", when: "січ. 2018" },
       ],
     },
   },
@@ -263,19 +267,20 @@ const uk: Dict = {
     title: "Мови",
     items: [
       { name: "Польська", level: "Професійна" },
-      { name: "Англійська", level: "B2, оцінювання в грудні 2025" },
-      { name: "Російська", level: "Вільно" },
+      { name: "Англійська", level: "Вище середнього, B2" },
       { name: "Українська", level: "Рідна" },
+      { name: "Російська", level: "Вільно" },
     ],
   },
   awards: {
     title: "Нагороди та публікації",
     items: [
-      { id: "award-komora", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News, за створення сайту проєкту", when: "вер. 2025" },
+      { id: "award-komora", kind: "Нагорода", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News", when: "вер. 2025" },
       {
           id: "pub-auth",
+          kind: "Публікація",
           name: "«Authentication Technologies in Our Lives»",
-          detail: "Конференція «Challenges of Science Today», Національний авіаційний університет, Київ",
+          detail: "Challenges of Science Today, Національний авіаційний університет",
           when: "трав. 2022",
         },
     ],

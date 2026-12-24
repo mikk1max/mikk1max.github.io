@@ -7,7 +7,8 @@ import { Chrome, type NavItem } from "./Chrome";
 import { extra } from "./copy";
 import { Hero } from "./Hero";
 import { ProjectIndex } from "./ProjectIndex";
-import { Approach, Awards, Contact, Education, Experience, Proof, Services, Start, Tools } from "./Sections";
+import { Approach, Experience, Proof, Services, Tools } from "./Interactive";
+import { Awards, Contact, Education, Start } from "./Sections";
 import { Work } from "./Work";
 
 export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
