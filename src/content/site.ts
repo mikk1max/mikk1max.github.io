@@ -79,11 +79,18 @@ export const projects: Project[] = [
     url: "https://sk.econews.org.ua/",
     stack: ["React", "Admin dashboard"],
   },
+  // Client names and links are confidential: no url, no screenshots, no names anywhere.
   {
-    id: "b2b",
+    id: "b2bTrade",
     year: "2025",
     status: "private",
-    stack: ["React", "Landing pages"],
+    stack: ["React", "Responsive website"],
+  },
+  {
+    id: "b2bFinance",
+    year: "2025",
+    status: "private",
+    stack: ["React", "Responsive website"],
   },
   {
     id: "rent",
