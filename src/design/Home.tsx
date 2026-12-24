@@ -13,7 +13,6 @@ import { Work } from "./Work";
 export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
   const items: NavItem[] = [
     { id: "work", label: dict.nav.work },
-    { id: "projects", label: dict.projects.title },
     { id: "approach", label: dict.nav.approach },
     { id: "services", label: dict.nav.services },
     { id: "experience", label: dict.nav.experience },
@@ -21,6 +20,7 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
     { id: "proof", label: dict.proof.title },
     { id: "education", label: dict.education.title },
     { id: "awards", label: dict.awards.title },
+    { id: "projects", label: dict.projects.title },
     { id: "start", label: extra[lang].start },
     { id: "contact", label: dict.nav.contact },
   ];
@@ -60,7 +60,6 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
       <main id="main" className="db-main">
         <Hero dict={dict} />
         <Work dict={dict} />
-        <ProjectIndex dict={dict} />
         <Approach dict={dict} />
         <Services dict={dict} />
         <Experience dict={dict} />
@@ -68,6 +67,7 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
         <Proof dict={dict} />
         <Education dict={dict} />
         <Awards dict={dict} />
+        <ProjectIndex dict={dict} />
         <Start dict={dict} />
         <Contact dict={dict} />
       </main>

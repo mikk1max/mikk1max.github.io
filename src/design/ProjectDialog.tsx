@@ -12,6 +12,7 @@ export function ProjectDialog({ id, dict, onClose }: { id: string; dict: Dict; o
   const ref = useRef<HTMLDialogElement>(null);
   const project = projectById(id);
   const t = dict.projects.items[id as keyof typeof dict.projects.items];
+  const lab = dict.projects.labels;
   const total = shots[id].screens;
   const [screen, setScreen] = useState(1);
   const labels = dict.ui.viewer;
@@ -52,7 +53,7 @@ export function ProjectDialog({ id, dict, onClose }: { id: string; dict: Dict; o
         <header className="db-dlg-head">
           <div>
             <p className="db-dlg-meta">
-              {project.year} · {t.role}
+              {project.year} · {lab.types[project.type]} · {lab.roles[project.role]}
             </p>
             <h3 id="dlg-title" className="db-dlg-title">
               {t.name}
