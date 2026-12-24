@@ -1,7 +1,7 @@
 "use client";
 
-import { cubicBezier, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { flagship, projectById, type FlagshipId } from "@/content/site";
 import { DeviceShowcase } from "@/components/DeviceShowcase";
@@ -10,8 +10,11 @@ import { ProjectDialog } from "./ProjectDialog";
 import { useMedia } from "./hooks";
 import { SectionHead } from "./primitives";
 
-const HOLD = 0.34; // share of each step during which a panel rests
-const END = 0.93; // the last panel is reached at this share of the pinned scroll
+// The gallery is pinned while the page scrolls. The scroll position only decides WHICH project is
+// shown; the slide between projects is a timed animation. So the page can never rest between two
+// projects, and a trackpad, a wheel and a touch screen all behave the same.
+const SLIDE = { type: "spring", stiffness: 110, damping: 22, mass: 0.9 } as const;
+const HYSTERESIS = 0.035; // share of the pinned scroll a visitor must pass before the next project takes over
 
 export function Work({ dict }: { dict: Dict }) {
   const n = flagship.length;
@@ -19,125 +22,50 @@ export function Work({ dict }: { dict: Dict }) {
   const reduce = useReducedMotion();
   const wide = useMedia("(min-width: 900px)");
   const pinned = wide && !reduce;
-
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-
-  const [inputs, outputs] = useMemo(() => {
-    const step = END / (n - 1);
-    const i: number[] = [];
-    const o: string[] = [];
-    for (let k = 0; k < n; k++) {
-      const arrive = k * step;
-      i.push(arrive);
-      o.push(`${(-k / n) * 100}%`);
-      if (k < n - 1) {
-        i.push(arrive + step * HOLD);
-        o.push(`${(-k / n) * 100}%`);
-      }
-    }
-    i.push(1);
-    o.push(`${(-(n - 1) / n) * 100}%`);
-    return [i, o];
-  }, [n]);
-
-  const x = useTransform(scrollYProgress, inputs, outputs, { ease: cubicBezier(0.7, 0, 0.25, 1) });
-  const line = useTransform(scrollYProgress, [0, END], [0, 1], { clamp: true });
-
+  const [index, setIndex] = useState(0);
+  const indexRef = useRef(0);
+  const x = useMotionValue(0);
+  const line = useMotionValue((1 / n) * 1);
   const [open, setOpen] = useState<string | null>(null);
   const opener = useRef<HTMLElement | null>(null);
 
-  // Scroll assist: when the page comes to rest between two projects it glides on to the next one
-  // in the direction of travel (or back, after a very small nudge), so it never stops half way.
-  useEffect(() => {
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
     if (!pinned) return;
-    const snaps = () => {
-      const el = ref.current;
-      if (!el) return [];
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      const range = el.offsetHeight - window.innerHeight;
-      return Array.from({ length: n }, (_, k) => top + (k / (n - 1)) * END * range + 2);
-    };
-    let timer = 0;
-    let touching = false;
-    let auto = false;
-    let startY = window.scrollY;
-    let lastY = window.scrollY;
-    let dir = 0;
-    let fresh = true;
+    const cur = indexRef.current;
+    // each project owns a band of the scroll; moving into a neighbour's band needs a little extra
+    let next = cur;
+    if (p > (cur + 1) / n + HYSTERESIS) next = Math.min(n - 1, Math.floor(p * n - HYSTERESIS));
+    else if (p < cur / n - HYSTERESIS) next = Math.max(0, Math.floor(p * n + HYSTERESIS));
+    if (next !== cur) {
+      indexRef.current = next;
+      setIndex(next);
+    }
+  });
 
-    const settle = () => {
-      const pts = snaps();
-      const y = window.scrollY;
-      if (!pts.length || y < pts[0] - 1 || y > pts[n - 1] + 1) {
-        auto = false;
-        fresh = true;
-        return;
-      }
-      const nearest = pts.reduce((a, b) => (Math.abs(b - y) < Math.abs(a - y) ? b : a));
-      if (Math.abs(nearest - y) <= 3) {
-        auto = false;
-        fresh = true;
-        return;
-      }
-      let target = nearest;
-      if (Math.abs(y - startY) > 24 && dir !== 0) {
-        const ahead = dir > 0 ? pts.filter((p) => p > y - 3) : pts.filter((p) => p < y + 3);
-        if (ahead.length) target = dir > 0 ? Math.min(...ahead) : Math.max(...ahead);
-      }
-      auto = true;
-      fresh = true;
-      window.scrollTo({ top: target, behavior: "smooth" });
-    };
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (!auto) {
-        if (fresh) {
-          startY = lastY;
-          fresh = false;
-        }
-        if (y !== lastY) dir = y > lastY ? 1 : -1;
-      }
-      lastY = y;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => !touching && settle(), 140);
-    };
-    const interrupt = () => {
-      auto = false;
-    };
-    const down = () => {
-      touching = true;
-      auto = false;
-    };
-    const up = () => {
-      touching = false;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(settle, 140);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("wheel", interrupt, { passive: true });
-    window.addEventListener("keydown", interrupt);
-    window.addEventListener("touchstart", down, { passive: true });
-    window.addEventListener("touchend", up, { passive: true });
-    window.addEventListener("touchcancel", up, { passive: true });
+  useEffect(() => {
+    if (!pinned) {
+      x.set(0);
+      return;
+    }
+    const a = animate(x, -index * (100 / n), SLIDE);
+    const b = animate(line, (index + 1) / n, { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] });
     return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("wheel", interrupt);
-      window.removeEventListener("keydown", interrupt);
-      window.removeEventListener("touchstart", down);
-      window.removeEventListener("touchend", up);
-      window.removeEventListener("touchcancel", up);
+      a.stop();
+      b.stop();
     };
-  }, [pinned, n]);
+  }, [index, n, pinned, x, line]);
 
-  // Keyboard users tabbing into an off-screen panel pull the page to it.
-  const focusPanel = (index: number) => {
-    if (!pinned || !ref.current) return;
+  // Keyboard users tabbing into an off-screen panel pull the page to that project.
+  const focusPanel = (i: number) => {
+    if (!pinned || !ref.current || i === indexRef.current) return;
     const top = ref.current.getBoundingClientRect().top + window.scrollY;
     const range = ref.current.offsetHeight - window.innerHeight;
-    const target = top + (index / (n - 1)) * END * range + 2;
-    if (Math.abs(window.scrollY - target) > 4) window.scrollTo({ top: target, behavior: "auto" });
+    window.scrollTo({ top: top + ((i + 0.5) / n) * range, behavior: "auto" });
   };
+
+  const xPct = useTransform(x, (v) => `${v}%`);
 
   return (
     <section id="work" className="db-section" aria-labelledby="work-title">
@@ -149,7 +77,7 @@ export function Work({ dict }: { dict: Dict }) {
               <motion.i style={{ scaleX: pinned ? line : 1 }} />
             </span>
           </div>
-          <motion.ul className="db-track" style={pinned ? { x } : undefined}>
+          <motion.ul className="db-track" style={pinned ? { x: xPct } : undefined}>
             {flagship.map((id, idx) => (
               <Panel
                 key={id}
