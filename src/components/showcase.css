@@ -91,9 +91,9 @@
 }
 .sc-ipad {
   position: absolute;
-  left: 62cqw;
-  bottom: 4cqw;
-  width: 22cqw;
+  left: 61cqw;
+  bottom: 3.5cqw;
+  width: 23cqw;
   padding: 0.85cqw;
   border-radius: 2.2cqw;
   background: #0b0b0d;
@@ -113,31 +113,32 @@
     inset 0 0 0 0.12cqw #4d4d54,
     0 2cqw 2.4cqw rgb(0 0 0 / 0.36);
 }
-.sc-iphone::after {
-  content: "";
-  position: absolute;
-  top: 1.15cqw;
-  left: 50%;
-  width: 3.4cqw;
-  height: 0.95cqw;
-  transform: translateX(-50%);
-  border-radius: 1cqw;
-  background: #000;
-  z-index: 2;
-}
 .sc-screen {
   position: relative;
   overflow: hidden;
-  background: #fff;
+  background: #000;
+}
+/* the Dynamic Island: real phone screenshots leave the island area empty */
+.sc-iphone .sc-screen::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 1.3%;
+  left: 50%;
+  width: 31.5%;
+  height: 4.2%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
 }
 .sc-lid .sc-screen {
   border-radius: 0.35cqw;
 }
 .sc-ipad .sc-screen {
-  border-radius: 1.5cqw;
+  border-radius: 1.2cqw;
 }
 .sc-iphone .sc-screen {
-  border-radius: 1.9cqw;
+  border-radius: 13.7% / 6.3%;
 }
 .sc-screen img {
   object-fit: cover;
