@@ -7,16 +7,16 @@ export const devices: Device[] = ["desktop", "tablet", "phone"];
 export type Shot = { themes: Theme[]; screens: number; size: Partial<Record<Device, [number, number]>> };
 
 export const shots: Record<string, Shot> = {
-  bilozerka: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [820, 1180], phone: [640, 1385] } },
-  cv: { themes: ["light"], screens: 4, size: { desktop: [1440, 900], tablet: [820, 1180], phone: [640, 1385] } },
-  fitplan: { themes: ["light", "dark"], screens: 5, size: { desktop: [1440, 900], tablet: [820, 1180], phone: [640, 1385] } },
-  foodies: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [820, 1180], phone: [640, 1385] } },
-  frekwencjomat: { themes: ["light", "dark"], screens: 5, size: { desktop: [1440, 900], tablet: [820, 1180], phone: [640, 1385] } },
-  genichesk: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [820, 1180], phone: [640, 1385] } },
-  hourflow: { themes: ["light", "dark"], screens: 5, size: { desktop: [1440, 900], tablet: [820, 1180], phone: [640, 1385] } },
-  repair: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [820, 1180], phone: [640, 1385] } },
-  vitadent: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [820, 1180], phone: [640, 1385] } },
-  yachtjet: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [820, 1180], phone: [640, 1385] } },
+  bilozerka: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
+  cv: { themes: ["light"], screens: 4, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
+  fitplan: { themes: ["light", "dark"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
+  foodies: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
+  frekwencjomat: { themes: ["light", "dark"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
+  genichesk: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
+  hourflow: { themes: ["light", "dark"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
+  repair: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
+  vitadent: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
+  yachtjet: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
 };
 
 export const shotSrc = (id: string, device: Device, theme: Theme, screen = 1) => `/work/${id}-${screen}-${device}-${theme}.webp`;
