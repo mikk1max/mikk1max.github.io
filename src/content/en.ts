@@ -123,6 +123,7 @@ const en = {
   approach: {
     title: "One developer or part of your team.",
     intro: "I have done the job in four different roles. Pick the one that fits your project.",
+    proofLabel: "Seen in",
     roles: [
       {
         name: "Sole developer",
@@ -199,6 +200,9 @@ const en = {
   },
   stack: {
     title: "Tools I work with",
+    hint: "Pick a tool to see the projects where I used it.",
+    pick: "Pick a tool: the number is how many of my projects use it.",
+    usedIn: " is used in ",
     groups: {
       mobile: "Mobile",
       web: "Web",
@@ -236,12 +240,12 @@ const en = {
     universities: {
       title: "Universities",
       items: [
-        { id: "neoversity", name: "Neoversity / WOOLF", detail: "MSc, Computer Software Engineering", when: "2025 to 2027" },
-        { id: "lut", name: "Lublin University of Technology", detail: "BEng, Computer Software Engineering, grade 4.5 of 5", when: "2021 to 2025" },
+        { id: "neoversity", name: "Neoversity / WOOLF", detail: "Computer Software Engineering, MSc", when: "2025 to 2027" },
+        { id: "lut", name: "Lublin University of Technology", detail: "Computer Software Engineering, BEng", when: "2021 to 2025" },
         {
           id: "kai",
           name: "Kyiv Aviation Institute",
-          detail: "Cybersecurity, a bachelor’s programme taught in English",
+          detail: "Cybersecurity, Bachelor’s",
           when: "2021 to 2022",
           moved: "Transferred to Lublin in 2022",
         },
@@ -251,9 +255,9 @@ const en = {
       title: "Certificates and courses",
       items: [
         { id: "google-ai", name: "Google AI Professional Certificate", detail: "Google", when: "Sep 2026" },
-        { id: "princeton-b2", name: "English CEFR B2, result Very Good", detail: "Princeton Language Academy, 30 hours", when: "Dec 2025" },
-        { id: "goit", name: "Full Stack JS Developer", detail: "GoIT: HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Git", when: "May 2025" },
-        { id: "it-elit", name: "Fundamentals of Website Development", detail: "IT-Elit: HTML and CSS", when: "Jan 2018" },
+        { id: "princeton-b2", name: "English, CEFR B2", detail: "Princeton Language Academy", when: "Dec 2025" },
+        { id: "goit", name: "Full Stack JS Developer", detail: "GoIT", when: "May 2025" },
+        { id: "it-elit", name: "Fundamentals of Website Development", detail: "IT-Elit", when: "Jan 2018" },
       ],
     },
   },
@@ -261,19 +265,20 @@ const en = {
     title: "Languages",
     items: [
       { name: "Polish", level: "Professional" },
-      { name: "English", level: "B2, assessed in Dec 2025" },
-      { name: "Russian", level: "Fluent" },
+      { name: "English", level: "Upper-intermediate, B2" },
       { name: "Ukrainian", level: "Native" },
+      { name: "Russian", level: "Fluent" },
     ],
   },
   awards: {
     title: "Awards",
     items: [
-      { id: "award-komora", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News, for building the project website", when: "Sep 2025" },
+      { id: "award-komora", kind: "Award", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News", when: "Sep 2025" },
       {
           id: "pub-auth",
+          kind: "Publication",
           name: "“Authentication Technologies in Our Lives”",
-          detail: "Conference “Challenges of Science Today”, National Aviation University, Kyiv",
+          detail: "Challenges of Science Today, National Aviation University",
           when: "May 2022",
         },
     ],

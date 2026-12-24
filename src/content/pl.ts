@@ -125,6 +125,7 @@ const pl: Dict = {
   approach: {
     title: "Jeden programista albo część twojego zespołu.",
     intro: "Pracowałem w czterech rolach. Wybierz tę, która pasuje do twojego projektu.",
+    proofLabel: "Widać w",
     roles: [
       {
         name: "Jedyny programista",
@@ -201,6 +202,9 @@ const pl: Dict = {
   },
   stack: {
     title: "Narzędzia, z którymi pracuję",
+    hint: "Wybierz narzędzie, żeby zobaczyć projekty, w których go użyłem.",
+    pick: "Wybierz narzędzie: liczba to projekty, w których go używam.",
+    usedIn: " jest użyte w: ",
     groups: {
       mobile: "Mobile",
       web: "Web",
@@ -238,12 +242,12 @@ const pl: Dict = {
     universities: {
       title: "Uczelnie",
       items: [
-        { id: "neoversity", name: "Neoversity / WOOLF", detail: "Magister, Computer Software Engineering", when: "2025 do 2027" },
-        { id: "lut", name: "Politechnika Lubelska", detail: "Inżynier, Computer Software Engineering, ocena 4,5 z 5", when: "2021 do 2025" },
+        { id: "neoversity", name: "Neoversity / WOOLF", detail: "Computer Software Engineering, magister", when: "2025 do 2027" },
+        { id: "lut", name: "Politechnika Lubelska", detail: "Computer Software Engineering, inżynier", when: "2021 do 2025" },
         {
           id: "kai",
           name: "Kijowski Instytut Lotnictwa",
-          detail: "Cyberbezpieczeństwo, studia licencjackie w języku angielskim",
+          detail: "Cyberbezpieczeństwo, licencjat",
           when: "2021 do 2022",
           moved: "Przeniosłem się do Lublina w 2022",
         },
@@ -253,9 +257,9 @@ const pl: Dict = {
       title: "Certyfikaty i kursy",
       items: [
         { id: "google-ai", name: "Google AI Professional Certificate", detail: "Google", when: "wrz 2026" },
-        { id: "princeton-b2", name: "Angielski CEFR B2, wynik Very Good", detail: "Princeton Language Academy, 30 godzin", when: "gru 2025" },
-        { id: "goit", name: "Full Stack JS Developer", detail: "GoIT: HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Git", when: "maj 2025" },
-        { id: "it-elit", name: "Podstawy tworzenia stron internetowych", detail: "IT-Elit: HTML i CSS", when: "sty 2018" },
+        { id: "princeton-b2", name: "Angielski, CEFR B2", detail: "Princeton Language Academy", when: "gru 2025" },
+        { id: "goit", name: "Full Stack JS Developer", detail: "GoIT", when: "maj 2025" },
+        { id: "it-elit", name: "Podstawy tworzenia stron internetowych", detail: "IT-Elit", when: "sty 2018" },
       ],
     },
   },
@@ -263,19 +267,20 @@ const pl: Dict = {
     title: "Języki",
     items: [
       { name: "Polski", level: "Zawodowy" },
-      { name: "Angielski", level: "B2, egzamin w grudniu 2025" },
-      { name: "Rosyjski", level: "Biegły" },
+      { name: "Angielski", level: "Średnio zaawansowany wyższy, B2" },
       { name: "Ukraiński", level: "Ojczysty" },
+      { name: "Rosyjski", level: "Biegły" },
     ],
   },
   awards: {
     title: "Nagrody i publikacje",
     items: [
-      { id: "award-komora", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News, za budowę strony projektu", when: "wrz 2025" },
+      { id: "award-komora", kind: "Nagroda", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News", when: "wrz 2025" },
       {
           id: "pub-auth",
+          kind: "Publikacja",
           name: "„Authentication Technologies in Our Lives”",
-          detail: "Konferencja „Challenges of Science Today”, Narodowy Uniwersytet Lotniczy, Kijów",
+          detail: "Challenges of Science Today, Narodowy Uniwersytet Lotniczy",
           when: "maj 2022",
         },
     ],
