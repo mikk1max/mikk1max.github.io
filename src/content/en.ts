@@ -8,6 +8,7 @@ const en = {
     skip: "Skip to content",
     menu: "Menu",
     close: "Close",
+    theme: "Toggle light and dark theme",
     language: "Language",
     visit: "Open live site",
     openRepo: "Open releases",

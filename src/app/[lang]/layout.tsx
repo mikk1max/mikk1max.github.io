@@ -42,8 +42,14 @@ export default async function LangLayout({
 }) {
   const { lang } = await params;
   return (
-    <html lang={lang} className={onest.variable}>
+    <html lang={lang} className={onest.variable} suppressHydrationWarning>
       <head>
+        <script
+          // Applies a stored theme choice before first paint, so there is no flash.
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}`,
+          }}
+        />
         <noscript>
           <style>{`[style*="opacity: 0"],[style*="opacity:0"]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>

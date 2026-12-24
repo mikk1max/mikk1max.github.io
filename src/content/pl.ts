@@ -10,6 +10,7 @@ const pl: Dict = {
     skip: "Przejdź do treści",
     menu: "Menu",
     close: "Zamknij",
+    theme: "Przełącz motyw jasny i ciemny",
     language: "Język",
     visit: "Otwórz stronę",
     openRepo: "Otwórz wydania",
