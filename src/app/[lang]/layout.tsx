@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { langs, site } from "@/content/site";
-import { getDict } from "@/lib/i18n";
-import { onest } from "@/lib/fonts";
-import { DesignSwitcher } from "@/components/DesignSwitcher";
 import { ThemeScript } from "@/components/ThemeScript";
-import type { Lang } from "@/content/site";
-import "@/app/globals.css";
+import { langs, site } from "@/content/site";
+import "@/app/root.css";
+import "@/design/design.css";
+import { fontClasses } from "@/design/fonts";
+import { getDict } from "@/lib/i18n";
 
 export function generateStaticParams() {
   return langs.map((lang) => ({ lang }));
@@ -36,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   };
 }
 
-export default async function LangLayout({
+export default async function Layout({
   children,
   params,
 }: {
@@ -45,17 +44,14 @@ export default async function LangLayout({
 }) {
   const { lang } = await params;
   return (
-    <html lang={lang} className={onest.variable} suppressHydrationWarning>
+    <html lang={lang} className={fontClasses} suppressHydrationWarning>
       <head>
         <ThemeScript />
         <noscript>
           <style>{`[style*="opacity: 0"],[style*="opacity:0"]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>
       </head>
-      <body>
-        {children}
-        <DesignSwitcher lang={lang as Lang} current="a" />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

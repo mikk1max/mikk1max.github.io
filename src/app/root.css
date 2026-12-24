@@ -1,0 +1,25 @@
+/* Only what the language redirect page and the theme switch animation need. */
+:root { color-scheme: light dark; }
+body { margin: 0; font-family: system-ui, sans-serif; }
+.redirect {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  font-size: 1.25rem;
+}
+.redirect ul {
+  display: flex;
+  gap: 1.25rem;
+}
+
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
