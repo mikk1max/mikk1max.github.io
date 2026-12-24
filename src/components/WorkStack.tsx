@@ -1,36 +1,34 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
 import type { Dict } from "@/content/en";
-import { featured, projects } from "@/content/site";
+import { demoData, flagship, projectById, type FlagshipId } from "@/content/site";
 import { Reveal } from "./Reveal";
-
-type Item = (typeof featured)[number];
+import { Viewer } from "./Viewer";
 
 function Card({
-  item,
+  id,
   index,
   total,
   progress,
   dict,
 }: {
-  item: Item;
+  id: FlagshipId;
   index: number;
   total: number;
   progress: MotionValue<number>;
   dict: Dict;
 }) {
   const reduce = useReducedMotion();
-  const copy = dict.work.items[item.id];
-  const project = projects.find((p) => p.id === item.id)!;
+  const copy = dict.work.items[id];
+  const project = projectById(id);
   const start = index / total;
   const end = (index + 1) / total;
   const last = index === total - 1;
   const scale = useTransform(progress, [start, end], [1, last || reduce ? 1 : 0.93]);
   const shade = useTransform(progress, [start, end], [0, last || reduce ? 0 : 0.4]);
-  const note = item.id === "frekwencjomat" || item.id === "hourflow" ? dict.ui.loginNote : dict.ui.screenNote;
+  const note = (demoData as readonly string[]).includes(id) ? dict.ui.demoNote : dict.ui.screenNote;
 
   return (
     <motion.article className="card" style={{ scale, ["--i" as string]: index }}>
@@ -49,26 +47,9 @@ function Card({
           </a>
         )}
       </div>
-      <figure className="card-shot">
-        <Image
-          src={item.image}
-          alt={`${copy.name}: ${note.toLowerCase()}`}
-          width={1440}
-          height={900}
-          sizes="(max-width: 900px) 100vw, 60vw"
-        />
-        {item.phone && (
-          <Image
-            className="card-phone"
-            src={item.phone}
-            alt=""
-            width={430}
-            height={932}
-            sizes="(max-width: 900px) 28vw, 14vw"
-          />
-        )}
-        <figcaption>{note}</figcaption>
-      </figure>
+      <div className="card-shot">
+        <Viewer id={id} alt={`${copy.name}: ${note.toLowerCase()}`} note={note} labels={dict.ui.viewer} />
+      </div>
       <motion.span className="card-shade" style={{ opacity: shade }} aria-hidden="true" />
     </motion.article>
   );
@@ -88,8 +69,8 @@ export function WorkStack({ dict }: { dict: Dict }) {
         </Reveal>
       </div>
       <div className="stack" ref={ref}>
-        {featured.map((item, i) => (
-          <Card key={item.id} item={item} index={i} total={featured.length} progress={scrollYProgress} dict={dict} />
+        {flagship.map((id, i) => (
+          <Card key={id} id={id} index={i} total={flagship.length} progress={scrollYProgress} dict={dict} />
         ))}
       </div>
     </section>
