@@ -6,7 +6,7 @@ import type { Dict } from "@/content/en";
 import { flagship, projectById, type FlagshipId } from "@/content/site";
 import { DeviceShowcase } from "@/components/DeviceShowcase";
 import Image from "next/image";
-import { shotSrc, shots } from "@/content/shots";
+import { shotSrc, shots, type Device } from "@/content/shots";
 import { ProjectDialog } from "./ProjectDialog";
 import { useMedia } from "./hooks";
 import { SectionHead } from "./primitives";
@@ -519,6 +519,351 @@ function WorkSplit({ dict, onOpen }: { dict: Dict; onOpen: Open }) {
   );
 }
 
+function Pic({ id, device = "desktop", screen = 1, sizes }: { id: FlagshipId; device?: Device; screen?: number; sizes: string }) {
+  const [w, h] = shots[id].size[device] ?? [1440, 900];
+  return <Image src={shotSrc(id, device, "light", screen)} alt="" width={w} height={h} sizes={sizes} />;
+}
+
+// Console: type to filter, arrows to move, the answer opens on the right.
+function WorkConsole({ dict, onOpen }: { dict: Dict; onOpen: Open }) {
+  const [q, setQ] = useState("");
+  const [sel, setSel] = useState(0);
+  const list = flagship.filter((f) => `${dict.work.items[f].name} ${dict.work.items[f].kicker} ${projectById(f).stack.join(" ")}`.toLowerCase().includes(q.toLowerCase()));
+  const id = list[Math.min(sel, list.length - 1)];
+  return (
+    <div className="db-con">
+      <div className="db-con-term">
+        <label className="db-con-prompt">
+          <span aria-hidden="true">$ open</span>
+          <input
+            value={q}
+            placeholder="react, supabase, 2026…"
+            aria-label="Filter projects"
+            onChange={(e) => {
+              setQ(e.target.value);
+              setSel(0);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowDown") {
+                e.preventDefault();
+                setSel((x) => Math.min(list.length - 1, x + 1));
+              }
+              if (e.key === "ArrowUp") {
+                e.preventDefault();
+                setSel((x) => Math.max(0, x - 1));
+              }
+            }}
+          />
+        </label>
+        <ul role="listbox" aria-label={dict.work.title}>
+          {list.map((f) => (
+            <li key={f} role="option" aria-selected={f === id}>
+              <button type="button" className={f === id ? "is-on" : ""} onClick={() => setSel(list.indexOf(f))}>
+                <span>{f === id ? ">" : " "}</span> {dict.work.items[f].name}
+                <em>{projectById(f).year}</em>
+              </button>
+            </li>
+          ))}
+          {list.length === 0 ? <li className="db-con-none">no match</li> : null}
+        </ul>
+      </div>
+      <div className="db-con-out" aria-live="polite">
+        {id ? (
+          <motion.div key={id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+            <DeviceShowcase id={id} alt={dict.work.items[id].name} labels={dict.ui.viewer} priority />
+            <div className="db-stage-text">
+              <p className="db-panel-kick">{dict.work.items[id].kicker}</p>
+              <Facts id={id} dict={dict} onOpen={onOpen} />
+            </div>
+          </motion.div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+// Marquee: two rows of home pages drifting in opposite directions; hover pauses.
+function WorkMarquee({ dict, onOpen }: { dict: Dict; onOpen: Open }) {
+  const row = (rev: boolean) => (
+    <div className={`db-mq-row${rev ? " is-rev" : ""}`}>
+      {[0, 1].map((copy) => (
+        <ul key={copy} aria-hidden={copy === 1 || undefined}>
+          {(rev ? [...flagship].reverse() : flagship).map((f) => (
+            <li key={f}>
+              <button type="button" tabIndex={copy === 1 ? -1 : 0} onClick={(e) => onOpen(f, e.currentTarget)}>
+                <Pic id={f} sizes="24rem" />
+                <span>{dict.work.items[f].name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  );
+  return (
+    <div className="db-mq">
+      {row(false)}
+      {row(true)}
+    </div>
+  );
+}
+
+// Deck: a pile of cards; the top one is read, a click sends it to the back.
+function WorkDeck({ dict, onOpen }: { dict: Dict; onOpen: Open }) {
+  const n = flagship.length;
+  const [top, setTop] = useState(0);
+  const id = flagship[top];
+  const t = dict.work.items[id];
+  return (
+    <div className="db-deck">
+      <div className="db-deck-pile">
+        {flagship.map((f, k) => {
+          const p = (k - top + n) % n;
+          return (
+            <motion.button
+              key={f}
+              type="button"
+              className="db-deck-card"
+              aria-label={dict.work.items[f].name}
+              tabIndex={p === 0 ? 0 : -1}
+              onClick={() => setTop((x) => (x + 1) % n)}
+              animate={{ x: p * 26, y: p * -14, rotate: p === 0 ? 0 : (p % 2 ? 1 : -1) * (1 + p * 0.8), scale: 1 - p * 0.04, zIndex: n - p, opacity: p > 3 ? 0 : 1 }}
+              transition={{ type: "spring", stiffness: 160, damping: 20 }}
+            >
+              <Pic id={f} sizes="44rem" />
+            </motion.button>
+          );
+        })}
+      </div>
+      <div className="db-deck-text">
+        <p className="db-slides-count">
+          {top + 1} / {n}
+        </p>
+        <h3 className="db-panel-name">{t.name}</h3>
+        <p className="db-panel-kick">{t.kicker}</p>
+        <Facts id={id} dict={dict} onOpen={onOpen} />
+        <button type="button" className="db-deck-next" onClick={() => setTop((x) => (x + 1) % n)}>
+          {dict.ui.viewer.next} →
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// Coverflow: the current project in the middle, its neighbours tilted at the sides.
+function WorkCover({ dict, onOpen }: { dict: Dict; onOpen: Open }) {
+  const n = flagship.length;
+  const [i, setI] = useState(0);
+  const id = flagship[i];
+  const t = dict.work.items[id];
+  return (
+    <div className="db-cov">
+      <div className="db-cov-stage">
+        {flagship.map((f, k) => {
+          let d = k - i;
+          if (d > n / 2) d -= n;
+          if (d < -n / 2) d += n;
+          const far = Math.abs(d) > 1;
+          return (
+            <motion.button
+              key={f}
+              type="button"
+              className="db-cov-item"
+              aria-label={dict.work.items[f].name}
+              tabIndex={d === 0 ? -1 : 0}
+              onClick={() => setI(k)}
+              animate={{ x: `${d * 62}%`, scale: d === 0 ? 1 : 0.72, rotateY: d * -28, opacity: far ? 0 : d === 0 ? 1 : 0.55, zIndex: 5 - Math.abs(d) }}
+              transition={{ type: "spring", stiffness: 140, damping: 22 }}
+              style={{ pointerEvents: far ? "none" : "auto" }}
+            >
+              <Pic id={f} sizes="40rem" />
+            </motion.button>
+          );
+        })}
+      </div>
+      <div className="db-cov-text">
+        <h3 className="db-panel-name">{t.name}</h3>
+        <p className="db-panel-kick">{t.kicker}</p>
+        <Facts id={id} dict={dict} onOpen={onOpen} />
+      </div>
+    </div>
+  );
+}
+
+// Timeline: a spine with the years, projects hang off it.
+function WorkTimeline({ dict, onOpen }: { dict: Dict; onOpen: Open }) {
+  return (
+    <ol className="db-tl">
+      {flagship.map((f) => {
+        const t = dict.work.items[f];
+        return (
+          <li key={f}>
+            <p className="db-tl-year">{projectById(f).year}</p>
+            <div className="db-tl-card">
+              <button type="button" className="db-tl-pic" onClick={(e) => onOpen(f, e.currentTarget)} aria-label={`${t.name}: ${dict.ui.viewer.open}`}>
+                <Pic id={f} sizes="(min-width: 900px) 30rem, 90vw" />
+              </button>
+              <div className="db-tl-text">
+                <h3 className="db-panel-name">{t.name}</h3>
+                <p className="db-panel-kick">{t.kicker}</p>
+                <Facts id={f} dict={dict} onOpen={onOpen} />
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+// Spec sheet: every project as a data sheet next to its picture.
+function WorkSpec({ dict, onOpen }: { dict: Dict; onOpen: Open }) {
+  return (
+    <ul className="db-spec">
+      {flagship.map((f) => {
+        const t = dict.work.items[f];
+        const p = projectById(f);
+        const rows: [string, string][] = [
+          ["Role", t.role],
+          ["Year", p.year],
+          ["Stack", p.stack.join(", ")],
+          ["Status", p.status === "live" ? "Live" : dict.ui.soon],
+        ];
+        return (
+          <li key={f}>
+            <button type="button" className="db-spec-pic" onClick={(e) => onOpen(f, e.currentTarget)} aria-label={`${t.name}: ${dict.ui.viewer.open}`}>
+              <Pic id={f} sizes="(min-width: 900px) 28rem, 90vw" />
+            </button>
+            <div className="db-spec-sheet">
+              <h3 className="db-panel-name">{t.name}</h3>
+              <dl>
+                {rows.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="db-panel-body">{t.body}</p>
+              {p.url ? (
+                <a className="db-link" href={p.url} target="_blank" rel="noopener noreferrer">
+                  {dict.ui.visit}
+                  <span className="db-sr"> ({t.name})</span>
+                </a>
+              ) : null}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+// Bento: tiles of different sizes and different devices.
+function WorkBento({ dict, onOpen }: { dict: Dict; onOpen: Open }) {
+  const kinds: Device[] = ["desktop", "phone", "tablet", "desktop", "phone"];
+  return (
+    <ul className="db-bento">
+      {flagship.map((f, k) => (
+        <li key={f} className={`b${k}`}>
+          <button type="button" onClick={(e) => onOpen(f, e.currentTarget)}>
+            <Pic id={f} device={kinds[k]} sizes="(min-width: 900px) 40rem, 90vw" />
+            <span className="db-bento-cap">
+              <b>{dict.work.items[f].name}</b>
+              <i>{dict.work.items[f].kicker}</i>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Devices: choose a device and see every project on it.
+function WorkDevices({ dict, onOpen }: { dict: Dict; onOpen: Open }) {
+  const [dev, setDev] = useState<Device>("phone");
+  return (
+    <div className="db-dev">
+      <div className="db-dev-pick" role="group" aria-label="Device">
+        {(["phone", "tablet", "desktop"] as Device[]).map((d) => (
+          <button key={d} type="button" aria-pressed={dev === d} onClick={() => setDev(d)}>
+            {d === "phone" ? "Phone" : d === "tablet" ? "Tablet" : "Desktop"}
+          </button>
+        ))}
+      </div>
+      <ul className={`db-dev-row is-${dev}`}>
+        {flagship.map((f) => (
+          <li key={f}>
+            <button type="button" onClick={(e) => onOpen(f, e.currentTarget)}>
+              <span className="db-dev-frame">
+                <Pic id={f} device={dev} sizes="(min-width: 900px) 24rem, 60vw" />
+              </span>
+              <span className="db-dev-name">{dict.work.items[f].name}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// Wall: every screen of every project at once.
+function WorkWall({ dict, onOpen }: { dict: Dict; onOpen: Open }) {
+  return (
+    <ul className="db-wall">
+      {flagship.flatMap((f) =>
+        Array.from({ length: Math.min(3, shots[f].screens) }, (_, k) => (
+          <li key={`${f}${k}`}>
+            <button type="button" onClick={(e) => onOpen(f, e.currentTarget)} aria-label={`${dict.work.items[f].name}, ${k + 1}`}>
+              <Pic id={f} device="phone" screen={k + 1} sizes="12rem" />
+              <span>{dict.work.items[f].name}</span>
+            </button>
+          </li>
+        )),
+      )}
+    </ul>
+  );
+}
+
+// Stories: auto-advancing like a story viewer; hover or focus pauses it.
+function WorkStories({ dict, onOpen }: { dict: Dict; onOpen: Open }) {
+  const n = flagship.length;
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
+  const hold = paused || !!reduce;
+  useEffect(() => {
+    if (hold) return;
+    const t = window.setTimeout(() => setI((x) => (x + 1) % n), 7000);
+    return () => window.clearTimeout(t);
+  }, [i, hold, n]);
+  const id = flagship[i];
+  const t = dict.work.items[id];
+  return (
+    <div className="db-story" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
+      <ol className="db-story-bars">
+        {flagship.map((f, k) => (
+          <li key={f}>
+            <button type="button" onClick={() => setI(k)} aria-label={dict.work.items[f].name} aria-current={k === i}>
+              <i className={k < i ? "is-done" : k === i ? "is-now" : ""} style={{ animationPlayState: hold ? "paused" : "running" }} />
+            </button>
+          </li>
+        ))}
+      </ol>
+      <motion.div key={id} initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }}>
+        <div className="db-story-head">
+          <h3 className="db-panel-name">{t.name}</h3>
+          <p className="db-panel-kick">{t.kicker}</p>
+        </div>
+        <DeviceShowcase id={id} alt={t.name} labels={dict.ui.viewer} priority />
+        <div className="db-stage-text">
+          <Facts id={id} dict={dict} onOpen={onOpen} />
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
 // TEMPORARY: layouts of the same section to compare. The choice lives in the address (?work=).
 const VARIANTS = [
   { id: "pinned", label: "Pinned", hint: "scroll moves the gallery" },
@@ -532,6 +877,16 @@ const VARIANTS = [
   { id: "cards", label: "Cards", hint: "cards slide over each other" },
   { id: "slides", label: "Slides", hint: "one project per slide" },
   { id: "split", label: "Split", hint: "text stays, views scroll" },
+  { id: "console", label: "Console", hint: "type to filter, arrows to move" },
+  { id: "marquee", label: "Marquee", hint: "two rows drifting" },
+  { id: "deck", label: "Deck", hint: "a pile of cards" },
+  { id: "cover", label: "Coverflow", hint: "tilted neighbours" },
+  { id: "timeline", label: "Timeline", hint: "a spine of years" },
+  { id: "spec", label: "Spec", hint: "data sheets" },
+  { id: "bento", label: "Bento", hint: "tiles of mixed sizes and devices" },
+  { id: "devices", label: "Devices", hint: "everything on one device" },
+  { id: "wall", label: "Wall", hint: "every screen at once" },
+  { id: "stories", label: "Stories", hint: "auto-advancing" },
 ] as const;
 type Variant = (typeof VARIANTS)[number]["id"];
 
@@ -585,6 +940,16 @@ export function Work({ dict }: { dict: Dict }) {
       {variant === "cards" ? <WorkCards dict={dict} onOpen={onOpen} /> : null}
       {variant === "slides" ? <WorkSlides dict={dict} onOpen={onOpen} /> : null}
       {variant === "split" ? <WorkSplit dict={dict} onOpen={onOpen} /> : null}
+      {variant === "console" ? <WorkConsole dict={dict} onOpen={onOpen} /> : null}
+      {variant === "marquee" ? <WorkMarquee dict={dict} onOpen={onOpen} /> : null}
+      {variant === "deck" ? <WorkDeck dict={dict} onOpen={onOpen} /> : null}
+      {variant === "cover" ? <WorkCover dict={dict} onOpen={onOpen} /> : null}
+      {variant === "timeline" ? <WorkTimeline dict={dict} onOpen={onOpen} /> : null}
+      {variant === "spec" ? <WorkSpec dict={dict} onOpen={onOpen} /> : null}
+      {variant === "bento" ? <WorkBento dict={dict} onOpen={onOpen} /> : null}
+      {variant === "devices" ? <WorkDevices dict={dict} onOpen={onOpen} /> : null}
+      {variant === "wall" ? <WorkWall dict={dict} onOpen={onOpen} /> : null}
+      {variant === "stories" ? <WorkStories dict={dict} onOpen={onOpen} /> : null}
       {open ? (
         <ProjectDialog
           id={open}
