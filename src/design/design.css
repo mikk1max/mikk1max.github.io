@@ -1445,15 +1445,13 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 
 /* ---------- education: transfer marker and documents ---------- */
 .db-moved {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.35rem 0 0.35rem 0;
+  display: block;
+  height: 36px;
+  margin-top: -2px;
   color: var(--accent-ink);
-  font-weight: 600;
 }
 .db-moved svg {
-  flex: none;
+  display: block;
 }
 @media (min-width: 900px) {
   .db-moved {
@@ -1491,122 +1489,6 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
     margin-top: 0;
     align-self: start;
     justify-content: flex-end;
-  }
-}
-
-/* ---------- slim sections: languages, publications, awards ---------- */
-.db-section-slim .db-head {
-  margin-bottom: 0.5rem;
-}
-.db-recog {
-  display: grid;
-  gap: 0 var(--gap);
-  grid-template-columns: minmax(0, 1fr);
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
-}
-.db-mini {
-  display: grid;
-}
-.db-mini li {
-  position: relative;
-  display: grid;
-  gap: 0.4rem;
-  align-content: start;
-  padding-block: 1.25rem 1.75rem;
-}
-.db-mini .db-rule {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-}
-.db-mini .db-edu-when {
-  order: -1;
-}
-@media (min-width: 900px) {
-  .db-recog {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* ---------- packages: an inverted slab ---------- */
-.db-slab {
-  --ink: var(--slab-ink);
-  --bg: var(--slab-bg);
-  --muted: var(--slab-muted);
-  --hair: var(--slab-hair);
-  --accent-ink: var(--slab-accent-ink);
-  background: var(--bg);
-  color: var(--ink);
-  padding: clamp(1.25rem, 3vw, 3rem);
-  padding-top: 0;
-}
-.db-slab .db-head {
-  padding-top: clamp(1.5rem, 3vw, 3rem);
-}
-.db-pack-grid {
-  display: grid;
-  gap: 1.25rem var(--gap);
-  grid-template-columns: minmax(0, 1fr);
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
-}
-.db-pack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  padding: 1.25rem 0 0;
-  border-top: 1px solid var(--ink);
-}
-.db-pack-name {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2rem, calc(var(--u) * 3.2), 3.4rem);
-  line-height: 0.95;
-  letter-spacing: -0.015em;
-}
-.db-pack-for {
-  color: var(--accent-ink);
-  font-weight: 600;
-  text-wrap: balance;
-}
-.db-pack-points {
-  display: grid;
-  align-content: start;
-  gap: 0.55rem;
-  flex: 1;
-}
-.db-pack-points li {
-  position: relative;
-  padding-left: 1.1rem;
-  text-wrap: pretty;
-}
-.db-pack-points li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.7em;
-  width: 0.5rem;
-  height: 2px;
-  background: var(--accent-ink);
-}
-.db-pack-price {
-  color: var(--muted);
-  font-size: 0.93rem;
-}
-.db-pack .db-btn {
-  align-self: flex-start;
-  background: var(--accent);
-  color: #0e0e0f;
-  border-color: var(--ink);
-}
-@media (min-width: 760px) {
-  .db-pack-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1280px) {
-  .db-pack-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -1654,4 +1536,303 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   #proof .db-rows {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+/* ---------- languages: three words, no rules ---------- */
+.db-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(2rem, 6vw, 6rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink);
+}
+.db-lang-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, calc(var(--u) * 4.5), 4.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+.db-lang-level {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+/* ---------- awards ---------- */
+.db-awards {
+  display: grid;
+  gap: 2.5rem var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+.db-award {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.db-award-doc {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  transition: transform 0.3s var(--ease);
+}
+.db-award-doc:hover {
+  transform: translateY(-4px) rotate(-0.4deg);
+}
+.db-award-doc img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.db-award-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, calc(var(--u) * 2.4), 2.4rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 760px) {
+  .db-awards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- start a project ---------- */
+.db-start {
+  display: grid;
+  gap: 2rem var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+.db-start-pick {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  align-content: start;
+}
+.db-start-opt {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, calc(var(--u) * 4.2), 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--muted);
+  padding: 0.1em 0;
+  border-bottom: 4px solid transparent;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.db-start-opt:hover {
+  color: var(--ink);
+}
+.db-start-opt.is-on {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+.db-start-detail {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.db-start-for {
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.db-start-points {
+  display: grid;
+  gap: 0.5rem;
+}
+.db-start-points li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+.db-start-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 0.5rem;
+  height: 2px;
+  background: var(--accent-ink);
+}
+.db-start-price {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.db-start .db-btn {
+  justify-self: start;
+}
+@media (min-width: 900px) {
+  .db-start {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* ---------- selected work: layout options being compared ---------- */
+.db-variants {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.db-variants button {
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.db-variants button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* stage: a list on the left, one large view on the right */
+.db-stage {
+  display: grid;
+  gap: 1.5rem var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+.db-stage-list {
+  display: grid;
+  align-content: start;
+}
+.db-stage-tab {
+  display: grid;
+  width: 100%;
+  gap: 0.15rem;
+  padding: 0.9rem 0;
+  border: 0;
+  border-top: 1px solid var(--hair);
+  background: none;
+  color: var(--muted);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s var(--ease), padding 0.3s var(--ease);
+}
+.db-stage-tab:hover,
+.db-stage-tab.is-on {
+  color: var(--ink);
+}
+.db-stage-tab.is-on {
+  border-top: 3px solid var(--accent);
+  padding-left: 0.5rem;
+}
+.db-stage-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 0.95;
+}
+.db-stage-kick {
+  font-size: 0.9rem;
+}
+.db-stage-main .sc {
+  border-radius: 0;
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.db-stage-text {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+  max-width: 44rem;
+}
+@media (min-width: 900px) {
+  .db-stage {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  }
+}
+
+/* stack: the showcase on top, text below in two columns */
+.db-stack .db-panel {
+  grid-template-columns: minmax(0, 1fr);
+}
+.db-stack .db-panel-view {
+  order: -1;
+}
+@media (min-width: 900px) {
+  .db-stack .db-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .db-stack .db-panel-text {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--gap);
+  }
+  .db-stack .db-panel-name {
+    grid-column: 1;
+  }
+  .db-stack .db-panel-kick {
+    grid-column: 1;
+  }
+  .db-stack .db-panel-body,
+  .db-stack .db-panel-meta,
+  .db-stack .db-panel-actions {
+    grid-column: 2;
+  }
+  .db-stack .db-panel-name,
+  .db-stack .db-panel-kick {
+    grid-row: auto;
+  }
+}
+
+/* rail: native horizontal scrolling that snaps to a project */
+.db-car-wrap {
+  position: relative;
+}
+.db-car {
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding-bottom: 1rem;
+}
+.db-car .db-panel {
+  flex: 0 0 min(82%, 62rem);
+  scroll-snap-align: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.db-car .db-panel-view {
+  order: -1;
+}
+.db-car-ctl {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.db-car-ctl button {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.db-car-ctl button:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* ---------- services: a tinted band that runs edge to edge ---------- */
+#services {
+  position: relative;
+  isolation: isolate;
+}
+#services::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100vmax;
+  z-index: -1;
+  background: var(--shade);
 }
