@@ -2157,6 +2157,7 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   text-wrap: pretty;
 }
 .db-say-text {
+  hyphens: manual;
   max-width: 44rem;
   margin: 1.5rem 0 0;
   color: var(--muted);
