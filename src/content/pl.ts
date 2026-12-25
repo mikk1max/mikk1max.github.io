@@ -28,7 +28,6 @@ const pl: Dict = {
       open: "Więcej ekranów",
       pdf: "Zobacz PDF",
       online: "Zobacz na Coursera",
-      scan: "Zobacz dokument",
       close: "Zamknij podgląd",
     },
   },
