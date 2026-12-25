@@ -213,25 +213,28 @@ const en = {
   },
   proof: {
     title: "What people say",
-    note: "Summaries of recommendations on LinkedIn.",
+    note: "Excerpts from recommendations on LinkedIn.",
     items: [
       {
         name: "Nataliya Pasenko",
         role: "Director, Center for Electronic Government",
         relation: "Client",
-        text: "Thanked me for the project's website: it works, it is friendly to use and it is reliable. The same words are on a Certificate of Appreciation from Spilna Komora | Ecological News (Sep 2025).",
+        quote: "Thanks to your technical expertise, thoughtful solutions, and commitment to quality, we now have a functional, user-friendly, and reliable digital platform.",
+        text: "Your work became the foundation that made our ideas accessible and our message visible. Thank you for your professionalism, support, and being part of this important step toward building a more sustainable future.",
       },
       {
         name: "Veronika Karpina",
         role: "Frontend Developer",
         relation: "Same team",
-        text: "Describes me as a strong technical team lead: architecture across backend, frontend, database and admin panel, clear communication and leadership.",
+        quote: "He combines strong technical expertise with the ability to inspire and guide a team. I would be glad to work with him again.",
+        text: "Maksym was the technical team lead on our joint project. He is highly responsible, detail-oriented, proactive, and a great problem solver. He built the architecture for the backend, frontend, database, and admin interface, and made collaboration smooth and effective.",
       },
       {
         name: "Eduard Parkhomenko",
         role: "Senior Frontend Developer, React and React Native",
         relation: "Same team, and we studied together at GoIT",
-        text: "Highlights responsibility, helping the team with Git and care for performance. Recommends me for development roles and project management.",
+        quote: "He proved to be a responsible and technically competent specialist who performed his tasks efficiently and supported the team.",
+        text: "Max helped us organize our work with Git: he explained proper committing, branch structure, and merging. He also kept checking performance with webpage.speed.dev and suggested ways to improve speed and quality. I recommend him as a qualified specialist for positions in development and project management.",
       },
     ],
   },

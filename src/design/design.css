@@ -2150,11 +2150,18 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 }
 .db-say-quote {
   margin: 0;
-  font-size: clamp(1.4rem, calc(var(--u) * 2.4), 2.6rem);
+  font-size: clamp(1.3rem, calc(var(--u) * 2.1), 2.2rem);
   line-height: 1.25;
   letter-spacing: -0.014em;
   font-weight: 500;
   text-wrap: pretty;
+}
+.db-say-text {
+  max-width: 44rem;
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
 }
 .db-say-quote span {
   display: inline-block;

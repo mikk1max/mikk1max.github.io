@@ -215,25 +215,28 @@ const pl: Dict = {
   },
   proof: {
     title: "Co mówią o mnie inni",
-    note: "Streszczenia rekomendacji z LinkedIn.",
+    note: "Fragmenty rekomendacji z LinkedIn.",
     items: [
       {
         name: "Nataliya Pasenko",
         role: "Dyrektorka, Center for Electronic Government",
         relation: "Klientka",
-        text: "Podziękowała za stronę projektu: działa, jest przyjazna i niezawodna. Te same słowa znajdują się w Certyfikacie uznania od Spilna Komora | Ecological News (wrzesień 2025).",
+        quote: "Dzięki Twojej wiedzy technicznej, przemyślanym rozwiązaniom i dbałości o jakość mamy teraz funkcjonalną, przyjazną i niezawodną platformę cyfrową.",
+        text: "Twoja praca stała się fundamentem, dzięki któremu nasze pomysły są dostępne, a nasz przekaz widoczny. Dziękujemy za profesjonalizm, wsparcie i udział w tym ważnym kroku ku bardziej zrównoważonej przyszłości.",
       },
       {
         name: "Veronika Karpina",
         role: "Frontend Developer",
         relation: "Ten sam zespół",
-        text: "Opisuje mnie jako dobrego technicznego team leada: architektura backendu, frontendu, bazy i panelu admina, jasna komunikacja i przywództwo.",
+        quote: "Łączy dużą wiedzę techniczną z umiejętnością inspirowania i prowadzenia zespołu. Chętnie znów bym z nim pracowała.",
+        text: "Maksym był technicznym team leadem w naszym wspólnym projekcie. Jest bardzo odpowiedzialny, dokładny, proaktywny i świetnie rozwiązuje problemy. Zbudował architekturę backendu, frontendu, bazy danych i panelu admina, a współpraca z nim była płynna i skuteczna.",
       },
       {
         name: "Eduard Parkhomenko",
         role: "Senior Frontend Developer, React i React Native",
         relation: "Ten sam zespół, razem uczyliśmy się w GoIT",
-        text: "Podkreśla odpowiedzialność, pomoc zespołowi w pracy z Gitem i dbanie o wydajność. Poleca mnie do ról programistycznych i project managementu.",
+        quote: "Okazał się odpowiedzialnym i technicznie kompetentnym specjalistą, który sprawnie wykonywał zadania i wspierał zespół.",
+        text: "Max pomógł nam uporządkować pracę z Gitem: wyjaśnił zasady dobrych commitów, strukturę branchy i scalanie zmian. Regularnie sprawdzał też wydajność w webpage.speed.dev i proponował, jak poprawić szybkość i jakość. Polecam go jako wykwalifikowanego specjalistę na stanowiska programistyczne i w zarządzaniu projektami.",
       },
     ],
   },
