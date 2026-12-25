@@ -1441,6 +1441,18 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 }
 /* the whole document is shown, whatever its orientation: landscape ones are limited by the
    width, portrait ones by the height */
+.db-doc-thumb.is-wide {
+  width: 9rem;
+  height: 6.4rem;
+  background: #fff;
+}
+.db-doc-thumb.is-wide img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
 .db-doc-thumb img {
   display: block;
   width: auto;
