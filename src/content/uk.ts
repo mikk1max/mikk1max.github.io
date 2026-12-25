@@ -270,7 +270,7 @@ const uk: Dict = {
   languages: {
     title: "Мови",
     items: [
-      { name: "Польська", level: "Професійна" },
+      { name: "Польська", level: "B2-C1" },
       { name: "Англійська", level: "Вище середнього, B2" },
       { name: "Українська", level: "Рідна" },
       { name: "Російська", level: "Вільно" },

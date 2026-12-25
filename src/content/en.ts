@@ -268,7 +268,7 @@ const en = {
   languages: {
     title: "Languages",
     items: [
-      { name: "Polish", level: "Professional" },
+      { name: "Polish", level: "B2-C1" },
       { name: "English", level: "Upper-intermediate, B2" },
       { name: "Ukrainian", level: "Native" },
       { name: "Russian", level: "Fluent" },
