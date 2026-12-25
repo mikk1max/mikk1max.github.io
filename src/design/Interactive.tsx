@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpr
 import { useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { projectsUsing, stack } from "@/content/site";
-import { Rise, Rule, SectionHead } from "./primitives";
+import { Rule, SectionHead } from "./primitives";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 

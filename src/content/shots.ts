@@ -9,13 +9,16 @@ export type Shot = { themes: Theme[]; screens: number; size: Partial<Record<Devi
 export const shots: Record<string, Shot> = {
   bilozerka: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
   cv: { themes: ["light"], screens: 4, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
+  energy: { themes: ["light"], screens: 4, size: { desktop: [1440, 900], tablet: [1032, 1344], phone: [720, 1565] } },
+  english: { themes: ["light"], screens: 4, size: { desktop: [1440, 900], tablet: [1032, 1344], phone: [720, 1565] } },
   fitplan: { themes: ["light", "dark"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
   foodies: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
   frekwencjomat: { themes: ["light", "dark"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
   genichesk: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
   hourflow: { themes: ["light", "dark"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
+  lloyd: { themes: ["light"], screens: 4, size: { desktop: [1440, 900], tablet: [1032, 1344], phone: [720, 1565] } },
   repair: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
-  vitadent: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
+  vitadent: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1344], phone: [720, 1565] } },
   yachtjet: { themes: ["light"], screens: 5, size: { desktop: [1440, 900], tablet: [1032, 1376], phone: [720, 1565] } },
 };
 

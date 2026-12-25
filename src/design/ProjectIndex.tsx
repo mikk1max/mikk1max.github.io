@@ -73,7 +73,8 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
         {shown.map((p) => {
           const t = dict.projects.items[p.id as keyof typeof dict.projects.items] as Item;
           const hasShots = p.id in shots;
-          const action = hasShots ? dict.ui.viewer.open : p.url ? dict.ui.visit : null;
+          const link = p.url ?? p.repo;
+          const action = hasShots ? dict.ui.viewer.open : p.url ? dict.ui.visit : p.repo ? dict.ui.code : null;
           const body = (
             <>
               <span className="db-row-year">{p.year}</span>
@@ -110,8 +111,8 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
                 >
                   {body}
                 </button>
-              ) : p.url ? (
-                <a className="db-row" href={p.url} target="_blank" rel="noopener noreferrer" {...hoverProps}>
+              ) : link ? (
+                <a className="db-row" href={link} target="_blank" rel="noopener noreferrer" {...hoverProps}>
                   {body}
                 </a>
               ) : (
