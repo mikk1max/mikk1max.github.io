@@ -339,9 +339,6 @@ export function Proof({ dict }: { dict: Dict }) {
           </AnimatePresence>
         </div>
       </div>
-      <Rise>
-        <p className="db-note">{dict.proof.note}</p>
-      </Rise>
     </section>
   );
 }

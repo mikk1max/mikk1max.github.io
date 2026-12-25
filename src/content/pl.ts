@@ -215,7 +215,6 @@ const pl: Dict = {
   },
   proof: {
     title: "Co mówią o mnie inni",
-    note: "Fragmenty rekomendacji z LinkedIn.",
     items: [
       {
         name: "Nataliya Pasenko",
