@@ -17,7 +17,7 @@ function Docs({ id, dict, name }: { id: string; dict: Dict; name: string }) {
   return (
     <div className="db-docs">
       {c.image ? (
-        <span className="db-doc-thumb">
+        <span className={`db-doc-thumb${c.wide ? " is-wide" : ""}`}>
           <Image src={c.image} alt="" width={160} height={112} sizes="10rem" />
         </span>
       ) : null}
