@@ -1616,31 +1616,31 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 }
 
 /* ---------- rhythm: tinted bands between plain sections, and one inverted band to close ---------- */
-#services,
-#proof,
-#awards,
-#start,
-#contact {
+.db #services,
+.db #proof,
+.db #awards,
+.db #start,
+.db #contact {
   position: relative;
   isolation: isolate;
 }
-#services::before,
-#proof::before,
-#awards::before,
-#start::before,
-#contact::before {
+.db #services::before,
+.db #proof::before,
+.db #awards::before,
+.db #start::before,
+.db #contact::before {
   content: "";
   position: absolute;
   inset: 0 -100vmax;
   z-index: -1;
   background: var(--shade);
 }
-#proof,
-#awards,
-#start {
+.db #proof,
+.db #awards,
+.db #start {
   padding-bottom: clamp(3rem, 6vw, 5.5rem);
 }
-#contact {
+.db #contact {
   --bg: var(--slab-bg);
   --ink: var(--slab-ink);
   --muted: var(--slab-muted);
@@ -1648,7 +1648,7 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   --accent-ink: var(--slab-accent-ink);
   color: var(--ink);
 }
-#contact::before {
+.db #contact::before {
   background: var(--slab-bg);
 }
 
