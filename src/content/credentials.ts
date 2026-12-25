@@ -11,7 +11,7 @@ export type Credential = { image?: string; pdf?: string; online?: string };
 const doc = (name: string): Credential => ({ image: `/credentials/${name}.webp`, pdf: `/credentials/${name}.pdf` });
 
 export const credentials: Record<string, Credential> = {
-  "google-ai": { online: "https://www.coursera.org/account/accomplishments/specialization/A7HPOQV6O0E8" },
+  "google-ai": { image: "/credentials/google-ai.webp", online: "https://www.coursera.org/account/accomplishments/specialization/A7HPOQV6O0E8" },
   lut: doc("lut-diploma"),
   "nawa-b2": doc("nawa-b2"),
   "princeton-b2": doc("princeton-b2"),
