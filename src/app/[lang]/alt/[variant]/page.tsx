@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { langs, type Lang } from "@/content/site";
 import { getDict, isLang } from "@/lib/i18n";
 import { variants } from "@/designs/registry";
+import { DesignSwitcher } from "@/components/DesignSwitcher";
 
 // Alternative designs of the whole page, reachable at /{lang}/alt/{variant}/.
 // The main site (design "Index") stays at /{lang}/.
@@ -19,5 +20,10 @@ export default async function Page({ params }: { params: Promise<{ lang: string;
   const v = variants.find((x) => x.id === variant);
   if (!isLang(lang) || !v) notFound();
   const Design = v.Component;
-  return <Design lang={lang as Lang} dict={getDict(lang)} />;
+  return (
+    <>
+      <Design lang={lang as Lang} dict={getDict(lang)} />
+      <DesignSwitcher lang={lang as Lang} current={variant} />
+    </>
+  );
 }
