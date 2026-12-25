@@ -270,7 +270,7 @@ const pl: Dict = {
   languages: {
     title: "Języki",
     items: [
-      { name: "Polski", level: "Zawodowy" },
+      { name: "Polski", level: "B2-C1" },
       { name: "Angielski", level: "Średnio zaawansowany wyższy, B2" },
       { name: "Ukraiński", level: "Ojczysty" },
       { name: "Rosyjski", level: "Biegły" },
