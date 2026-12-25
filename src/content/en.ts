@@ -10,6 +10,7 @@ const en = {
     close: "Close",
     theme: "Toggle light and dark theme",
     language: "Language",
+    code: "View source code",
     visit: "Open live site",
     openRepo: "Open releases",
     copy: "Copy email",
@@ -118,6 +119,13 @@ const en = {
       cv: { name: "CV Generator", text: "A MERN app with JWT authentication, built as a university project." },
       spendy: { name: "Spendy: Money Guard", text: "A finance tracker with Redux state and validated forms, built by a bootcamp team." },
       yachtjet: { name: "YachtJet", text: "A yacht charter landing page, led as the technical lead." },
+      neoblocks: { name: "Neo Blocks", text: "A block puzzle game for iPhone: drag-and-drop pieces, scoring, themes and a liquid-glass interface, with unit tests." },
+      energy: { name: "Your Energy", text: "A fitness app: browse exercises by muscle, body part or equipment, save favourites and rate workouts. Built by a bootcamp team." },
+      english: { name: "English Excellence", text: "A landing page for an English school with pricing plans, teachers and an application form, built by a bootcamp team." },
+      addressbook: { name: "Address Book", text: "A Python console app for contacts and notes that installs as a command, built by a bootcamp team." },
+      laravel: { name: "Game Store", text: "An online game store with a chat between users, built with Laravel and MySQL as a university project." },
+      swift: { name: "Travel Planner", text: "An iOS app in Swift that keeps trips and favourite places in Core Data." },
+      lloyd: { name: "Lloyd Jefferson Portfolio", text: "A developer portfolio built to a Figma design by a bootcamp team: reviews slider, FAQ accordion and a dark mode switch." },
     },
   },
   approach: {
@@ -267,7 +275,7 @@ const en = {
   languages: {
     title: "Languages",
     items: [
-      { name: "Polish", level: "B2-C1" },
+      { name: "Polish", level: "Professional, B2-C1" },
       { name: "English", level: "Upper-intermediate, B2" },
       { name: "Ukrainian", level: "Native" },
       { name: "Russian", level: "Fluent" },

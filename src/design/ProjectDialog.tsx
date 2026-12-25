@@ -104,9 +104,9 @@ export function ProjectDialog({ id, dict, onClose }: { id: string; dict: Dict; o
         <div className="db-dlg-foot">
           <p className="db-dlg-text">{t.text}</p>
           <p className="db-dlg-stack">{project.stack.join(", ")}</p>
-          {project.url ? (
-            <a className="db-btn" href={project.url} target="_blank" rel="noopener noreferrer">
-              {dict.ui.visit}
+          {project.url || project.repo ? (
+            <a className="db-btn" href={project.url ?? project.repo} target="_blank" rel="noopener noreferrer">
+              {project.url ? dict.ui.visit : dict.ui.code}
               <span className="db-sr"> ({t.name})</span>
             </a>
           ) : null}

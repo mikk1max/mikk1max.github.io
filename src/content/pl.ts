@@ -12,6 +12,7 @@ const pl: Dict = {
     close: "Zamknij",
     theme: "Przełącz motyw jasny i ciemny",
     language: "Język",
+    code: "Zobacz kod źródłowy",
     visit: "Otwórz stronę",
     openRepo: "Otwórz wydania",
     copy: "Kopiuj e-mail",
@@ -120,6 +121,13 @@ const pl: Dict = {
       cv: { name: "CV Generator", text: "Aplikacja MERN z uwierzytelnianiem JWT, projekt uczelniany." },
       spendy: { name: "Spendy: Money Guard", text: "Aplikacja do finansów ze stanem w Redux i walidowanymi formularzami, zrobiona przez zespół z bootcampu." },
       yachtjet: { name: "YachtJet", text: "Strona czarteru jachtów, prowadzona jako lider techniczny." },
+      neoblocks: { name: "Neo Blocks", text: "Gra logiczna z klockami na iPhone’a: przeciąganie elementów, punktacja, motywy i interfejs w stylu liquid glass, z testami jednostkowymi." },
+      energy: { name: "Your Energy", text: "Aplikacja fitness: ćwiczenia według mięśni, partii ciała lub sprzętu, ulubione i oceny treningów. Zrobiona przez zespół z bootcampu." },
+      english: { name: "English Excellence", text: "Strona szkoły angielskiego z planami cenowymi, nauczycielami i formularzem zgłoszeniowym, zrobiona przez zespół z bootcampu." },
+      addressbook: { name: "Address Book", text: "Konsolowa aplikacja w Pythonie do kontaktów i notatek, instalowana jako polecenie, zrobiona przez zespół z bootcampu." },
+      laravel: { name: "Game Store", text: "Sklep internetowy z grami i czatem między użytkownikami, w Laravel i MySQL, projekt uczelniany." },
+      swift: { name: "Travel Planner", text: "Aplikacja iOS w Swift, która trzyma podróże i ulubione miejsca w Core Data." },
+      lloyd: { name: "Portfolio Lloyda Jeffersona", text: "Portfolio programisty według projektu z Figmy, zrobione przez zespół z bootcampu: slider opinii, akordeon FAQ i przełącznik trybu ciemnego." },
     },
   },
   approach: {
@@ -269,7 +277,7 @@ const pl: Dict = {
   languages: {
     title: "Języki",
     items: [
-      { name: "Polski", level: "B2-C1" },
+      { name: "Polski", level: "Zawodowy, B2-C1" },
       { name: "Angielski", level: "Średnio zaawansowany wyższy, B2" },
       { name: "Ukraiński", level: "Ojczysty" },
       { name: "Rosyjski", level: "Biegły" },

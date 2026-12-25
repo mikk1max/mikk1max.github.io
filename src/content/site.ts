@@ -39,6 +39,8 @@ export type Project = {
   type: ProjectType;
   role: ProjectRole;
   url?: string;
+  // Public source code, for a project that has no live site.
+  repo?: string;
   stack: string[];
 };
 
@@ -91,6 +93,35 @@ export const projects: Project[] = [
     type: "tool",
     role: "sole",
     stack: ["TypeScript", "Node.js"],
+  },
+  {
+    id: "neoblocks",
+    year: "2026",
+    status: "building",
+    kind: "own",
+    type: "mobile",
+    role: "sole",
+    stack: ["React Native", "Expo", "TypeScript", "Zustand", "Reanimated"],
+  },
+  {
+    id: "energy",
+    year: "2026",
+    status: "live",
+    kind: "study",
+    type: "webapp",
+    role: "member",
+    url: "https://swisslana.github.io/Your_Energy/",
+    stack: ["JavaScript", "HTML", "CSS", "Vite", "REST"],
+  },
+  {
+    id: "english",
+    year: "2026",
+    status: "live",
+    kind: "study",
+    type: "website",
+    role: "member",
+    url: "https://volodymyrkh.github.io/goit-markup-fp/",
+    stack: ["HTML", "SCSS", "JavaScript", "Vite"],
   },
   {
     id: "foodies",
@@ -182,6 +213,16 @@ export const projects: Project[] = [
     stack: ["React", "Redux Toolkit", "Formik"],
   },
   {
+    id: "addressbook",
+    year: "2025",
+    status: "delivered",
+    kind: "study",
+    type: "tool",
+    role: "member",
+    repo: "https://github.com/mikk1max/python-address-book",
+    stack: ["Python"],
+  },
+  {
     id: "rental",
     year: "2025",
     status: "live",
@@ -200,6 +241,36 @@ export const projects: Project[] = [
     role: "sole",
     url: "https://github.com/mikk1max/rent-and-wear-app/releases",
     stack: ["React Native", "Expo", "TypeScript", "Firebase"],
+  },
+  {
+    id: "laravel",
+    year: "2024",
+    status: "delivered",
+    kind: "study",
+    type: "webapp",
+    role: "member",
+    repo: "https://github.com/mikk1max/laravel-project",
+    stack: ["PHP", "Laravel", "MySQL"],
+  },
+  {
+    id: "swift",
+    year: "2024",
+    status: "delivered",
+    kind: "study",
+    type: "mobile",
+    role: "sole",
+    repo: "https://github.com/mikk1max/swiftProject",
+    stack: ["Swift", "Core Data"],
+  },
+  {
+    id: "lloyd",
+    year: "2024",
+    status: "live",
+    kind: "study",
+    type: "website",
+    role: "member",
+    url: "https://duard4.github.io/goit-lloyd-portfolio/",
+    stack: ["HTML", "CSS", "JavaScript", "Vite"],
   },
   {
     id: "cv",
@@ -238,11 +309,11 @@ export const demoData = ["frekwencjomat", "hourflow", "fitplan", "cv"] as const;
 // One vocabulary: the names here are also the names used in each project's stack, so a tool can be
 // traced to the projects that use it.
 export const stack = {
-  mobile: ["React Native", "Expo", "Expo Router", "NativeWind", "EAS Build"],
-  web: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui", "Material UI", "react-admin", "Motion", "HTML", "CSS", "PWA", "Headless WordPress", "Vite"],
+  mobile: ["React Native", "Expo", "Expo Router", "NativeWind", "Reanimated", "EAS Build", "Swift", "Core Data"],
+  web: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui", "Material UI", "react-admin", "Motion", "HTML", "CSS", "SCSS", "PWA", "Headless WordPress", "Vite"],
   state: ["Redux Toolkit", "Zustand", "TanStack Query", "MobX", "Formik"],
-  data: ["Supabase", "Firebase", "Dexie", "Node.js", "MongoDB", "MySQL", "JWT", "REST", "Swagger", "WordPress", "PHP", "Python"],
-  tools: ["Git", "Vitest", "ESLint", "Prettier", "Webpack", "Figma handoff", "Vercel", "Netlify", "VS Code", "WebStorm"],
+  data: ["Supabase", "Firebase", "Dexie", "Node.js", "MongoDB", "MySQL", "Laravel", "JWT", "REST", "Swagger", "WordPress", "PHP", "Python"],
+  tools: ["Git", "Vitest", "Jest", "ESLint", "Prettier", "Webpack", "Figma handoff", "Vercel", "Netlify", "VS Code", "WebStorm"],
 } as const;
 
 // Projects that list a tool, matched by name (a version number or a plain "CSS 4" suffix is ignored).
