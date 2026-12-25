@@ -1,0 +1,66 @@
+.root {
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 1.6rem);
+  z-index: 2147483000;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: rgb(14 16 24 / 0.9);
+  color: #f2f3f7;
+  box-shadow:
+    0 10px 30px -8px rgb(0 0 0 / 0.5),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(14px);
+  font: 500 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+  max-width: calc(100vw - 1rem);
+}
+.root a,
+.root button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.root a:hover,
+.root button:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.root a[aria-current="page"] {
+  background: #f2f3f7;
+  color: #0e1018;
+}
+.root a:focus-visible,
+.root button:focus-visible {
+  outline: 2px solid #9db0ff;
+  outline-offset: 2px;
+}
+.key {
+  font-weight: 700;
+}
+.fold {
+  padding: 0 0.7rem !important;
+  color: rgb(242 243 247 / 0.6);
+  font-size: 16px !important;
+}
+@media (max-width: 640px) {
+  .name {
+    display: none;
+  }
+  .root {
+    bottom: calc(max(0.5rem, env(safe-area-inset-bottom)) + 3.6rem);
+  }
+}
