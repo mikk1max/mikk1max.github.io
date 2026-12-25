@@ -325,12 +325,17 @@ export function Proof({ dict }: { dict: Dict }) {
           </svg>
           <AnimatePresence mode="wait" initial={false}>
             <motion.blockquote key={i} className="db-say-quote" exit={{ opacity: 0, y: -10, transition: { duration: 0.18 } }}>
-              {p.text.split(" ").map((w, k) => (
+              {p.quote.split(" ").map((w, k) => (
                 <motion.span key={k} initial={reduce ? false : { opacity: 0, y: "0.4em" }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE, delay: Math.min(k * 0.014, 0.7) }}>
                   {w}{" "}
                 </motion.span>
               ))}
             </motion.blockquote>
+          </AnimatePresence>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.p key={i} className="db-say-text" initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.15 } }} transition={{ duration: 0.5, ease: EASE, delay: 0.35 }}>
+              {p.text}
+            </motion.p>
           </AnimatePresence>
         </div>
       </div>
