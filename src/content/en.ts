@@ -25,6 +25,7 @@ const en = {
       screens: "Screen {n} of {total}",
       open: "More screens",
       pdf: "View PDF",
+      online: "View on Coursera",
       scan: "View document",
       close: "Close preview",
     },

@@ -27,6 +27,7 @@ const uk: Dict = {
       screens: "Екран {n} із {total}",
       open: "Більше екранів",
       pdf: "Дивитися PDF",
+      online: "Дивитися на Coursera",
       scan: "Дивитися документ",
       close: "Закрити перегляд",
     },

@@ -4,13 +4,14 @@
 // with a pdf shows a link to it. Nothing is shown for an entry that is not listed.
 //
 // Personal data is removed before a document goes here (the diploma has its date of birth covered,
-// the diploma supplement is not published at all). Entries without a file yet: google-ai, pub-auth,
+// the diploma supplement is not published at all). Entries without a file yet: pub-auth,
 // neoversity, kai.
-export type Credential = { image?: string; pdf?: string };
+export type Credential = { image?: string; pdf?: string; online?: string };
 
 const doc = (name: string): Credential => ({ image: `/credentials/${name}.webp`, pdf: `/credentials/${name}.pdf` });
 
 export const credentials: Record<string, Credential> = {
+  "google-ai": { online: "https://www.coursera.org/account/accomplishments/specialization/A7HPOQV6O0E8" },
   lut: doc("lut-diploma"),
   "nawa-b2": doc("nawa-b2"),
   "princeton-b2": doc("princeton-b2"),

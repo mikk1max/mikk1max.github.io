@@ -13,7 +13,7 @@ type Entry = { id: string; name: string; detail: string; when: string; moved?: s
 // A scan or a photo of the document, and a PDF, when the entry has them (see src/content/credentials.ts).
 function Docs({ id, dict, name }: { id: string; dict: Dict; name: string }) {
   const c = credentials[id];
-  if (!c || (!c.image && !c.pdf)) return null;
+  if (!c || (!c.image && !c.pdf && !c.online)) return null;
   return (
     <div className="db-docs">
       {c.image ? (
@@ -22,6 +22,12 @@ function Docs({ id, dict, name }: { id: string; dict: Dict; name: string }) {
           <span className="db-sr">
             {dict.ui.viewer.scan} ({name})
           </span>
+        </a>
+      ) : null}
+      {c.online ? (
+        <a className="db-link" href={c.online} target="_blank" rel="noopener noreferrer">
+          {dict.ui.viewer.online}
+          <span className="db-sr"> ({name})</span>
         </a>
       ) : null}
       {c.pdf ? (
