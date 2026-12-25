@@ -243,11 +243,11 @@ const uk: Dict = {
       title: "Університети",
       items: [
         { id: "neoversity", name: "Neoversity / WOOLF", detail: "Computer Software Engineering, магістр", when: "2025 до 2027" },
-        { id: "lut", name: "Люблінська політехніка", detail: "Computer Software Engineering, бакалавр-інженер", when: "2021 до 2025" },
+        { id: "lut", name: "Люблінська політехніка", detail: "Інформатика, бакалавр-інженер", when: "2021 до 2025" },
         {
           id: "kai",
           name: "Київський авіаційний інститут",
-          detail: "Кібербезпека, бакалавр",
+          detail: "Кібербезпека, Computer and Software Engineering, бакалавр",
           when: "2021 до 2022",
           moved: "Перевівся до Любліна у 2022",
         },
@@ -257,6 +257,7 @@ const uk: Dict = {
       title: "Сертифікати й курси",
       items: [
         { id: "google-ai", name: "Google AI Professional Certificate", detail: "Google", when: "вер. 2026" },
+        { id: "nawa-b2", name: "Польська, CEFR B2", detail: "Державна комісія з атестації знання польської мови як іноземної", when: "лип. 2026" },
         { id: "princeton-b2", name: "Англійська, CEFR B2", detail: "Princeton Language Academy", when: "груд. 2025" },
         { id: "goit", name: "Full Stack JS Developer", detail: "GoIT", when: "трав. 2025" },
         { id: "it-elit", name: "Основи створення вебсайтів", detail: "IT-Elit", when: "січ. 2018" },

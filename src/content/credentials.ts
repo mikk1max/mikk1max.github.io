@@ -1,16 +1,20 @@
-// Scans and photos that belong to an entry of the education, certificate or award lists.
-// Put the files in public/credentials/ and list them here by the entry id (the `id` field in the
+// Scans of the documents that belong to an entry of the education, certificate or award lists.
+// Files live in public/credentials/ and are listed here by the entry id (the `id` field in the
 // dictionaries). An entry with an image shows a thumbnail that opens the full picture; an entry
 // with a pdf shows a link to it. Nothing is shown for an entry that is not listed.
 //
-// The files below are MOCK-UPS (marked "SAMPLE" in the picture) to judge the layout. Replace them
-// with the real documents under the same names, or change the paths.
+// Personal data is removed before a document goes here (the diploma has its date of birth covered,
+// the diploma supplement is not published at all). Entries without a file yet: google-ai, pub-auth,
+// neoversity, kai.
 export type Credential = { image?: string; pdf?: string };
 
+const doc = (name: string): Credential => ({ image: `/credentials/${name}.webp`, pdf: `/credentials/${name}.pdf` });
+
 export const credentials: Record<string, Credential> = {
-  "google-ai": { image: "/credentials/mock-1.webp", pdf: "/credentials/mock.pdf" },
-  "princeton-b2": { image: "/credentials/mock-2.webp" },
-  goit: { image: "/credentials/mock-3.webp", pdf: "/credentials/mock.pdf" },
-  "award-komora": { image: "/credentials/mock-4.webp", pdf: "/credentials/mock.pdf" },
-  "pub-auth": { image: "/credentials/mock-5.webp" },
+  lut: doc("lut-diploma"),
+  "nawa-b2": doc("nawa-b2"),
+  "princeton-b2": doc("princeton-b2"),
+  goit: doc("goit"),
+  "it-elit": doc("it-elit"),
+  "award-komora": doc("award-komora"),
 };

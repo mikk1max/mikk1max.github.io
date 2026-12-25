@@ -1446,7 +1446,9 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 .db-doc-thumb img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 5.25rem;
+  object-fit: cover;
+  object-position: top;
 }
 @media (min-width: 900px) {
   .db-edu.has-doc .db-edu-detail {
@@ -2174,4 +2176,8 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
     animation: none;
     transform: scaleX(1);
   }
+}
+
+.db-edu-detail {
+  hyphens: manual;
 }
