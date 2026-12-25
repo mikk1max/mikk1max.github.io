@@ -11,7 +11,7 @@ export type Credential = { image?: string; pdf?: string; online?: string };
 const doc = (name: string): Credential => ({ image: `/credentials/${name}.webp`, pdf: `/credentials/${name}.pdf` });
 
 export const credentials: Record<string, Credential> = {
-  "pub-auth": { ...doc("pub-auth"), online: "https://flsc.nau.edu.ua/wp-content/uploads/2023/03/Tom-2-Polit-2022-1.pdf" },
+  "pub-auth": { image: "/credentials/pub-auth.webp", online: "https://flsc.nau.edu.ua/wp-content/uploads/2023/03/Tom-2-Polit-2022-1.pdf#page=164" },
   "google-ai": { image: "/credentials/google-ai.webp", online: "https://www.coursera.org/account/accomplishments/specialization/A7HPOQV6O0E8" },
   lut: doc("lut-diploma"),
   "nawa-b2": doc("nawa-b2"),
