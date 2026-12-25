@@ -241,11 +241,11 @@ const en = {
       title: "Universities",
       items: [
         { id: "neoversity", name: "Neoversity / WOOLF", detail: "Computer Software Engineering, MSc", when: "2025 to 2027" },
-        { id: "lut", name: "Lublin University of Technology", detail: "Computer Software Engineering, BEng", when: "2021 to 2025" },
+        { id: "lut", name: "Lublin University of Technology", detail: "Computer Science, BEng", when: "2021 to 2025" },
         {
           id: "kai",
           name: "Kyiv Aviation Institute",
-          detail: "Cybersecurity, Bachelor’s",
+          detail: "Cybersecurity, Computer and Software Engineering, Bachelor’s",
           when: "2021 to 2022",
           moved: "Transferred to Lublin in 2022",
         },
@@ -255,6 +255,7 @@ const en = {
       title: "Certificates and courses",
       items: [
         { id: "google-ai", name: "Google AI Professional Certificate", detail: "Google", when: "Sep 2026" },
+        { id: "nawa-b2", name: "Polish, CEFR B2", detail: "State Commission for Polish as a Foreign Language", when: "Jul 2026" },
         { id: "princeton-b2", name: "English, CEFR B2", detail: "Princeton Language Academy", when: "Dec 2025" },
         { id: "goit", name: "Full Stack JS Developer", detail: "GoIT", when: "May 2025" },
         { id: "it-elit", name: "Fundamentals of Website Development", detail: "IT-Elit", when: "Jan 2018" },
