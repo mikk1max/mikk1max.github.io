@@ -17,12 +17,9 @@ function Docs({ id, dict, name }: { id: string; dict: Dict; name: string }) {
   return (
     <div className="db-docs">
       {c.image ? (
-        <a className="db-doc-thumb" href={c.image} target="_blank" rel="noopener noreferrer">
+        <span className="db-doc-thumb">
           <Image src={c.image} alt="" width={160} height={112} sizes="10rem" />
-          <span className="db-sr">
-            {dict.ui.viewer.scan} ({name})
-          </span>
-        </a>
+        </span>
       ) : null}
       {c.online ? (
         <a className="db-link" href={c.online} target="_blank" rel="noopener noreferrer">
@@ -109,12 +106,9 @@ export function Awards({ dict }: { dict: Dict }) {
           return (
             <li key={e.id} className="db-award">
               {c?.image ? (
-                <a className="db-award-doc" href={c.image} target="_blank" rel="noopener noreferrer">
+                <span className="db-award-doc">
                   <Image src={c.image} alt="" width={640} height={450} sizes="(min-width: 900px) 24rem, 90vw" />
-                  <span className="db-sr">
-                    {dict.ui.viewer.scan} ({e.name})
-                  </span>
-                </a>
+                </span>
               ) : null}
               <p className="db-edu-when">
                 {e.kind} · {e.when}

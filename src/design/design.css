@@ -1438,10 +1438,6 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   width: fit-content;
   border: 1px solid var(--ink);
   background: var(--bg);
-  transition: transform 0.25s var(--ease);
-}
-.db-doc-thumb:hover {
-  transform: translateY(-3px);
 }
 /* the whole document is shown, whatever its orientation: landscape ones are limited by the
    width, portrait ones by the height */
@@ -1512,19 +1508,17 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 }
 .db-award-doc {
   display: block;
-  width: 100%;
+  width: fit-content;
   margin-bottom: 0.75rem;
   border: 1px solid var(--ink);
   background: var(--bg);
-  transition: transform 0.3s var(--ease);
-}
-.db-award-doc:hover {
-  transform: translateY(-4px) rotate(-0.4deg);
 }
 .db-award-doc img {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 11rem;
 }
 .db-award-name {
   font-family: var(--font-display);
