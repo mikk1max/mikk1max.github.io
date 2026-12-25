@@ -68,12 +68,12 @@ const en = {
       frekwencjomat: {
         name: "Frekwencjomat",
         kicker: "Attendance tracker, 2026",
-        body: "A free app for students of post-secondary and extramural schools: session schedule, attendance marking and attendance per subject in hours and percent. I designed and built it alone; it runs as an installable web app.",
+        body: "A free app for students of post-secondary and extramural schools: session schedule, attendance marking and attendance per subject in hours and percent. I designed and built it alone: a React web app (installable PWA) and a React Native iOS app on one Supabase backend.",
       },
       hourflow: {
         name: "HourFlow",
         kicker: "Hours and earnings tracker, 2026",
-        body: "Tracks hours, net pay and overtime across settlement periods for people on Polish employment contracts. One Expo codebase, released as an installable web app. Product, UX and code are mine, and updates follow user feedback.",
+        body: "Tracks hours, net pay and overtime across settlement periods for people on Polish employment contracts. A React web app and a React Native (Expo) app share one Supabase backend. Product, UX and code are mine, and updates follow user feedback.",
       },
       fitplan: {
         name: "FitPlan",
@@ -101,8 +101,8 @@ const en = {
       showLess: "Show fewer",
     },
     items: {
-      frekwencjomat: { name: "Frekwencjomat", text: "Attendance tracking for students of post-secondary and extramural schools, as an installable web app." },
-      hourflow: { name: "HourFlow", text: "Work hours, overtime and net pay on a Polish employment contract, in one installable app." },
+      frekwencjomat: { name: "Frekwencjomat", text: "Attendance tracking for students of post-secondary and extramural schools, as a web app and a React Native app." },
+      hourflow: { name: "HourFlow", text: "Work hours, overtime and net pay on a Polish employment contract, as a web app and a React Native app." },
       warranty: { name: "Warranty Tracker", text: "A mobile app for receipts and warranties: receipt scanning, repair history, reminders and exports." },
       cipher: { name: "Cipher Studio", text: "Tooling that turns scripted episodes into YouTube videos: images, voice-over and a ready upload pack." },
       foodies: { name: "Foodies", text: "A recipe-sharing app: React 19, Redux Toolkit, a REST API and cookie-based sign-in. Bootcamp team project." },

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
-import { projectById } from "@/content/site";
+import { projectById, typesOf } from "@/content/site";
 import { shots } from "@/content/shots";
 import { DeviceShowcase } from "@/components/DeviceShowcase";
 
@@ -53,7 +53,7 @@ export function ProjectDialog({ id, dict, onClose }: { id: string; dict: Dict; o
         <header className="db-dlg-head">
           <div>
             <p className="db-dlg-meta">
-              {project.year} · {lab.types[project.type]} · {lab.roles[project.role]}
+              {project.year} · {typesOf(project).map((t) => lab.types[t]).join(" + ")} · {lab.roles[project.role]}
             </p>
             <h3 id="dlg-title" className="db-dlg-title">
               {t.name}
