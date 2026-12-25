@@ -115,6 +115,12 @@ export function Awards({ dict }: { dict: Dict }) {
               </p>
               <h3 className="db-award-name">{e.name}</h3>
               <p className="db-edu-detail">{e.detail}</p>
+              {c?.online ? (
+                <a className="db-link" href={c.online} target="_blank" rel="noopener noreferrer">
+                  {dict.ui.viewer.online}
+                  <span className="db-sr"> ({e.name})</span>
+                </a>
+              ) : null}
               {c?.pdf ? (
                 <a className="db-link" href={c.pdf} target="_blank" rel="noopener noreferrer">
                   {dict.ui.viewer.pdf}
