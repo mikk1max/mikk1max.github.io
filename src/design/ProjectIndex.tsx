@@ -4,7 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "motion/react";
 import { useRef, useState } from "react";
 import type { Dict } from "@/content/en";
-import { projectKinds, projects, type ProjectKind } from "@/content/site";
+import { projectKinds, projects, typesOf, type ProjectKind } from "@/content/site";
 import { shots, shotSrc } from "@/content/shots";
 import { ProjectDialog } from "./ProjectDialog";
 import { useMedia } from "./hooks";
@@ -80,7 +80,7 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
               <span className="db-row-year">{p.year}</span>
               <span className="db-row-name">{t.name}</span>
               <span className="db-row-meta">
-                <span className="db-row-role">{lab.types[p.type]}</span>
+                <span className="db-row-role">{typesOf(p).map((t) => lab.types[t]).join(" + ")}</span>
                 <span>{lab.roles[p.role]}</span>
               </span>
               <span className="db-row-stack">{p.stack.join(", ")}</span>

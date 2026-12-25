@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { Dict } from "@/content/en";
-import { flagship, projectById, type FlagshipId } from "@/content/site";
+import { flagship, projectById, typesOf, type FlagshipId } from "@/content/site";
 import { DeviceShowcase } from "@/components/DeviceShowcase";
 import { shots } from "@/content/shots";
 import { ProjectDialog } from "./ProjectDialog";
@@ -23,7 +23,7 @@ function Facts({ id, dict, onOpen }: { id: FlagshipId; dict: Dict; onOpen: Open 
       <dl className="db-facts">
         <div>
           <dt>{f.type}</dt>
-          <dd>{lab.types[p.type]}</dd>
+          <dd>{typesOf(p).map((t) => lab.types[t]).join(" + ")}</dd>
         </div>
         <div>
           <dt>{f.role}</dt>

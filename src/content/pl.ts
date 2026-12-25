@@ -70,12 +70,12 @@ const pl: Dict = {
       frekwencjomat: {
         name: "Frekwencjomat",
         kicker: "Aplikacja do frekwencji, 2026",
-        body: "Darmowa aplikacja dla słuchaczy szkół policealnych i zaocznych: plan zjazdów, zaznaczanie obecności i frekwencja z każdego przedmiotu w godzinach i procentach. Zaprojektowałem i zbudowałem ją sam, działa jako instalowalna aplikacja webowa.",
+        body: "Darmowa aplikacja dla słuchaczy szkół policealnych i zaocznych: plan zjazdów, zaznaczanie obecności i frekwencja z każdego przedmiotu w godzinach i procentach. Zaprojektowałem i zbudowałem ją sam: aplikacja webowa w React (instalowalna PWA) i aplikacja iOS w React Native na jednym backendzie Supabase.",
       },
       hourflow: {
         name: "HourFlow",
         kicker: "Ewidencja godzin i zarobków, 2026",
-        body: "Liczy godziny, zarobki netto i nadgodziny w okresach rozliczeniowych dla osób na umowie o pracę. Jeden kod w Expo, wydany jako instalowalna aplikacja webowa. Produkt, UX i kod są moje, a aktualizacje wynikają z opinii użytkowników.",
+        body: "Liczy godziny, zarobki netto i nadgodziny w okresach rozliczeniowych dla osób na umowie o pracę. Aplikacja webowa w React i aplikacja React Native (Expo) działają na jednym backendzie Supabase. Produkt, UX i kod są moje, a aktualizacje wynikają z opinii użytkowników.",
       },
       fitplan: {
         name: "FitPlan",
@@ -103,8 +103,8 @@ const pl: Dict = {
       showLess: "Pokaż mniej",
     },
     items: {
-      frekwencjomat: { name: "Frekwencjomat", text: "Kontrola frekwencji dla słuchaczy szkół policealnych i zaocznych, jako instalowalna aplikacja webowa." },
-      hourflow: { name: "HourFlow", text: "Godziny pracy, nadgodziny i zarobki netto na umowie o pracę w jednej instalowalnej aplikacji." },
+      frekwencjomat: { name: "Frekwencjomat", text: "Kontrola frekwencji dla słuchaczy szkół policealnych i zaocznych, jako aplikacja webowa i aplikacja React Native." },
+      hourflow: { name: "HourFlow", text: "Godziny pracy, nadgodziny i zarobki netto na umowie o pracę, jako aplikacja webowa i aplikacja React Native." },
       warranty: { name: "Warranty Tracker", text: "Aplikacja mobilna na paragony i gwarancje: skanowanie paragonów, historia napraw, przypomnienia i eksport." },
       cipher: { name: "Cipher Studio", text: "Narzędzia, które zamieniają scenariusze odcinków w filmy na YouTube: obrazy, lektor i gotowa paczka do publikacji." },
       foodies: { name: "Foodies", text: "Aplikacja do dzielenia się przepisami: React 19, Redux Toolkit, REST API i logowanie oparte na ciasteczkach. Projekt zespołowy z bootcampu." },
