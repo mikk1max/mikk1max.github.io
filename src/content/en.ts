@@ -213,7 +213,6 @@ const en = {
   },
   proof: {
     title: "What people say",
-    note: "Excerpts from recommendations on LinkedIn.",
     items: [
       {
         name: "Nataliya Pasenko",

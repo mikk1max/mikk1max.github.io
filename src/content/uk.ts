@@ -215,7 +215,6 @@ const uk: Dict = {
   },
   proof: {
     title: "Що кажуть інші",
-    note: "Уривки з рекомендацій у LinkedIn.",
     items: [
       {
         name: "Наталія Пасенко",
