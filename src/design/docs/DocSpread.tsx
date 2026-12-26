@@ -77,12 +77,14 @@ function Slider({
   id,
   title,
   count,
+  row = false,
   t,
   children,
 }: {
   id: string;
   title: string;
   count: number;
+  row?: boolean;
   t: { open: string; prev?: string; next?: string };
   children: React.ReactNode;
 }) {
@@ -166,7 +168,11 @@ function Slider({
           </div>
         ) : null}
       </div>
-      <ul className="ds-grid" aria-labelledby={id} ref={track}>
+      <ul
+        className={`ds-grid${row ? " is-row" : ""}`}
+        aria-labelledby={id}
+        ref={track}
+      >
         {children}
       </ul>
     </div>
@@ -249,7 +255,13 @@ export function DocSpread({
 
   if (grid) {
     return (
-      <Slider id={id} title={title} count={order.length} t={t}>
+      <Slider
+        id={id}
+        title={title}
+        count={order.length}
+        t={t}
+        row={id === "edu-award"}
+      >
         {order.map((at) => {
           const e = items[at];
           const c = credentials[e.id];

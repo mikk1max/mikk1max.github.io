@@ -301,7 +301,7 @@ const en = {
     ],
   },
   awards: {
-    title: "Award and publication",
+    title: "Awards",
     items: [
       { id: "award-komora", kind: "Award", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News", when: "Sep 2025" },
       {
