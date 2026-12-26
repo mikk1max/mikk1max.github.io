@@ -607,6 +607,17 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   align-items: center;
   gap: 0.5rem 1.75rem;
 }
+.db-hero-photo {
+  width: 6.5rem;
+  border: 1px solid var(--ink);
+  line-height: 0;
+  overflow: hidden;
+}
+.db-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .db-magnet {
   padding: 1.25rem;
   margin: -1.25rem;
@@ -628,11 +639,17 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
     align-items: end;
   }
   .db-hero-context {
-    grid-column: 1 / 7;
+    grid-column: 1 / 6;
   }
   .db-hero-actions {
-    grid-column: 8 / -1;
+    grid-column: 6 / 10;
     justify-content: flex-start;
+  }
+  .db-hero-photo {
+    grid-column: 10 / -1;
+    grid-row: 1;
+    justify-self: end;
+    width: min(100%, 9.5rem);
   }
 }
 .db-ticker {
@@ -2372,4 +2389,126 @@ html[lang="uk"] .db {
 }
 .db .db-mail {
   min-height: 2.75rem;
+}
+
+/* Button reaction: Lift. A hard shadow, the control rises on hover and sinks when pressed. */
+.db .db-btn,
+.db .db-more,
+.db .db-filter button,
+.db .db-lang-btn,
+.db .theme-btn,
+.db .db-dlg-close,
+.db .db-dlg-arrow {
+  background-image: none;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition:
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease),
+    background-color var(--t-fast),
+    color var(--t-fast);
+}
+.db .db-btn:hover,
+.db .db-more:hover,
+.db .db-filter button:hover,
+.db .db-lang-btn:hover,
+.db .theme-btn:hover,
+.db .db-dlg-close:hover,
+.db .db-dlg-arrow:hover {
+  background-image: none;
+  color: inherit;
+}
+.db .db-btn:hover {
+  color: var(--on-accent);
+}
+@media (hover: hover) {
+  .db .db-btn:hover,
+  .db .db-more:hover,
+  .db .db-filter button:hover,
+  .db .db-lang-btn:hover,
+  .db .theme-btn:hover,
+  .db .db-dlg-close:hover,
+  .db .db-dlg-arrow:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+    background-size: 0% 100%;
+  }
+}
+.db .db-btn:active,
+.db .db-more:active,
+.db .db-filter button:active,
+.db .db-lang-btn:active,
+.db .theme-btn:active,
+.db .db-dlg-close:active,
+.db .db-dlg-arrow:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+  background-image: none;
+  color: inherit;
+}
+.db .db-btn:active {
+  color: var(--on-accent);
+}
+.db .db-filter button[aria-pressed="true"],
+.db .db-lang-btn[aria-expanded="true"] {
+  color: var(--bg);
+}
+
+/* Lift: solid surfaces so nothing shows through, and a sensible disabled / reduced-motion state */
+.db .db-dlg-arrow,
+.db .db-dlg-arrow:hover,
+.db .db-dlg-arrow:active {
+  background-color: var(--bg);
+}
+.db .db-more:disabled,
+.db .db-filter button:disabled,
+.db .db-dlg-arrow:disabled,
+.db .db-lang-btn:disabled {
+  box-shadow: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .db .db-btn:hover,
+  .db .db-more:hover,
+  .db .db-filter button:hover,
+  .db .db-lang-btn:hover,
+  .db .theme-btn:hover,
+  .db .db-dlg-close:hover,
+  .db .db-dlg-arrow:hover {
+    transform: none;
+  }
+}
+
+/* a slightly larger hit area that moves with the control, so lifting it never drops the pointer off its edge */
+.db .db-more,
+.db .db-filter button,
+.db .db-lang-btn,
+.db .theme-btn,
+.db .db-dlg-close {
+  position: relative;
+}
+.db .db-btn::before,
+.db .db-more::before,
+.db .db-filter button::before,
+.db .db-lang-btn::before,
+.db .theme-btn::before,
+.db .db-dlg-close::before,
+.db .db-dlg-arrow::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+/* the arrows sit on screenshots, light or dark, so their shadow is the accent, visible on both */
+.db .db-dlg-arrow {
+  box-shadow: 3px 3px 0 var(--accent);
+}
+@media (hover: hover) {
+  .db .db-dlg-arrow:hover {
+    box-shadow: 5px 5px 0 var(--accent);
+  }
+}
+.db .db-dlg-arrow:active {
+  box-shadow: 0 0 0 var(--accent);
+}
+.db .db-dlg-arrow:disabled {
+  box-shadow: none;
 }

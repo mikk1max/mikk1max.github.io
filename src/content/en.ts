@@ -235,6 +235,20 @@ const en = {
         text: "Your work became the foundation that made our ideas accessible and our message visible. Thank you for your professionalism, support, and being part of this important step toward building a more sustainable future.",
       },
       {
+        name: "Confidential client",
+        role: "Owner, US trading company (two websites)",
+        relation: "Client, said in conversation, written down by me",
+        quote: "He gave me the brief and I came back with a site he could use. Two projects, one smooth working relationship.",
+        text: "Same client, two sites: a wholesale business and a trade-finance business. Clear communication, deadlines kept, and he came back for the second project.",
+      },
+      {
+        name: "Bilozerka community",
+        role: "Territorial community, Kherson Oblast",
+        relation: "Client, said in conversation, written down by me",
+        quote: "The site does what we needed: people find the information they look for and our staff can keep it up to date.",
+        text: "Feedback on the community’s official website, passed on in conversation and written down here in my words.",
+      },
+      {
         name: "Veronika Karpina",
         role: "Frontend Developer",
         relation: "Same team",
