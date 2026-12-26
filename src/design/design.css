@@ -573,8 +573,8 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   flex-direction: column;
   padding-top: 1.6rem;
 }
-/* on a landscape screen the hero fills the window; on a portrait one it keeps its natural height, so nothing is stretched */
-@media (min-aspect-ratio: 1/1) {
+/* on a wide landscape screen the hero fills the window; on a squarer or portrait one it keeps its natural height, so nothing is stretched */
+@media (min-aspect-ratio: 3/2) {
   .db-hero {
     min-height: min(calc(100svh - var(--bar-h)), 58rem);
   }
@@ -2585,12 +2585,17 @@ html[lang="uk"] .db {
   right: 0;
   /* it stands on the ticker: its cut edge is hidden 1.5rem behind it */
   bottom: calc((var(--lift) + 1.5rem) * -1);
-  width: clamp(8rem, 15vw, 14rem);
+  width: var(--pw, 10rem);
   line-height: 0;
   pointer-events: none;
 }
 .hp {
   position: relative;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.hp.is-sized {
+  opacity: 1;
 }
 .hp-img {
   display: block;
