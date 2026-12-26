@@ -1,0 +1,49 @@
+.db-options {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2147483000;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  background: #0e1018;
+  color: #f2f3f7;
+  border-radius: 0.6rem;
+  font: 500 12px/1.2 system-ui, sans-serif;
+  box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.5);
+  cursor: auto;
+}
+.db-options-head {
+  all: unset;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.2rem 0.3rem;
+}
+.db-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.db-options-btns {
+  display: flex;
+  gap: 0.15rem;
+}
+.db-options-btns button {
+  all: unset;
+  cursor: pointer;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  text-align: center;
+  line-height: 1.6rem;
+  border-radius: 0.3rem;
+  background: rgb(255 255 255 / 0.1);
+}
+.db-options-btns button[aria-pressed="true"] {
+  background: #f2f3f7;
+  color: #0e1018;
+}
+.db-options-btns button:focus-visible,
+.db-options-head:focus-visible {
+  outline: 2px solid #9db0ff;
+}
