@@ -170,39 +170,12 @@
 .db .ds-pager {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.6rem;
   flex: none;
 }
-.db .ds-page {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  font-size: 1.6rem;
-  line-height: 1;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.db .ds-page::before {
-  content: "";
-  position: absolute;
-  inset: -0.25rem;
-}
-.db .ds-page {
-  position: relative;
-}
-.db .ds-page:active:not(:disabled) {
-  color: var(--accent-ink);
-}
-.db .ds-page:disabled {
-  color: var(--muted);
-  opacity: 0.35;
-  cursor: default;
+.db .ds-pager .ds-page {
+  width: 2.75rem;
+  height: 2.75rem;
 }
 .db .ds-grid {
   --th: 11rem;

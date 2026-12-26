@@ -144,7 +144,7 @@ function Slider({
           <div className="ds-pager">
             <button
               type="button"
-              className="ds-page"
+              className="db-say-page ds-page"
               onClick={() => go(-1)}
               disabled={at.first === 0}
               aria-label={t.prev ?? "Previous"}
@@ -153,7 +153,7 @@ function Slider({
             </button>
             <button
               type="button"
-              className="ds-page"
+              className="db-say-page ds-page"
               onClick={() => go(1)}
               disabled={at.last >= count - 1}
               aria-label={t.next ?? "Next"}

@@ -2892,3 +2892,42 @@ html[lang="uk"] .db {
   padding-top: 1.25rem;
   border-top: 3px solid var(--ink);
 }
+
+/* the Menu button follows the same Lift style as the other buttons */
+.db .db-menu-btn {
+  position: relative;
+  background-color: var(--bg);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition:
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease),
+    background-color var(--t-fast),
+    color var(--t-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+.db .db-menu-btn::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+@media (hover: hover) {
+  .db .db-menu-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+}
+.db .db-menu-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+.db .db-menu-btn[aria-expanded="true"] {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .db .db-menu-btn:hover,
+  .db .db-menu-btn:active {
+    transform: none;
+  }
+}
