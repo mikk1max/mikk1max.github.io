@@ -5,9 +5,8 @@ export const site = {
   email: "maksim.shepeta@gmail.com",
   linkedin: "https://www.linkedin.com/in/maksym-shepeta",
   github: "https://github.com/mikk1max",
-  // The portrait shown in the hero. This is an illustrated placeholder: put your own photo
-  // in /public (for example "/me.jpg") and set it here. With null the hero is purely typographic.
-  photo: "/me-placeholder.svg" as string | null,
+  // The portrait (a file in /public). With null the page is purely typographic.
+  photo: "/me.jpg" as string | null,
 };
 
 export const langs = ["en", "pl", "uk"] as const;

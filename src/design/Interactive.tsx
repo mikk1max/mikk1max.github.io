@@ -8,7 +8,7 @@ import {
   useScroll,
   useSpring,
 } from "motion/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { projectsUsing, stack } from "@/content/site";
 import { Rule, SectionHead } from "./primitives";
@@ -175,7 +175,27 @@ export function Proof({ dict }: { dict: Dict }) {
   const [i, setI] = useState(0);
   const [held, setHeld] = useState(false);
   const p = items[i];
-  const next = () => setI((x) => (x + 1) % items.length);
+  // Only three people are listed at a time; the rest wait until the rotation or the visitor reaches them.
+  const SHOWN = 3;
+  const [w, setW] = useState(0);
+  const refocus = useRef<number | null>(null);
+  const select = (n: number) => {
+    setI(n);
+    setW((prev) => (n < prev ? n : n >= prev + SHOWN ? n - SHOWN + 1 : prev));
+  };
+  const next = () => select((i + 1) % items.length);
+  useEffect(() => {
+    if (refocus.current !== null) {
+      document.getElementById(`say-tab-${refocus.current}`)?.focus();
+      refocus.current = null;
+    }
+  }, [i, w]);
+  const many = items.length > SHOWN;
+  const page = (d: number) => {
+    const nw = Math.min(Math.max(w + d * SHOWN, 0), items.length - SHOWN);
+    setW(nw);
+    setI(nw);
+  };
 
   // With reduced motion nothing advances on its own.
   const paused = held || !!reduce;
@@ -190,63 +210,90 @@ export function Proof({ dict }: { dict: Dict }) {
         onFocus={() => setHeld(true)}
         onBlur={() => setHeld(false)}
       >
-        <div
-          className="db-say-people"
-          role="tablist"
-          aria-orientation="vertical"
-          aria-label={dict.proof.title}
-        >
-          {items.map((x, k) => (
-            <button
-              key={x.name}
-              type="button"
-              role="tab"
-              aria-selected={k === i}
-              aria-controls="say-panel"
-              id={`say-tab-${k}`}
-              tabIndex={k === i ? 0 : -1}
-              className="db-say-person"
-              onClick={() => setI(k)}
-              onKeyDown={(e) => {
-                const d =
-                  e.key === "ArrowDown" || e.key === "ArrowRight"
-                    ? 1
-                    : e.key === "ArrowUp" || e.key === "ArrowLeft"
-                      ? -1
-                      : 0;
-                if (!d) return;
-                e.preventDefault();
-                const n = (k + d + items.length) % items.length;
-                setI(n);
-                (
-                  e.currentTarget.parentElement?.children[n] as
-                    HTMLElement | undefined
-                )?.focus();
-              }}
-            >
-              <span className="db-say-initials" aria-hidden="true">
-                {x.name
-                  .split(" ")
-                  .map((w) => w[0])
-                  .join("")}
+        <div className="db-say-side">
+          <div
+            className="db-say-people"
+            role="tablist"
+            aria-orientation="vertical"
+            aria-label={dict.proof.title}
+          >
+            {items.slice(w, w + SHOWN).map((x, j) => {
+              const k = w + j;
+              return (
+                <button
+                  key={x.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={k === i}
+                  aria-controls="say-panel"
+                  id={`say-tab-${k}`}
+                  tabIndex={k === i ? 0 : -1}
+                  className="db-say-person"
+                  onClick={() => select(k)}
+                  onKeyDown={(e) => {
+                    const d =
+                      e.key === "ArrowDown" || e.key === "ArrowRight"
+                        ? 1
+                        : e.key === "ArrowUp" || e.key === "ArrowLeft"
+                          ? -1
+                          : 0;
+                    if (!d) return;
+                    e.preventDefault();
+                    const n = (k + d + items.length) % items.length;
+                    refocus.current = n;
+                    setI(n);
+                  }}
+                >
+                  <span className="db-say-initials" aria-hidden="true">
+                    {x.name
+                      .split(" ")
+                      .map((word) => word[0].toUpperCase())
+                      .join("")}
+                  </span>
+                  <span className="db-say-meta">
+                    <strong>{x.name}</strong>
+                    <span>{x.role}</span>
+                    <em>{x.relation}</em>
+                  </span>
+                  {k === i ? (
+                    <span className="db-say-bar" aria-hidden="true">
+                      <i
+                        key={i}
+                        className={paused ? "is-held" : ""}
+                        style={{ animationDuration: `${TURN}s` }}
+                        onAnimationEnd={next}
+                      />
+                    </span>
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+          {many ? (
+            <div className="db-say-pager">
+              <button
+                type="button"
+                className="db-say-page"
+                onClick={() => page(-1)}
+                disabled={w === 0}
+                aria-label={dict.ui.viewer.prev}
+              >
+                ‹
+              </button>
+              <span aria-live="polite">
+                {w + 1}–{Math.min(w + SHOWN, items.length)} / {items.length}
               </span>
-              <span className="db-say-meta">
-                <strong>{x.name}</strong>
-                <span>{x.role}</span>
-                <em>{x.relation}</em>
-              </span>
-              {k === i ? (
-                <span className="db-say-bar" aria-hidden="true">
-                  <i
-                    key={i}
-                    className={paused ? "is-held" : ""}
-                    style={{ animationDuration: `${TURN}s` }}
-                    onAnimationEnd={next}
-                  />
-                </span>
-              ) : null}
-            </button>
-          ))}
+              <button
+                type="button"
+                className="db-say-page"
+                onClick={() => page(1)}
+                disabled={w + SHOWN >= items.length}
+                aria-label={dict.ui.viewer.next}
+              >
+                ›
+              </button>
+            </div>
+          ) : null}
         </div>
         <div
           className="db-say-stage"

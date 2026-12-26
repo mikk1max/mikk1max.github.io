@@ -1,0 +1,132 @@
+.ps-panel {
+  position: fixed;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2147483000;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  background: #0e1018;
+  color: #f2f3f7;
+  border-radius: 0.6rem;
+  font:
+    500 12px/1.2 system-ui,
+    sans-serif;
+  box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.5);
+}
+.ps-head {
+  font-weight: 700;
+  padding: 0.2rem 0.3rem;
+}
+.ps-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  max-width: 17rem;
+}
+.ps-row button {
+  all: unset;
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.3rem;
+  background: rgb(255 255 255 / 0.1);
+}
+.ps-row button[aria-pressed="true"] {
+  background: #f2f3f7;
+  color: #0e1018;
+}
+.ps-row button:focus-visible {
+  outline: 2px solid #9db0ff;
+}
+
+/* ---- the portrait, in five treatments (1 is the default) ---- */
+.db-contact-photo {
+  display: none;
+}
+.db-hero-photo {
+  position: relative;
+  overflow: visible;
+  border: 0;
+  aspect-ratio: 4 / 5;
+}
+.db-hero-photo img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 28%;
+  filter: grayscale(1) contrast(1.05);
+}
+/* 1 Frame: thin ink frame */
+html:not([data-photo]) .db-hero-photo img,
+html[data-photo="1"] .db-hero-photo img {
+  outline: 1px solid var(--ink);
+}
+/* 2 Orange: the grey backdrop of the photo turns orange */
+html[data-photo="2"] .db-hero-photo {
+  background: var(--accent);
+}
+html[data-photo="2"] .db-hero-photo img {
+  mix-blend-mode: multiply;
+}
+/* 3 Circle: round crop on an offset orange disc */
+html[data-photo="3"] .db-hero-photo {
+  aspect-ratio: 1;
+}
+html[data-photo="3"] .db-hero-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(8%, 8%);
+}
+html[data-photo="3"] .db-hero-photo img {
+  position: relative;
+  border-radius: 50%;
+  object-position: 55% 30%;
+  outline: 1px solid var(--ink);
+}
+/* 4 Tall: a narrow, taller crop on the face */
+html[data-photo="4"] .db-hero-photo {
+  aspect-ratio: 3 / 5;
+}
+html[data-photo="4"] .db-hero-photo img {
+  object-position: 52% 22%;
+  outline: 3px solid var(--ink);
+}
+@media (min-width: 900px) {
+  html[data-photo="4"] .db-hero-photo {
+    width: min(100%, 8rem);
+  }
+}
+/* 5 Contact: the hero stays typographic, the portrait moves to the contact section */
+html[data-photo="5"] .db-hero-photo {
+  display: none;
+}
+html[data-photo="5"] .db-contact {
+  position: relative;
+}
+html[data-photo="5"] .db-contact-photo {
+  display: block;
+  width: 8rem;
+  margin-top: 1.5rem;
+  aspect-ratio: 4 / 5;
+  line-height: 0;
+  background: var(--accent);
+}
+html[data-photo="5"] .db-contact-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 28%;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+}
+@media (min-width: 900px) {
+  html[data-photo="5"] .db-contact-photo {
+    position: absolute;
+    bottom: 4.5rem;
+    right: 0;
+    width: 14rem;
+    margin: 0;
+  }
+}

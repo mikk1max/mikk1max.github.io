@@ -199,13 +199,30 @@ export function Contact({ dict }: { dict: Dict }) {
         >
           {dict.contact.linkedin}
         </a>
-        <a className="db-link" href={site.github} target="_blank" rel="noopener noreferrer">
+        <a
+          className="db-link"
+          href={site.github}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           GitHub
         </a>
         <span className="db-sr" role="status">
           {copied ? dict.ui.copied : ""}
         </span>
       </div>
+      {site.photo ? (
+        <div className="db-contact-photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={site.photo}
+            alt=""
+            width={1024}
+            height={1024}
+            loading="lazy"
+          />
+        </div>
+      ) : null}
       <p className="db-contact-where">{dict.contact.location}</p>
     </section>
   );
