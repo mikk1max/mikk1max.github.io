@@ -43,7 +43,6 @@ export type Project = {
   role: ProjectRole;
   url?: string;
   // Public source code, for a project that has no live site.
-  repo?: string;
   stack: string[];
 };
 
@@ -141,7 +140,7 @@ export const projects: Project[] = [
   {
     id: "trucks",
     year: "2026",
-    status: "live",
+    status: "delivered",
     kind: "study",
     type: "webapp",
     role: "sole",
@@ -209,7 +208,7 @@ export const projects: Project[] = [
   {
     id: "spendy",
     year: "2025",
-    status: "live",
+    status: "delivered",
     kind: "study",
     type: "webapp",
     role: "member",
@@ -222,13 +221,12 @@ export const projects: Project[] = [
     kind: "study",
     type: "tool",
     role: "member",
-    repo: "https://github.com/mikk1max/python-address-book",
     stack: ["Python"],
   },
   {
     id: "rental",
     year: "2025",
-    status: "live",
+    status: "delivered",
     kind: "study",
     type: "webapp",
     role: "sole",
@@ -237,11 +235,10 @@ export const projects: Project[] = [
   {
     id: "rent",
     year: "2024–25",
-    status: "live",
+    status: "delivered",
     kind: "study",
     type: "mobile",
     role: "sole",
-    url: "https://github.com/mikk1max/rent-and-wear-app/releases",
     stack: ["React Native", "Expo", "JavaScript", "Firebase"],
   },
   {
@@ -260,7 +257,6 @@ export const projects: Project[] = [
     kind: "study",
     type: "mobile",
     role: "sole",
-    repo: "https://github.com/mikk1max/swiftProject",
     stack: ["Swift", "Core Data"],
   },
   {

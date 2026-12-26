@@ -6,9 +6,41 @@ import { strings } from "./strings";
 // service text and in `stack`), from the stack of at least one project. "@" marks a word that is
 // translated, not a product name.
 export const serviceTech: string[][] = [
-  ["React Native", "Expo", "Expo Router", "TypeScript", "NativeWind", "Zustand", "Supabase", "Firebase", "EAS Build", "Jest"],
-  ["React", "Next.js", "TypeScript", "Vite", "Tailwind CSS", "Motion", "Redux Toolkit", "Headless WordPress", "@a11y"],
-  ["React", "TypeScript", "Supabase", "Node.js", "Express", "MongoDB", "PWA", "IndexedDB", "react-admin", "Vitest"],
+  [
+    "React Native",
+    "Expo",
+    "Expo Router",
+    "TypeScript",
+    "NativeWind",
+    "Zustand",
+    "Supabase",
+    "Firebase",
+    "EAS Build",
+    "Jest",
+  ],
+  [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Vite",
+    "Tailwind CSS",
+    "Motion",
+    "Redux Toolkit",
+    "Headless WordPress",
+    "@a11y",
+  ],
+  [
+    "React",
+    "TypeScript",
+    "Supabase",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "PWA",
+    "IndexedDB",
+    "react-admin",
+    "Vitest",
+  ],
   ["Git", "TypeScript", "ESLint", "Prettier", "@docs", "@review"],
 ];
 

@@ -6,7 +6,15 @@ import type { ElementType } from "react";
 const EASE = [0.7, 0, 0.2, 1] as const;
 
 // A hairline that draws itself in from the left when it enters the viewport.
-export function Rule({ delay = 0, strong = false, className = "" }: { delay?: number; strong?: boolean; className?: string }) {
+export function Rule({
+  delay = 0,
+  strong = false,
+  className = "",
+}: {
+  delay?: number;
+  strong?: boolean;
+  className?: string;
+}) {
   const reduce = useReducedMotion();
   return (
     <motion.span
@@ -38,7 +46,12 @@ export function Split({
 }) {
   const reduce = useReducedMotion();
   const words = text.split(" ");
-  const trigger = now ? { animate: { y: "0%", opacity: 1 } } : { whileInView: { y: "0%", opacity: 1 }, viewport: { once: true, margin: "0px 0px -8% 0px" } };
+  const trigger = now
+    ? { animate: { y: "0%", opacity: 1 } }
+    : {
+        whileInView: { y: "0%", opacity: 1 },
+        viewport: { once: true, margin: "0px 0px -8% 0px" },
+      };
   return (
     <Tag className={className} id={id}>
       {words.map((w, i) => (
@@ -48,7 +61,11 @@ export function Split({
               className="db-wi"
               initial={reduce ? false : { y: "118%", opacity: 0 }}
               {...trigger}
-              transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1], delay: delay + i * 0.055 }}
+              transition={{
+                duration: 0.9,
+                ease: [0.2, 0.8, 0.2, 1],
+                delay: delay + i * 0.055,
+              }}
             >
               {w}
             </motion.span>
@@ -61,7 +78,15 @@ export function Split({
 }
 
 // Fades and lifts a block a little when it scrolls in.
-export function Rise({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+export function Rise({
+  children,
+  delay = 0,
+  className = "",
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}) {
   const reduce = useReducedMotion();
   return (
     <motion.div

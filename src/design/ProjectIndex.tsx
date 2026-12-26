@@ -1,10 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "motion/react";
 import { useRef, useState } from "react";
 import type { Dict } from "@/content/en";
-import { projectKinds, projects, typesOf, type ProjectKind } from "@/content/site";
+import {
+  projectKinds,
+  projects,
+  typesOf,
+  type ProjectKind,
+} from "@/content/site";
 import { shots, shotSrc } from "@/content/shots";
 import { ProjectDialog } from "./ProjectDialog";
 import { useMedia } from "./hooks";
@@ -32,20 +44,42 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const spring = reduce ? { stiffness: 1000, damping: 100 } : { stiffness: 170, damping: 19, mass: 0.7 };
+  const spring = reduce
+    ? { stiffness: 1000, damping: 100 }
+    : { stiffness: 170, damping: 19, mass: 0.7 };
   const sx = useSpring(mx, spring);
   const sy = useSpring(my, spring);
-  const tilt = useTransform(useVelocity(sx), [-1600, 1600], [-5, 5], { clamp: true });
+  const tilt = useTransform(useVelocity(sx), [-1600, 1600], [-5, 5], {
+    clamp: true,
+  });
 
-  const track = (e: React.PointerEvent) => {
-    mx.set(e.clientX);
-    my.set(e.clientY);
+  // The card sits to the right of the pointer, flips to its left near the right edge of the screen,
+  // and is kept inside the viewport vertically, so it is always fully visible.
+  const card = useRef<HTMLDivElement>(null);
+  const place = (cx: number, cy: number, jump = false) => {
+    const w = card.current?.offsetWidth ?? 432;
+    const h = w * 0.625 + 2;
+    const gap = 28;
+    const edge = 12;
+    const right = cx + gap + w <= window.innerWidth - edge;
+    const x = right ? cx + gap : Math.max(edge, cx - gap - w);
+    const y = Math.min(
+      Math.max(cy - h / 2, edge),
+      Math.max(edge, window.innerHeight - h - edge),
+    );
+    if (jump) {
+      mx.jump(x);
+      my.jump(y);
+    } else {
+      mx.set(x);
+      my.set(y);
+    }
   };
+  const track = (e: React.PointerEvent) => place(e.clientX, e.clientY);
   const focusAt = (el: HTMLElement, id: string) => {
     if (fine && id in shots) {
       const r = el.getBoundingClientRect();
-      mx.jump(r.right - r.width * 0.28);
-      my.jump(r.top + r.height / 2);
+      place(r.right - r.width * 0.28, r.top + r.height / 2, true);
       hv(id);
     }
   };
@@ -53,11 +87,20 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
   const lab = dict.projects.labels;
   const matching = projects.filter((p) => kind === "all" || p.kind === kind);
   const shown = all ? matching : matching.slice(0, FOLD);
-  const count = (k: ProjectKind | "all") => projects.filter((p) => k === "all" || p.kind === k).length;
+  const count = (k: ProjectKind | "all") =>
+    projects.filter((p) => k === "all" || p.kind === k).length;
 
   return (
-    <section id="projects" className="db-section" aria-labelledby="projects-title">
-      <SectionHead id="projects" title={dict.projects.title} intro={dict.projects.intro} />
+    <section
+      id="projects"
+      className="db-section"
+      aria-labelledby="projects-title"
+    >
+      <SectionHead
+        id="projects"
+        title={dict.projects.title}
+        intro={dict.projects.intro}
+      />
       <div className="db-filter" role="group" aria-label={dict.projects.title}>
         {(["all", ...projectKinds] as const).map((k) => (
           <button
@@ -75,18 +118,32 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
           </button>
         ))}
       </div>
-      <ul className="db-list" onPointerMove={fine ? track : undefined} onPointerLeave={() => hv(null)}>
+      <ul
+        className="db-list"
+        onPointerMove={fine ? track : undefined}
+        onPointerLeave={() => hv(null)}
+      >
         {shown.map((p) => {
-          const t = dict.projects.items[p.id as keyof typeof dict.projects.items] as Item;
+          const t = dict.projects.items[
+            p.id as keyof typeof dict.projects.items
+          ] as Item;
           const hasShots = p.id in shots;
-          const link = p.url ?? p.repo;
-          const action = hasShots ? dict.ui.viewer.open : p.url ? dict.ui.visit : p.repo ? dict.ui.code : null;
+          const link = p.url;
+          const action = hasShots
+            ? dict.ui.viewer.open
+            : p.url
+              ? dict.ui.visit
+              : null;
           const body = (
             <>
               <span className="db-row-year">{p.year}</span>
               <span className="db-row-name">{t.name}</span>
               <span className="db-row-meta">
-                <span className="db-row-role">{typesOf(p).map((t) => lab.types[t]).join(" + ")}</span>
+                <span className="db-row-role">
+                  {typesOf(p)
+                    .map((t) => lab.types[t])
+                    .join(" + ")}
+                </span>
                 <span>{lab.roles[p.role]}</span>
               </span>
               <span className="db-row-stack">{p.stack.join(", ")}</span>
@@ -99,11 +156,17 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
             </>
           );
           const hoverProps = {
-            onFocus: (e: React.FocusEvent<HTMLElement>) => e.currentTarget.matches(":focus-visible") && focusAt(e.currentTarget, p.id),
+            onFocus: (e: React.FocusEvent<HTMLElement>) =>
+              e.currentTarget.matches(":focus-visible") &&
+              focusAt(e.currentTarget, p.id),
             onBlur: () => hv(null),
           };
           return (
-            <li key={p.id} className="db-item" onPointerEnter={() => fine && hv(hasShots ? p.id : null)}>
+            <li
+              key={p.id}
+              className="db-item"
+              onPointerEnter={() => fine && hv(hasShots ? p.id : null)}
+            >
               <Rule />
               {hasShots ? (
                 <button
@@ -118,7 +181,13 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
                   {body}
                 </button>
               ) : link ? (
-                <a className="db-row" href={link} target="_blank" rel="noopener noreferrer" {...hoverProps}>
+                <a
+                  className="db-row"
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  {...hoverProps}
+                >
                   {body}
                 </a>
               ) : (
@@ -130,22 +199,47 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
       </ul>
       <Rule />
       {matching.length > FOLD ? (
-        <button type="button" className="db-more" aria-expanded={all} onClick={() => setAll((v) => !v)}>
-          {all ? lab.showLess : lab.showAll.replace("{n}", String(matching.length))}
+        <button
+          type="button"
+          className="db-more"
+          aria-expanded={all}
+          onClick={() => setAll((v) => !v)}
+        >
+          {all
+            ? lab.showLess
+            : lab.showAll.replace("{n}", String(matching.length))}
         </button>
       ) : null}
 
       {fine ? (
-        <motion.div className="db-preview" aria-hidden="true" style={{ x: sx, y: sy }}>
+        <motion.div
+          ref={card}
+          className="db-preview"
+          aria-hidden="true"
+          style={{ x: sx, y: sy }}
+        >
           <motion.div style={{ rotate: reduce ? 0 : tilt }}>
             {last ? (
               <motion.div
                 className="db-preview-card"
                 initial={false}
-                animate={hover && hover in shots ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.97 }}
-                transition={{ duration: hover ? 0.3 : 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+                animate={
+                  hover && hover in shots
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0, scale: 0.97 }
+                }
+                transition={{
+                  duration: hover ? 0.3 : 0.4,
+                  ease: [0.2, 0.8, 0.2, 1],
+                }}
               >
-                <Image src={shotSrc(last, "desktop", "light")} alt="" width={1440} height={900} sizes="26rem" />
+                <Image
+                  src={shotSrc(last, "desktop", "light")}
+                  alt=""
+                  width={1440}
+                  height={900}
+                  sizes="26rem"
+                />
               </motion.div>
             ) : null}
           </motion.div>

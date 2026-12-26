@@ -17,8 +17,10 @@ html:has(.db) {
   --slab-muted: #a3a3a9;
   --slab-hair: rgb(236 236 232 / 0.28);
   --slab-accent-ink: #ff6a45;
-  --font-display: var(--font-b-display), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --font-text: var(--font-b-text), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display:
+    var(--font-b-display), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-text:
+    var(--font-b-text), system-ui, -apple-system, "Segoe UI", sans-serif;
   --gut: clamp(1rem, 2.6vw, 2.75rem);
   --gap: clamp(0.75rem, 1.4vw, 1.5rem);
   --rail-w: 0rem;
@@ -1011,7 +1013,8 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   }
 }
 @media (hover: hover) and (pointer: fine) {
-  .db-list:has(.db-row:is(:hover, :focus-visible)) .db-row:not(:is(:hover, :focus-visible)) {
+  .db-list:has(.db-row:is(:hover, :focus-visible))
+    .db-row:not(:is(:hover, :focus-visible)) {
     opacity: 0.3;
   }
   .db-row:is(:hover, :focus-visible) .db-row-name {
@@ -1086,9 +1089,6 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   z-index: 40;
   width: min(27rem, 32vw);
   pointer-events: none;
-}
-.db-preview > div {
-  translate: 16% -50%;
 }
 .db-preview-card {
   border: 1px solid var(--ink);
@@ -1168,27 +1168,6 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 .db-matrix {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-}
-.db-cell {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 0.9rem;
-  padding: 1.75rem 0 2.75rem;
-}
-.db-cell > .db-rule {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-}
-.db-cell p {
-  max-width: 32rem;
-  text-wrap: pretty;
-}
-.db-cell-tags {
-  color: var(--muted);
-  font-size: 0.93rem;
 }
 @media (min-width: 900px) {
   .db-matrix {
@@ -1312,7 +1291,8 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   text-decoration: none;
   overflow-wrap: anywhere;
   hyphens: manual;
-  background: linear-gradient(var(--accent), var(--accent)) left bottom / 100% 0.09em no-repeat;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 100%
+    0.09em no-repeat;
   padding-bottom: 0.06em;
   transition:
     background-size 0.45s var(--ease),
@@ -1523,33 +1503,6 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   gap: 2.5rem var(--gap);
   grid-template-columns: minmax(0, 1fr);
 }
-.db-award {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: flex-start;
-}
-.db-award-doc {
-  display: block;
-  width: fit-content;
-  margin-bottom: 0.75rem;
-  border: 1px solid var(--ink);
-  background: var(--bg);
-}
-.db-award-doc img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 11rem;
-}
-.db-award-name {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.6rem, calc(var(--u) * 2.4), 2.4rem);
-  line-height: 1;
-  letter-spacing: -0.01em;
-}
 @media (min-width: 760px) {
   .db-awards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1561,64 +1514,6 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   display: grid;
   gap: 2rem var(--gap);
   grid-template-columns: minmax(0, 1fr);
-}
-.db-start-pick {
-  display: grid;
-  justify-items: start;
-  gap: 0.4rem;
-  align-content: start;
-}
-.db-start-opt {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.2rem, calc(var(--u) * 4.2), 4.2rem);
-  line-height: 1;
-  letter-spacing: -0.015em;
-  color: var(--muted);
-  padding: 0.1em 0;
-  border-bottom: 4px solid transparent;
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
-}
-.db-start-opt:hover {
-  color: var(--ink);
-}
-.db-start-opt.is-on {
-  color: var(--ink);
-  border-bottom-color: var(--accent);
-}
-.db-start-detail {
-  display: grid;
-  gap: 1rem;
-  align-content: start;
-}
-.db-start-for {
-  color: var(--accent-ink);
-  font-weight: 600;
-  font-size: 1.1rem;
-}
-.db-start-points {
-  display: grid;
-  gap: 0.5rem;
-}
-.db-start-points li {
-  position: relative;
-  padding-left: 1.1rem;
-}
-.db-start-points li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.75em;
-  width: 0.5rem;
-  height: 2px;
-  background: var(--accent-ink);
-}
-.db-start-price {
-  color: var(--muted);
-  font-size: 0.93rem;
-}
-.db-start .db-btn {
-  justify-self: start;
 }
 @media (min-width: 900px) {
   .db-start {
@@ -1729,10 +1624,6 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
     background 0.25s,
     color 0.25s;
 }
-.db-cell:hover .db-chips li,
-.db-appr-panel .db-chips li:hover {
-  border-color: var(--ink);
-}
 
 /* ---------- approach: pick a role ---------- */
 .db-appr {
@@ -1780,17 +1671,6 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   width: 0.4rem;
   background: var(--accent);
 }
-.db-appr-panel {
-  display: grid;
-  align-content: start;
-  gap: 1.25rem;
-  min-height: 24rem;
-}
-.db-appr-panel > div {
-  display: grid;
-  gap: 1.25rem;
-  align-content: start;
-}
 .db-appr-text {
   max-width: 34rem;
   font-size: clamp(1.2rem, calc(var(--u) * 1.6), 1.6rem);
@@ -1809,33 +1689,10 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   padding-inline: 1.25rem;
   transition: background 0.3s;
 }
-.db-cell::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), rgb(255 75 31 / 0.16), transparent 70%);
-  opacity: 0;
-  transition: opacity 0.35s;
-  pointer-events: none;
-}
 @media (hover: hover) {
   .db-cell:hover::after {
     opacity: 1;
   }
-}
-.db-cell > * {
-  position: relative;
-  z-index: 1;
-}
-.db-cell > .db-rule {
-  position: absolute;
-}
-.db-cell-icon {
-  color: var(--accent-ink);
-  transition: transform 0.5s var(--ease);
-}
-.db-cell:hover .db-cell-icon {
-  transform: translateY(-4px) rotate(-6deg);
 }
 @media (min-width: 900px) {
   .db-cell {
@@ -2142,74 +1999,9 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 
 /* Ukrainian: standard Cyrillic letter shapes in headlines (see fonts.ts) */
 html[lang="uk"] .db {
-  --font-display: var(--font-b-display-uk), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-}
-
-/* ---------- approach: role diagrams ---------- */
-.db-dg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  color: var(--ink);
-}
-.db-dg-line {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-.db-dg-line.is-hair {
-  stroke: var(--hair);
-  stroke-width: 2;
-}
-.db-dg-line.is-faint {
-  opacity: 0.5;
-}
-.db-dg-line.is-hot {
-  stroke: var(--accent);
-  stroke-width: 5;
-}
-.db-dg-line.is-thin {
-  stroke-width: 2.5;
-}
-.db-dg-core {
-  fill: var(--accent);
-}
-.db-dg-node {
-  fill: var(--bg);
-  stroke: var(--ink);
-  stroke-width: 2.5;
-}
-.db-dg-dot {
-  fill: var(--ink);
-}
-.db-dg-dot.is-faint {
-  opacity: 0.35;
-}
-.db-dg-gate {
-  stroke: var(--ink);
-  stroke-width: 1.5;
-  stroke-dasharray: 3 6;
-}
-.db-dg-label {
-  fill: var(--muted);
-  font-family: var(--font-text);
-  font-size: 14px;
-}
-.db-dg-runner {
-  offset-path: path("M320 38 A170 70 0 0 1 490 108 A170 70 0 0 1 320 178 A170 70 0 0 1 150 108 A170 70 0 0 1 320 38");
-  animation: db-dg-run 7s linear infinite;
-}
-@keyframes db-dg-run {
-  to {
-    offset-distance: 100%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .db-dg-runner {
-    animation: none;
-    offset-distance: 25%;
-  }
+  --font-display:
+    var(--font-b-display-uk), "Arial Narrow", "Helvetica Neue", Arial,
+    sans-serif;
 }
 
 /* =====================================================================================

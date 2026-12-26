@@ -199,6 +199,9 @@ export function Contact({ dict }: { dict: Dict }) {
         >
           {dict.contact.linkedin}
         </a>
+        <a className="db-link" href={site.github} target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
         <span className="db-sr" role="status">
           {copied ? dict.ui.copied : ""}
         </span>

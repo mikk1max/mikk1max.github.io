@@ -1,4 +1,8 @@
-import { Fira_Sans_Extra_Condensed, Golos_Text, Sofia_Sans_Condensed } from "next/font/google";
+import {
+  Fira_Sans_Extra_Condensed,
+  Golos_Text,
+  Sofia_Sans_Condensed,
+} from "next/font/google";
 
 // Display: a condensed grotesk drawn in Ukraine; text: Golos Text. Both carry
 // latin, latin-ext, cyrillic and cyrillic-ext, so Polish and Ukrainian set in the same face.

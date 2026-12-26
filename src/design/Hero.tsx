@@ -1,6 +1,11 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "motion/react";
 import { useRef } from "react";
 import type { Dict } from "@/content/en";
 import { site, stack } from "@/content/site";
@@ -12,8 +17,16 @@ function Magnetic({ children }: { children: React.ReactNode }) {
   const fine = useMedia("(hover: hover) and (pointer: fine)");
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.5 });
-  const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.5 });
+  const x = useSpring(useMotionValue(0), {
+    stiffness: 220,
+    damping: 18,
+    mass: 0.5,
+  });
+  const y = useSpring(useMotionValue(0), {
+    stiffness: 220,
+    damping: 18,
+    mass: 0.5,
+  });
   const on = fine && !reduce;
   return (
     <div
@@ -58,7 +71,14 @@ export function Hero({ dict }: { dict: Dict }) {
   return (
     <section className="db-hero" aria-labelledby="hero-title">
       <Rule strong />
-      <Split as="h1" id="hero-title" text={dict.hero.title} className="db-h1" now delay={0.15} />
+      <Split
+        as="h1"
+        id="hero-title"
+        text={dict.hero.title}
+        className="db-h1"
+        now
+        delay={0.15}
+      />
       <div className="db-hero-foot">
         <Rise delay={0.5} className="db-hero-context">
           <p>{dict.hero.context}</p>
