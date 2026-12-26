@@ -5,7 +5,8 @@ import { Fragment, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { credentials } from "@/content/credentials";
 import { packages as packagesList } from "@/content/packages";
-import { site } from "@/content/site";
+import { site, type Lang } from "@/content/site";
+import { VariantSlot } from "./variants/context";
 import { Rise, Rule, SectionHead, Split } from "./primitives";
 
 type Entry = { id: string; name: string; detail: string; when: string; moved?: string };
@@ -67,14 +68,18 @@ function EntryList({ title, items, id, dict }: { title: string; items: readonly 
   );
 }
 
-export function Education({ dict }: { dict: Dict }) {
+function CertsCurrent({ dict }: { dict: Dict }) {
+  return <EntryList id="edu-cert" title={dict.education.certificates.title} items={dict.education.certificates.items} dict={dict} />;
+}
+
+export function Education({ dict, lang }: { dict: Dict; lang: Lang }) {
   const e = dict.education;
   const m = dict.languages;
   return (
     <section id="education" className="db-section" aria-labelledby="education-title">
       <SectionHead id="education" title={e.title} />
       <EntryList id="edu-uni" title={e.universities.title} items={e.universities.items} dict={dict} />
-      <EntryList id="edu-cert" title={e.certificates.title} items={e.certificates.items} dict={dict} />
+      <VariantSlot section="certs" current={CertsCurrent} dict={dict} lang={lang} />
       <div className="db-edu-block">
         <h3 className="db-h3 db-edu-sub" id="edu-lang">
           {m.title}

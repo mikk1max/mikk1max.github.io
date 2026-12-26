@@ -284,7 +284,7 @@ const pl: Dict = {
     ],
   },
   awards: {
-    title: "Nagrody i publikacje",
+    title: "Osiągnięcia",
     items: [
       { id: "award-komora", kind: "Nagroda", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News", when: "wrz 2025" },
       {
