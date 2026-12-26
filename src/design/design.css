@@ -571,9 +571,13 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 .db-hero {
   display: flex;
   flex-direction: column;
-  /* fills the screen, but never stretches on very tall ones */
-  min-height: min(calc(100svh - var(--bar-h)), 58rem);
   padding-top: 1.6rem;
+}
+/* on a landscape screen the hero fills the window; on a portrait one it keeps its natural height, so nothing is stretched */
+@media (min-aspect-ratio: 1/1) {
+  .db-hero {
+    min-height: min(calc(100svh - var(--bar-h)), 58rem);
+  }
 }
 .db-status-line {
   margin-top: 0.9rem;
