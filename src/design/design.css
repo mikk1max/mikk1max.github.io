@@ -635,11 +635,14 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
     justify-content: flex-start;
   }
 }
+.db-ticker-wrap {
+  position: relative;
+  margin-top: auto;
+  margin-inline: calc(var(--gut) * -1);
+}
 .db-ticker {
   position: relative;
   z-index: 3;
-  margin-top: auto;
-  margin-inline: calc(var(--gut) * -1);
   overflow: clip;
   background: var(--accent);
   color: var(--on-accent);
@@ -2561,6 +2564,48 @@ html[lang="uk"] .db {
   }
   .db .db-say-page:hover,
   .db .db-say-page:active {
+    transform: none;
+  }
+}
+
+/* the cut-out portrait: it stands on the ticker and takes no room of its own.
+   --sc (scroll) and --mx / --my (pointer) are set by HeroPhoto. The orange silhouette only shifts a little. */
+.db-hero-foot {
+  position: relative;
+}
+.db-h1 {
+  position: relative;
+  z-index: 1;
+}
+.db-hero-photo {
+  position: absolute;
+  right: var(--gut);
+  /* it stands on the ticker: its cut edge is hidden 1.5rem behind it, whatever the height of the hero */
+  bottom: calc(100% - 1.5rem);
+  width: clamp(8rem, 15vw, 14rem);
+  line-height: 0;
+  pointer-events: none;
+}
+.hp {
+  position: relative;
+}
+.hp-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(
+    calc(var(--mx) * -2px + 7px) calc(var(--my) * -2px + 6px) 0 var(--accent)
+  );
+  transform: translateY(calc(var(--sc) * 12px + 12px));
+}
+/* phones and small tablets: the headline and the buttons need the whole width, so the portrait is left out */
+@media (max-width: 699px) {
+  .db-hero-photo {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-img {
     transform: none;
   }
 }

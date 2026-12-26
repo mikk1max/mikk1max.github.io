@@ -13,7 +13,6 @@ import { Contact, Education } from "./Sections";
 import { Services } from "./services";
 import { Pricing } from "./pricing";
 import { Work } from "./Work";
-import { PhotoStyle } from "./photostyle";
 
 export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
   const items: NavItem[] = [
@@ -85,7 +84,6 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
           </a>
         </div>
       </footer>
-      <PhotoStyle />
     </div>
   );
 }

@@ -46,7 +46,6 @@ export function HeroPhoto({ src }: { src: string }) {
           { "--sc": sc, "--mx": mx, "--my": my } as Record<string, unknown>
         }
       >
-        <span className="hp-back" aria-hidden="true" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="hp-img" src={src} alt="" width={600} height={954} />
       </motion.div>
