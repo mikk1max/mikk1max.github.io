@@ -2582,7 +2582,7 @@ html[lang="uk"] .db {
 }
 
 /* the cut-out portrait: it stands on the ticker and takes no room of its own.
-   --sc (scroll) and --mx / --my (pointer) are set by HeroPhoto. The orange silhouette only shifts a little. */
+   --sc (scroll) is set by HeroPhoto. */
 .db-hero-foot {
   position: relative;
   margin-top: auto; /* extra height goes above the foot, so the foot, the portrait and the ticker stay together */
@@ -2613,8 +2613,10 @@ html[lang="uk"] .db {
   display: block;
   width: 100%;
   height: auto;
+  /* the orange silhouette is a fixed offset to the right and below, in proportion to the portrait, so it never swings */
   filter: drop-shadow(
-    calc(var(--mx) * -2px + 7px) calc(var(--my) * -2px + 6px) 0 var(--accent)
+    calc(var(--pw, 10rem) * 0.075) calc(var(--pw, 10rem) * 0.045) 0
+      var(--accent)
   );
   transform: translateY(calc(var(--sc) * 12px + 12px));
 }
