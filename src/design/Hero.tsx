@@ -104,7 +104,7 @@ export function Hero({ dict }: { dict: Dict }) {
         {site.photo ? (
           <Rise delay={0.8} className="db-hero-photo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={site.photo} alt="" width={1024} height={1024} />
+            <img src={site.photo} alt="" width={600} height={954} />
           </Rise>
         ) : null}
         <Rise delay={0.65} className="db-hero-actions">

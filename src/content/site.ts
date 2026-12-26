@@ -6,7 +6,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/maksym-shepeta",
   github: "https://github.com/mikk1max",
   // The portrait (a file in /public). With null the page is purely typographic.
-  photo: "/me.jpg" as string | null,
+  photo: "/me.webp" as string | null,
 };
 
 export const langs = ["en", "pl", "uk"] as const;
