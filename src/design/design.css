@@ -2522,3 +2522,45 @@ html[lang="uk"] .db {
   line-height: 1;
   cursor: pointer;
 }
+
+/* recommendations pager: the same Lift reaction as every other button */
+.db .db-say-page {
+  position: relative;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition:
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease),
+    color var(--t-fast),
+    border-color var(--t-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+.db .db-say-page::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+@media (hover: hover) {
+  .db .db-say-page:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+}
+.db .db-say-page:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+.db .db-say-page:disabled {
+  border-color: var(--hair);
+  color: var(--muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .db .db-say-page {
+    transition-duration: 0.01s;
+  }
+  .db .db-say-page:hover,
+  .db .db-say-page:active {
+    transform: none;
+  }
+}
