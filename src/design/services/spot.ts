@@ -1,13 +1,8 @@
 "use client";
 
 import { useReducedMotion } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { Dict } from "@/content/en";
-import { ProjectDialog } from "../../ProjectDialog";
-import { useMedia } from "../../hooks";
-import { serviceProof } from "./data";
-
-export const EASE = [0.2, 0.8, 0.2, 1] as const;
+import { useEffect, useRef } from "react";
+import { useMedia } from "../hooks";
 
 // Pointer effects are for a mouse or trackpad only.
 export const useFine = () => useMedia("(hover: hover) and (pointer: fine)");
@@ -52,41 +47,3 @@ export function useSpot<T extends HTMLElement>(name: string) {
   return { ref, fine, handlers: { onPointerMove, onPointerLeave } };
 }
 
-type Open = (id: string, el: HTMLElement) => void;
-
-// The project dialog, opened from a button and handing focus back to it on close.
-export function useDialog(dict: Dict) {
-  const [id, setId] = useState<string | null>(null);
-  const opener = useRef<HTMLElement | null>(null);
-  const open: Open = useCallback((x, el) => {
-    opener.current = el;
-    setId(x);
-  }, []);
-  const node = id ? (
-    <ProjectDialog
-      id={id}
-      dict={dict}
-      onClose={() => {
-        setId(null);
-        opener.current?.focus();
-      }}
-    />
-  ) : null;
-  return { open, node };
-}
-
-export const projectName = (dict: Dict, id: string) => (dict.projects.items as Record<string, { name: string }>)[id].name;
-
-// "In practice: A, B, C", each name opening that project's screens.
-export function Proof({ k, dict, label, open, className = "" }: { k: number; dict: Dict; label: string; open: Open; className?: string }) {
-  return (
-    <p className={`sv-proof ${className}`}>
-      <span className="sv-proof-label">{label}</span>
-      {serviceProof[k].map((id) => (
-        <button key={id} type="button" className="sv-proof-btn" onClick={(e) => open(id, e.currentTarget)}>
-          {projectName(dict, id)}
-        </button>
-      ))}
-    </p>
-  );
-}

@@ -1789,76 +1789,6 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   line-height: 1.35;
   text-wrap: pretty;
 }
-.db-glyph {
-  width: min(100%, 17rem);
-  height: auto;
-  overflow: visible;
-  color: var(--ink);
-}
-.db-g-core {
-  fill: var(--accent);
-}
-.db-g-dot {
-  fill: var(--ink);
-}
-.db-g-line,
-.db-g-path {
-  fill: none;
-  stroke: var(--hair);
-  stroke-width: 1.5;
-}
-.db-g-path {
-  stroke-dasharray: 3 5;
-}
-.db-g-ring {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: db-ring 2.8s var(--ease) infinite;
-}
-.db-g-ring.is-2 {
-  animation-delay: 1.4s;
-}
-.db-g-orbit {
-  animation: db-spin 22s linear infinite;
-}
-.db-g-orbit.is-slow {
-  animation-duration: 12s;
-}
-.db-g-wave {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: db-wave 2s ease-in-out infinite;
-}
-@keyframes db-ring {
-  from {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  to {
-    transform: scale(3.2);
-    opacity: 0;
-  }
-}
-@keyframes db-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes db-wave {
-  50% {
-    transform: translateY(-14px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .db-g-ring,
-  .db-g-orbit,
-  .db-g-wave {
-    animation: none;
-  }
-}
 @media (min-width: 900px) {
   .db-appr {
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
@@ -2205,4 +2135,71 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 /* Ukrainian: standard Cyrillic letter shapes in headlines (see fonts.ts) */
 html[lang="uk"] .db {
   --font-display: var(--font-b-display-uk), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- approach: role diagrams ---------- */
+.db-dg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--ink);
+}
+.db-dg-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.db-dg-line.is-hair {
+  stroke: var(--hair);
+  stroke-width: 2;
+}
+.db-dg-line.is-faint {
+  opacity: 0.5;
+}
+.db-dg-line.is-hot {
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+.db-dg-line.is-thin {
+  stroke-width: 2.5;
+}
+.db-dg-core {
+  fill: var(--accent);
+}
+.db-dg-node {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.db-dg-dot {
+  fill: var(--ink);
+}
+.db-dg-dot.is-faint {
+  opacity: 0.35;
+}
+.db-dg-gate {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 6;
+}
+.db-dg-label {
+  fill: var(--muted);
+  font-family: var(--font-text);
+  font-size: 14px;
+}
+.db-dg-runner {
+  offset-path: path("M320 38 A170 70 0 0 1 490 108 A170 70 0 0 1 320 178 A170 70 0 0 1 150 108 A170 70 0 0 1 320 38");
+  animation: db-dg-run 7s linear infinite;
+}
+@keyframes db-dg-run {
+  to {
+    offset-distance: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .db-dg-runner {
+    animation: none;
+    offset-distance: 25%;
+  }
 }

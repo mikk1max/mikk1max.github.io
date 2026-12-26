@@ -1,0 +1,89 @@
+/* Services: one warm light and one copy of the grid lines, shared by the whole block. */
+.db .sv1-grid {
+  position: relative;
+  isolation: isolate;
+  --sv1-on: 0;
+}
+.db .sv1-wash,
+.db .sv1-lit {
+  display: none;
+}
+.db .sv1-cells {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.db .sv1-cell {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 1.75rem 0 2.5rem;
+  border-top: 1px solid var(--hair);
+}
+.db .sv1-cell:last-child {
+  border-bottom: 1px solid var(--hair);
+}
+.db .sv1-text {
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+.db .sv1-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  max-width: 36rem;
+  padding-top: 0.25rem;
+}
+.db .sv1-tech li {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--hair);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+@media (min-width: 900px) {
+  .db .sv1-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .db .sv1-cell {
+    padding: 2rem 2.5rem 3rem 0;
+  }
+  .db .sv1-cell:nth-child(even) {
+    padding-left: 2.5rem;
+    padding-right: 0;
+    border-left: 1px solid var(--hair);
+  }
+  .db .sv1-cell:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--hair);
+  }
+  .db .sv1-name {
+    font-size: clamp(2.4rem, calc(var(--u) * 4.4), 4.8rem);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  /* One wash for the whole block, under the text. */
+  .db .sv1-wash {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(30rem circle at var(--sv1-x, 50%) var(--sv1-y, 50%), color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%);
+    opacity: var(--sv1-on);
+    transition: opacity 0.45s var(--ease);
+    pointer-events: none;
+  }
+  /* One copy of the grid lines in the accent, visible only around the pointer. */
+  .db .sv1-lit {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(18rem circle at var(--sv1-x, 50%) var(--sv1-y, 50%), #000 0%, rgb(0 0 0 / 0.5) 35%, transparent 70%);
+    mask-image: radial-gradient(18rem circle at var(--sv1-x, 50%) var(--sv1-y, 50%), #000 0%, rgb(0 0 0 / 0.5) 35%, transparent 70%);
+    opacity: var(--sv1-on);
+    transition: opacity 0.45s var(--ease);
+  }
+  .db .sv1-lit i {
+    position: absolute;
+    background: var(--accent);
+  }
+}
+

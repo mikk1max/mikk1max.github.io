@@ -1,22 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SectionHead } from "../../primitives";
-import type { VariantProps } from "../types";
+import type { Dict } from "@/content/en";
+import type { Lang } from "@/content/site";
+import { SectionHead } from "../primitives";
+import "./services.css";
 import { serviceTech, techName } from "./data";
-import { Proof, useDialog, useSpot } from "./shared";
+import { useSpot } from "./spot";
 import { strings } from "./strings";
 
 type Line = { x: number; y: number; w: number; h: number };
 
-// "Lit grid": the 2 by 2 matrix stays, but the light belongs to the whole block. One warm wash
+// Services: the 2 by 2 matrix stays, but the light belongs to the whole block. One warm wash
 // sits behind all four services and one copy of the grid lines, masked around the pointer, lies on
 // top, so the light crosses from one service to the next without an edge.
-export function S1({ dict, lang }: VariantProps) {
+export function Services({ dict, lang }: { dict: Dict; lang: Lang }) {
   const t = strings[lang];
   const { ref, fine, handlers } = useSpot<HTMLDivElement>("sv1");
   const [lines, setLines] = useState<Line[]>([]);
-  const { open, node } = useDialog(dict);
 
   // The lit lines trace the real cell borders, measured again whenever the grid changes size.
   useEffect(() => {
@@ -56,7 +57,6 @@ export function S1({ dict, lang }: VariantProps) {
                   <li key={x}>{techName(x, lang)}</li>
                 ))}
               </ul>
-              <Proof k={k} dict={dict} label={t.inPractice} open={open} />
             </li>
           ))}
         </ul>
@@ -68,7 +68,6 @@ export function S1({ dict, lang }: VariantProps) {
           </div>
         ) : null}
       </div>
-      {node}
     </section>
   );
 }

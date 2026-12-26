@@ -1,0 +1,174 @@
+"use client";
+
+import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Dict } from "@/content/en";
+import { credentials, type Credential } from "@/content/credentials";
+import type { Lang } from "@/content/site";
+import "./docs.css";
+import { DocDialog, type Doc } from "./DocDialog";
+import { docStrings } from "./strings";
+
+type Measure = { widths: number[]; room: number; gap: number };
+
+// Where every document sits in the row. The last one is shown whole; the others share what is left,
+// each keeping as much of its left edge as fits (one common cap, so small documents stay whole and
+// wide ones are covered by the next just enough). Never under 40px: past that the row scrolls.
+function slotsFor({ widths, room, gap }: Measure) {
+  const n = widths.length;
+  const want = widths.map((w, i) => (i === n - 1 ? w : w + gap));
+  const rest = want.slice(0, n - 1).map((w, i) => ({ w, i }));
+  let left = room - want[n - 1];
+  if (rest.reduce((a, x) => a + x.w, 0) <= left) return want;
+  const sorted = [...rest].sort((a, b) => a.w - b.w);
+  let cap = 40;
+  for (let k = 0; k < sorted.length; k++) {
+    const count = sorted.length - k;
+    if (sorted[k].w * count >= left) {
+      cap = left / count;
+      break;
+    }
+    left -= sorted[k].w;
+  }
+  cap = Math.max(40, cap);
+  return want.map((w, i) => (i === n - 1 ? w : Math.min(w, cap)));
+}
+
+const year = (when: string) => when.match(/\d{4}/)?.[0] ?? when;
+
+function Face({ e, c }: { e: Doc; c?: Credential }) {
+  if (c?.image) {
+    return (
+      <span className={`ds-th${c.wide ? " is-wide" : ""}`}>
+        <Image src={c.image} alt="" width={c.wide ? 1400 : 990} height={c.wide ? 1000 : 1400} sizes="16rem" draggable={false} />
+      </span>
+    );
+  }
+  // An entry without a scan: the issuer set as the spine of a document.
+  return (
+    <span className="ds-cover" aria-hidden="true">
+      <span className="ds-cover-who">{e.detail}</span>
+      <span className="ds-cover-year">{year(e.when)}</span>
+    </span>
+  );
+}
+
+// A group of documents lying in one row like a fanned stack, newest on top. Hover lifts one and
+// names it; a click opens it large in a dialog, where the arrows page through the group. The stack
+// only tightens as it grows, so a few documents or twenty sit in the same space.
+export function DocSpread({ id, title, items, dict, lang }: { id: string; title: string; items: readonly Doc[]; dict: Dict; lang: Lang }) {
+  const t = docStrings[lang];
+  const reduce = useReducedMotion();
+  const row = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const [m, setM] = useState<Measure | null>(null);
+  const [peek, setPeek] = useState<number | null>(null);
+  const [open, setOpen] = useState<number | null>(null);
+  // Oldest on the left, newest on top and whole at the right; `at` maps back to the list order.
+  const order = useMemo(() => items.map((_, i) => i).reverse(), [items]);
+
+  const measure = useCallback(() => {
+    const el = row.current;
+    if (!el) return;
+    const widths = Array.from(el.querySelectorAll<HTMLElement>(".ds-lift")).map((c) => c.offsetWidth);
+    setM({ widths, room: el.clientWidth, gap: parseFloat(getComputedStyle(el).fontSize) * 0.75 });
+  }, []);
+
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    // a scan that arrives late can change its width
+    el.addEventListener("load", measure, true);
+    return () => {
+      ro.disconnect();
+      el.removeEventListener("load", measure, true);
+    };
+  }, [measure, items.length]);
+
+  const slots = m && m.widths.length === items.length ? slotsFor(m) : null;
+  // A wide document under a narrow one would show past it on the right: trim what sticks out
+  // beyond the furthest right edge of the documents lying on top of it.
+  const trims: number[] = [];
+  if (slots && m) {
+    let x = 0;
+    const right = slots.map((sl, i) => {
+      const r = x + m.widths[i];
+      x += sl;
+      return r;
+    });
+    let furthest = -Infinity;
+    for (let i = right.length - 1; i >= 0; i--) {
+      trims[i] = Number.isFinite(furthest) ? Math.max(0, right[i] - furthest) : 0;
+      furthest = Math.max(furthest, right[i]);
+    }
+  }
+  const named = peek !== null ? items[order[peek]] : null;
+
+  return (
+    <div className="db-edu-block">
+      <h3 className="db-h3 db-edu-sub" id={id}>
+        {title}
+      </h3>
+      <div className="ds">
+        <div ref={row} className={`ds-row${slots ? " is-set" : ""}`}>
+          {order.map((at, vi) => {
+            const e = items[at];
+            return (
+              <motion.button
+                key={e.id}
+                layout={reduce ? false : "position"}
+                transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
+                type="button"
+                aria-haspopup="dialog"
+                className="ds-card"
+                style={{ zIndex: vi + 1, width: slots?.[vi] }}
+                onPointerEnter={() => setPeek(vi)}
+                onPointerLeave={() => setPeek(null)}
+                onFocus={() => setPeek(vi)}
+                onBlur={() => setPeek(null)}
+                onClick={(ev) => {
+                  opener.current = ev.currentTarget;
+                  setOpen(at);
+                }}
+              >
+                <span className="ds-lift" style={trims[vi] ? { clipPath: `inset(-2rem ${trims[vi]}px -1rem -2rem)` } : undefined}>
+                  <Face e={e} c={credentials[e.id]} />
+                </span>
+                <span className="db-sr">
+                  {e.name}, {e.when}. {t.open}
+                </span>
+              </motion.button>
+            );
+          })}
+        </div>
+        <p className="ds-caption" aria-hidden="true">
+          {named ? (
+            <>
+              <strong>{named.name}</strong>
+              <span>{[named.kind, named.when, named.detail].filter(Boolean).join(" · ")}</span>
+            </>
+          ) : (
+            <span>{t.hint}</span>
+          )}
+        </p>
+      </div>
+      {open !== null ? (
+        <DocDialog
+          items={items}
+          index={open}
+          onIndex={setOpen}
+          dict={dict}
+          lang={lang}
+          onClose={() => {
+            setOpen(null);
+            opener.current?.focus();
+          }}
+        />
+      ) : null}
+    </div>
+  );
+}
