@@ -2884,3 +2884,11 @@ html[lang="uk"] .db {
 .db .db-foot-top {
   grid-template-columns: minmax(0, 1fr);
 }
+.db .db-foot-in {
+  padding-top: 1.25rem;
+}
+.db .db-foot-base {
+  margin-top: 0;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--ink);
+}
