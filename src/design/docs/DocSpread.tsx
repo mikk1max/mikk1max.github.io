@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { credentials, type Credential } from "@/content/credentials";
 import type { Lang } from "@/content/site";
+import { useMedia } from "../hooks";
 import "./docs.css";
 import { docStrings } from "./strings";
 
@@ -87,8 +88,10 @@ export function DocSpread({
   const row = useRef<HTMLDivElement>(null);
   const [m, setM] = useState<Measure | null>(null);
   const [peek, setPeek] = useState<number | null>(null);
-  // Oldest on the left, newest on top and whole at the right; `at` maps back to the list order.
-  const order = useMemo(() => items.map((_, i) => i).reverse(), [items]);
+  // Newest first, as listed: the newest lies whole on top at the left and each older one tucks under the one before it.
+  // Where the pointer cannot hover (phones, tablets) the documents are a grid instead, every one fully visible and tappable.
+  const order = useMemo(() => items.map((_, i) => i), [items]);
+  const grid = useMedia("(max-width: 899px), (hover: none)");
 
   const measure = useCallback(() => {
     const el = row.current;
@@ -117,26 +120,65 @@ export function DocSpread({
     };
   }, [measure, items.length]);
 
-  const slots = m && m.widths.length === items.length ? slotsFor(m) : null;
-  // A wide document under a narrow one would show past it on the right: trim what sticks out
-  // beyond the furthest right edge of the documents lying on top of it.
+  // slotsFor() wants the document that lies whole last, so it is given the row back to front.
+  const slots =
+    m && m.widths.length === items.length
+      ? slotsFor({ ...m, widths: [...m.widths].reverse() }).reverse()
+      : null;
+  // An older, wider document under a narrower one would show past it on the left: trim what sticks out
+  // beyond the furthest left edge of the documents lying on top of it.
   const trims: number[] = [];
   if (slots && m) {
+    const left: number[] = [];
     let x = 0;
-    const right = slots.map((sl, i) => {
-      const r = x + m.widths[i];
-      x += sl;
-      return r;
-    });
-    let furthest = -Infinity;
-    for (let i = right.length - 1; i >= 0; i--) {
+    for (let i = 0; i < slots.length; i++) {
+      left.push(x + slots[i] - m.widths[i]);
+      x += slots[i];
+    }
+    let furthest = Infinity;
+    for (let i = 0; i < left.length; i++) {
       trims[i] = Number.isFinite(furthest)
-        ? Math.max(0, right[i] - furthest)
+        ? Math.max(0, furthest - left[i])
         : 0;
-      furthest = Math.max(furthest, right[i]);
+      furthest = Math.min(furthest, left[i]);
     }
   }
   const named = peek !== null ? items[order[peek]] : null;
+
+  if (grid) {
+    return (
+      <div className="db-edu-block">
+        <h3 className="db-h3 db-edu-sub" id={id}>
+          {title}
+        </h3>
+        <ul className="ds-grid" aria-labelledby={id}>
+          {order.map((at) => {
+            const e = items[at];
+            const c = credentials[e.id];
+            const href = c?.pdf ?? c?.online;
+            const Tag = href ? "a" : "div";
+            return (
+              <li key={e.id}>
+                <Tag
+                  className="ds-tile"
+                  {...(href
+                    ? { href, target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
+                  <Face e={e} c={c} />
+                  <span className="ds-tile-name">{e.name}</span>
+                  <span className="ds-tile-when">
+                    {[e.kind, e.when].filter(Boolean).join(" · ")}
+                  </span>
+                  {href ? <span className="db-sr">{t.open}</span> : null}
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    );
+  }
 
   return (
     <div className="db-edu-block">
@@ -159,7 +201,7 @@ export function DocSpread({
                   ? { href, target: "_blank", rel: "noopener noreferrer" }
                   : { tabIndex: 0 })}
                 className="ds-card"
-                style={{ zIndex: vi + 1, width: slots?.[vi] }}
+                style={{ zIndex: order.length - vi, width: slots?.[vi] }}
                 onPointerEnter={() => setPeek(vi)}
                 onPointerLeave={() => setPeek(null)}
                 onFocus={() => setPeek(vi)}
@@ -169,7 +211,9 @@ export function DocSpread({
                   className="ds-lift"
                   style={
                     trims[vi]
-                      ? { clipPath: `inset(-2rem ${trims[vi]}px -1rem -2rem)` }
+                      ? {
+                          clipPath: `inset(-2rem -0.5rem -1rem ${trims[vi]}px)`,
+                        }
                       : undefined
                   }
                 >

@@ -93,7 +93,15 @@
     clip-path 0.5s var(--ease);
 }
 .db .ds-row.is-set .ds-lift {
-  box-shadow: -12px 0 18px -12px rgb(0 0 0 / 0.4);
+  box-shadow: 12px 0 18px -12px rgb(0 0 0 / 0.4);
+}
+/* each older document is anchored by its right edge and tucks under the newer one on its left */
+.db .ds-row.is-set .ds-card {
+  display: flex;
+  justify-content: flex-end;
+}
+.db .ds-row.is-set .ds-lift {
+  flex: none;
 }
 .db .ds-lift > * {
   display: block;
@@ -146,4 +154,56 @@
   color: inherit;
   text-decoration: none;
   cursor: pointer;
+}
+
+/* touch and narrow screens: every document is a fully visible, tappable tile */
+.db .ds-grid {
+  --th: 7.4rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+  margin: 0;
+  padding: 1.25rem 0 0.5rem;
+  list-style: none;
+  border-top: 1px solid var(--hair);
+}
+@media (min-width: 560px) {
+  .db .ds-grid {
+    --th: 8.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  }
+}
+.db .ds-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.db .ds-tile .ds-th,
+.db .ds-tile .ds-cover {
+  margin-bottom: 0.5rem;
+}
+.db a.ds-tile:active .ds-th,
+.db a.ds-tile:active .ds-cover {
+  transform: translateY(1px);
+}
+.db .ds-tile-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+.db a.ds-tile .ds-tile-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.db .ds-tile-when {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
