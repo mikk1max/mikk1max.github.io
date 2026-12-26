@@ -260,7 +260,7 @@ const pl: Dict = {
       {
         name: "Eduard Parkhomenko",
         role: "Senior Frontend Developer, React i React Native",
-        relation: "Ten sam zespół, razem uczyliśmy się w GoIT",
+        relation: "Ten sam zespół",
         quote: "Okazał się odpowiedzialnym i technicznie kompetentnym specjalistą, który sprawnie wykonywał zadania i wspierał zespół.",
         text: "Max pomógł nam uporządkować pracę z Gitem: wyjaśnił zasady dobrych commitów, strukturę branchy i scalanie zmian. Regularnie sprawdzał też wydajność w webpage.speed.dev i proponował, jak poprawić szybkość i jakość. Polecam go jako wykwalifikowanego specjalistę na stanowiska programistyczne i w zarządzaniu projektami.",
       },
