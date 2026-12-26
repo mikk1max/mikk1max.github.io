@@ -81,7 +81,24 @@ export function Hero({ dict }: { dict: Dict }) {
       />
       <div className="db-hero-foot">
         <Rise delay={0.5} className="db-hero-context">
-          <p>{dict.hero.context}</p>
+          <p>
+            {dict.hero.context.split("Iterators").flatMap((part, i, arr) =>
+              i < arr.length - 1
+                ? [
+                    part,
+                    <a
+                      key={i}
+                      className="db-inline-link"
+                      href="https://www.iteratorshq.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Iterators
+                    </a>,
+                  ]
+                : [part],
+            )}
+          </p>
           <p className="db-status-line">{dict.hero.status}</p>
         </Rise>
         <Rise delay={0.65} className="db-hero-actions">

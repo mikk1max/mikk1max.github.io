@@ -75,6 +75,11 @@ const en = {
         kicker: "Hours and earnings tracker, 2026",
         body: "Tracks hours, net pay and overtime across settlement periods for people on Polish employment contracts. A React web app and a React Native (Expo) app share one Supabase backend. Product, UX and code are mine, and updates follow user feedback.",
       },
+      repair: {
+        name: "Repair & Reuse Portal",
+        kicker: "Community platform, 2025",
+        body: "A platform for the circular economy, run by the NGO Ecological News. I led a team of up to 10 developers and designers and owned the architecture across backend, frontend, database and the admin dashboard.",
+      },
       fitplan: {
         name: "FitPlan",
         kicker: "Training plan app, 2026",

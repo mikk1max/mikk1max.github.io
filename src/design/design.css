@@ -2287,3 +2287,89 @@ html[lang="uk"] .db {
     transition-duration: 0.01s;
   }
 }
+
+/* a link inside running text */
+.db .db-inline-link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  transition:
+    color var(--t-fast),
+    text-decoration-thickness var(--t-fast);
+}
+@media (hover: hover) {
+  .db .db-inline-link:hover {
+    color: var(--accent-ink);
+    text-decoration-thickness: 3px;
+  }
+}
+
+/* a short explanation of a status, on hover and keyboard focus of its row */
+.db .db-status[data-tip] {
+  position: relative;
+}
+.db .db-status[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.6rem);
+  z-index: 30;
+  width: max-content;
+  max-width: 15rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition:
+    opacity var(--t-fast),
+    transform var(--t-fast) var(--ease);
+}
+@media (hover: hover) {
+  .db .db-status[data-tip]:hover::after {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.25s;
+  }
+}
+
+/* very wide screens: everything built on rem grows with the screen, so the page keeps its proportions */
+@media (min-width: 1900px) {
+  html:has(.db) {
+    font-size: 112.5%;
+  }
+}
+@media (min-width: 2400px) {
+  html:has(.db) {
+    font-size: 125%;
+  }
+}
+@media (min-width: 3000px) {
+  html:has(.db) {
+    font-size: 150%;
+  }
+}
+@media (min-width: 3600px) {
+  html:has(.db) {
+    font-size: 175%;
+  }
+}
+/* the narrowest phones: the headline must not be wider than the screen */
+@media (max-width: 359px) {
+  .db .db-h1 {
+    font-size: 3.4rem;
+  }
+}
+@media (pointer: coarse) {
+  .db .db-rail-link {
+    min-height: 2.5rem;
+  }
+}
+.db .db-mail {
+  min-height: 2.75rem;
+}

@@ -15,10 +15,12 @@ import {
   projectKinds,
   projects,
   typesOf,
+  type Lang,
   type ProjectKind,
 } from "@/content/site";
 import { shots, shotSrc } from "@/content/shots";
 import { ProjectDialog } from "./ProjectDialog";
+import { extra } from "./copy";
 import { useMedia } from "./hooks";
 import { Rule, SectionHead } from "./primitives";
 
@@ -27,7 +29,7 @@ type Item = Dict["projects"]["items"][keyof Dict["projects"]["items"]];
 // The archive shows this many rows until the visitor asks for the rest.
 const FOLD = 8;
 
-export function ProjectIndex({ dict }: { dict: Dict }) {
+export function ProjectIndex({ dict, lang }: { dict: Dict; lang: Lang }) {
   const fine = useMedia("(hover: hover) and (pointer: fine)");
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<string | null>(null);
@@ -148,7 +150,11 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
               </span>
               <span className="db-row-stack">{p.stack.join(", ")}</span>
               <span className="db-row-state">
-                <span className="db-status" data-status={p.status}>
+                <span
+                  className="db-status"
+                  data-status={p.status}
+                  data-tip={extra[lang].statusTip[p.status]}
+                >
                   {lab.status[p.status]}
                 </span>
                 {action ? <span className="db-row-act">{action}</span> : null}

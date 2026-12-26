@@ -3,9 +3,9 @@
 export type RowId = "website" | "redesign" | "webapp" | "mobile" | "support";
 
 export const rows: { id: RowId; pln: number; eur: number; unit?: "hour" }[] = [
-  { id: "website", pln: 800, eur: 190 },
-  { id: "redesign", pln: 1000, eur: 240 },
-  { id: "webapp", pln: 3000, eur: 700 },
-  { id: "mobile", pln: 5000, eur: 1150 },
-  { id: "support", pln: 70, eur: 16, unit: "hour" },
+  { id: "website", pln: 600, eur: 140 },
+  { id: "redesign", pln: 800, eur: 190 },
+  { id: "webapp", pln: 2200, eur: 510 },
+  { id: "mobile", pln: 3500, eur: 810 },
+  { id: "support", pln: 60, eur: 14, unit: "hour" },
 ];
