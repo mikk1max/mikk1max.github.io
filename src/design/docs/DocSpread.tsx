@@ -90,6 +90,7 @@ function Slider({
 }) {
   const track = useRef<HTMLUListElement>(null);
   const [at, setAt] = useState({ first: 0, last: 0 });
+  const [scrolls, setScrolls] = useState(false);
 
   const read = useCallback(() => {
     const el = track.current;
@@ -106,6 +107,7 @@ function Slider({
       }
     });
     setAt({ first: Math.max(first, 0), last });
+    setScrolls(el.scrollWidth > el.clientWidth + 2);
   }, []);
 
   useEffect(() => {
@@ -132,7 +134,7 @@ function Slider({
     el.scrollBy({ left: dir * step, behavior: reduce ? "auto" : "smooth" });
   };
 
-  const many = count > 1;
+  const many = count > 1 && scrolls;
 
   return (
     <div className="db-edu-block">
