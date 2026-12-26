@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { animate, AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { animate, AnimatePresence, motion, useInView } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { shots, shotSrc, type Device, type Theme } from "@/content/shots";
+import { useReduce } from "@/design/hooks";
 import "./showcase.css";
 
 type Labels = Dict["ui"]["viewer"];
@@ -60,7 +61,7 @@ function Cluster({ id, theme, screen, alt, priority }: { id: string; theme: Them
 // site's own theme is untouched.
 export function DeviceShowcase({ id, screen = 1, alt, labels, priority = false }: { id: string; screen?: number; alt: string; labels: Labels; priority?: boolean }) {
   const hasDark = shots[id].themes.includes("dark");
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const root = useRef<HTMLDivElement>(null);
   const seen = useInView(root, { once: true, margin: "0px 0px -25% 0px" });
   const [pos, setPos] = useState<number | null>(null);

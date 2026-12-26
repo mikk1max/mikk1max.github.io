@@ -1,14 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "motion/react";
-import { useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, useVelocity } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { projectKinds, projects, typesOf, type ProjectKind } from "@/content/site";
 import { shots, shotSrc } from "@/content/shots";
 import { ProjectDialog } from "./ProjectDialog";
-import { useMedia } from "./hooks";
-import { Rule, SectionHead } from "./primitives";
+import { FILTER_EVENT } from "./Facts";
+import { useMedia, useReduce } from "./hooks";
+import { SectionHead } from "./primitives";
 
 type Item = Dict["projects"]["items"][keyof Dict["projects"]["items"]];
 
@@ -17,12 +18,25 @@ const FOLD = 8;
 
 export function ProjectIndex({ dict }: { dict: Dict }) {
   const fine = useMedia("(hover: hover) and (pointer: fine)");
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const [hover, setHover] = useState<string | null>(null);
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<{ id: string; from: DOMRect } | null>(null);
   const [kind, setKind] = useState<ProjectKind | "all">("all");
   const [all, setAll] = useState(false);
   const opener = useRef<HTMLElement | null>(null);
+
+  // The tally band above can switch the filter.
+  useEffect(() => {
+    const on = (e: Event) => {
+      const k = (e as CustomEvent<ProjectKind>).detail;
+      if (projectKinds.includes(k)) {
+        setKind(k);
+        setAll(false);
+      }
+    };
+    window.addEventListener(FILTER_EVENT, on);
+    return () => window.removeEventListener(FILTER_EVENT, on);
+  }, []);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -51,7 +65,7 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
 
   return (
     <section id="projects" className="db-section" aria-labelledby="projects-title">
-      <SectionHead id="projects" title={dict.projects.title} intro={dict.projects.intro} />
+      <SectionHead id="projects" title={dict.projects.title} intro={dict.projects.intro} size="xl" />
       <div className="db-filter" role="group" aria-label={dict.projects.title}>
         {(["all", ...projectKinds] as const).map((k) => (
           <button
@@ -98,7 +112,6 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
           };
           return (
             <li key={p.id} className="db-item" onPointerEnter={() => fine && setHover(hasShots ? p.id : null)}>
-              <Rule />
               {hasShots ? (
                 <button
                   type="button"
@@ -106,7 +119,7 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
                   {...hoverProps}
                   onClick={(e) => {
                     opener.current = e.currentTarget;
-                    setOpen(p.id);
+                    setOpen({ id: p.id, from: e.currentTarget.getBoundingClientRect() });
                   }}
                 >
                   {body}
@@ -122,7 +135,6 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
           );
         })}
       </ul>
-      <Rule />
       {matching.length > FOLD ? (
         <button type="button" className="db-more" aria-expanded={all} onClick={() => setAll((v) => !v)}>
           {all ? lab.showLess : lab.showAll.replace("{n}", String(matching.length))}
@@ -152,7 +164,8 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
 
       {open ? (
         <ProjectDialog
-          id={open}
+          id={open.id}
+          from={open.from}
           dict={dict}
           onClose={() => {
             setOpen(null);
