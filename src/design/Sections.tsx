@@ -6,7 +6,7 @@ import type { Dict } from "@/content/en";
 import { credentials } from "@/content/credentials";
 import { packages as packagesList } from "@/content/packages";
 import { site } from "@/content/site";
-import { Magnetic, Rise, Rule, SectionHead, Split } from "./primitives";
+import { Rise, Rule, SectionHead, Split } from "./primitives";
 
 type Entry = { id: string; name: string; detail: string; when: string; moved?: string };
 
@@ -46,7 +46,8 @@ function EntryList({ title, items, id, dict }: { title: string; items: readonly 
       <ul className="db-rows" aria-labelledby={id}>
         {items.map((e) => (
           <Fragment key={e.id}>
-            <li className={`db-edu${credentials[e.id] ? " has-doc" : ""}`}>
+            <li className={`db-row-grid db-edu${credentials[e.id] ? " has-doc" : ""}`}>
+              <Rule />
               {e.moved ? (
                 <span className="db-moved" role="img" aria-label={e.moved}>
                   <svg viewBox="0 0 24 36" width="20" height="30" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true">
@@ -71,7 +72,7 @@ export function Education({ dict }: { dict: Dict }) {
   const m = dict.languages;
   return (
     <section id="education" className="db-section" aria-labelledby="education-title">
-      <SectionHead id="education" title={e.title} size="s" />
+      <SectionHead id="education" title={e.title} />
       <EntryList id="edu-uni" title={e.universities.title} items={e.universities.items} dict={dict} />
       <EntryList id="edu-cert" title={e.certificates.title} items={e.certificates.items} dict={dict} />
       <div className="db-edu-block">
@@ -87,6 +88,7 @@ export function Education({ dict }: { dict: Dict }) {
           ))}
         </ul>
       </div>
+      <Rule />
     </section>
   );
 }
@@ -97,7 +99,7 @@ export function Awards({ dict }: { dict: Dict }) {
   const r = dict.awards;
   return (
     <section id="awards" className="db-section" aria-labelledby="awards-title">
-      <SectionHead id="awards" title={r.title} size="s" />
+      <SectionHead id="awards" title={r.title} />
       <ul className="db-awards">
         {r.items.map((e) => {
           const c = credentials[e.id];
@@ -108,12 +110,11 @@ export function Awards({ dict }: { dict: Dict }) {
                   <Image src={c.image} alt="" width={640} height={450} sizes="(min-width: 900px) 24rem, 90vw" />
                 </span>
               ) : null}
-              <div className="db-award-text">
-                <p className="db-edu-when">
-                  {e.kind} · {e.when}
-                </p>
-                <h3 className="db-award-name">{e.name}</h3>
-                <p className="db-edu-detail">{e.detail}</p>
+              <p className="db-edu-when">
+                {e.kind} · {e.when}
+              </p>
+              <h3 className="db-award-name">{e.name}</h3>
+              <p className="db-edu-detail">{e.detail}</p>
               {c?.online ? (
                 <a className="db-link" href={c.online} target="_blank" rel="noopener noreferrer">
                   {dict.ui.viewer.online}
@@ -126,7 +127,6 @@ export function Awards({ dict }: { dict: Dict }) {
                   <span className="db-sr"> ({e.name})</span>
                 </a>
               ) : null}
-              </div>
             </li>
           );
         })}
@@ -142,7 +142,7 @@ export function Start({ dict }: { dict: Dict }) {
   const t = k.items[sel];
   const price = packagesList.find((x) => x.id === sel)?.price;
   return (
-    <section id="start" className="db-section db-band is-tint" aria-labelledby="start-title">
+    <section id="start" className="db-section" aria-labelledby="start-title">
       <SectionHead id="start" title={k.title} intro={k.intro} />
       <div className="db-start">
         <div className="db-start-pick" role="radiogroup" aria-label={k.title}>
@@ -181,12 +181,10 @@ export function Start({ dict }: { dict: Dict }) {
             ))}
           </ul>
           <p className="db-start-price">{price ?? k.quote}</p>
-          <Magnetic className="db-start-cta">
-            <a className="db-btn" href={`mailto:${site.email}?subject=${encodeURIComponent(`${k.subject}: ${t.name}`)}`}>
-              {k.ask}
-              <span className="db-sr"> ({t.name})</span>
-            </a>
-          </Magnetic>
+          <a className="db-btn" href={`mailto:${site.email}?subject=${encodeURIComponent(`${k.subject}: ${t.name}`)}`}>
+            {k.ask}
+            <span className="db-sr"> ({t.name})</span>
+          </a>
         </div>
       </div>
     </section>
@@ -212,7 +210,7 @@ export function Contact({ dict }: { dict: Dict }) {
     timer.current = window.setTimeout(() => setCopied(false), 2200);
   };
   return (
-    <section id="contact" className="db-section db-band is-ink db-contact" aria-labelledby="contact-title">
+    <section id="contact" className="db-section db-contact" aria-labelledby="contact-title">
       <Rule strong />
       <Split as="h2" id="contact-title" className="db-h2 db-contact-title" text={dict.contact.title} />
       <Rise className="db-contact-text">
@@ -224,11 +222,9 @@ export function Contact({ dict }: { dict: Dict }) {
         </a>
       </Rise>
       <div className="db-contact-actions">
-        <Magnetic>
-          <button type="button" className="db-btn" onClick={copy}>
-            {copied ? dict.ui.copied : dict.ui.copy}
-          </button>
-        </Magnetic>
+        <button type="button" className="db-btn" onClick={copy}>
+          {copied ? dict.ui.copied : dict.ui.copy}
+        </button>
         <a className="db-link" href={site.linkedin} target="_blank" rel="noopener noreferrer">
           {dict.contact.linkedin}
         </a>

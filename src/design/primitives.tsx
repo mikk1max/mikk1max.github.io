@@ -1,21 +1,19 @@
 "use client";
 
-import { animate, motion, useInView, useMotionValue, useSpring } from "motion/react";
-import { useEffect, useRef, useState, type ElementType } from "react";
-import { useMedia, useReduce } from "./hooks";
+import { motion, useReducedMotion } from "motion/react";
+import type { ElementType } from "react";
 
-// One curve for every arrival on the page: a quick start and a long, soft landing.
-export const EASE = [0.16, 1, 0.3, 1] as const;
+const EASE = [0.7, 0, 0.2, 1] as const;
 
 // A hairline that draws itself in from the left when it enters the viewport.
 export function Rule({ delay = 0, strong = false, className = "" }: { delay?: number; strong?: boolean; className?: string }) {
-  const reduce = useReduce();
+  const reduce = useReducedMotion();
   return (
     <motion.span
       aria-hidden="true"
       className={`db-rule${strong ? " is-strong" : ""} ${className}`}
-      initial={reduce ? false : { scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
+      initial={reduce ? false : { scaleX: 0, opacity: 0 }}
+      whileInView={{ scaleX: 1, opacity: 1 }}
       viewport={{ once: true, margin: "0px 0px -6% 0px" }}
       transition={{ duration: 1.1, ease: EASE, delay }}
     />
@@ -38,15 +36,20 @@ export function Split({
   delay?: number;
   now?: boolean;
 }) {
-  const reduce = useReduce();
+  const reduce = useReducedMotion();
   const words = text.split(" ");
-  const trigger = now ? { animate: { y: "0%" } } : { whileInView: { y: "0%" }, viewport: { once: true, margin: "0px 0px -8% 0px" } };
+  const trigger = now ? { animate: { y: "0%", opacity: 1 } } : { whileInView: { y: "0%", opacity: 1 }, viewport: { once: true, margin: "0px 0px -8% 0px" } };
   return (
     <Tag className={className} id={id}>
       {words.map((w, i) => (
         <span key={i}>
           <span className="db-w">
-            <motion.span className="db-wi" initial={reduce ? false : { y: "112%" }} {...trigger} transition={{ duration: 0.95, ease: EASE, delay: delay + Math.min(i * 0.06, 0.6) }}>
+            <motion.span
+              className="db-wi"
+              initial={reduce ? false : { y: "118%", opacity: 0 }}
+              {...trigger}
+              transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1], delay: delay + i * 0.055 }}
+            >
               {w}
             </motion.span>
           </span>
@@ -58,27 +61,32 @@ export function Split({
 }
 
 // Fades and lifts a block a little when it scrolls in.
-export function Rise({ children, delay = 0, className = "", as = "div" }: { children: React.ReactNode; delay?: number; className?: string; as?: "div" | "li" }) {
-  const reduce = useReduce();
-  const M = as === "li" ? motion.li : motion.div;
+export function Rise({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+  const reduce = useReducedMotion();
   return (
-    <M
+    <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 24 }}
+      initial={reduce ? false : { opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -6% 0px" }}
-      transition={{ duration: 0.8, ease: EASE, delay }}
+      transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1], delay }}
     >
       {children}
-    </M>
+    </motion.div>
   );
 }
 
-// The one heading pattern of the page: a strong rule, the title, and an optional intro on the right.
-// `size` changes the scale only, never the structure: "xl" for the main acts, "s" for reference sections.
-export function SectionHead({ id, title, intro, size = "m" }: { id: string; title: string; intro?: string; size?: "s" | "m" | "xl" }) {
+export function SectionHead({
+  id,
+  title,
+  intro,
+}: {
+  id: string;
+  title: string;
+  intro?: string;
+}) {
   return (
-    <header className={`db-head is-${size}`}>
+    <header className="db-head">
       <Rule strong />
       <Split as="h2" id={`${id}-title`} text={title} className="db-h2" />
       {intro ? (
@@ -87,68 +95,5 @@ export function SectionHead({ id, title, intro, size = "m" }: { id: string; titl
         </Rise>
       ) : null}
     </header>
-  );
-}
-
-// A primary button that leans toward the pointer when it comes close (fine pointers only).
-export function Magnetic({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  const fine = useMedia("(hover: hover) and (pointer: fine)");
-  const reduce = useReduce();
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useSpring(useMotionValue(0), { stiffness: 240, damping: 18, mass: 0.5 });
-  const y = useSpring(useMotionValue(0), { stiffness: 240, damping: 18, mass: 0.5 });
-  const on = fine && !reduce;
-  return (
-    <div
-      ref={ref}
-      className={`db-magnet ${className}`}
-      onPointerMove={(e) => {
-        if (!on || !ref.current) return;
-        const r = ref.current.getBoundingClientRect();
-        x.set((e.clientX - (r.left + r.width / 2)) * 0.3);
-        y.set((e.clientY - (r.top + r.height / 2)) * 0.3);
-      }}
-      onPointerLeave={() => {
-        x.set(0);
-        y.set(0);
-      }}
-    >
-      <motion.div style={{ x, y }}>{children}</motion.div>
-    </div>
-  );
-}
-
-// A real number that counts up once when it scrolls into view. The server renders the final value,
-// so without JavaScript, with reduced motion or when it is already on screen, nothing moves.
-export function Counter({ value, className = "" }: { value: number; className?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const reduce = useReduce();
-  const seen = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  const [shown, setShown] = useState(value);
-  const armed = useRef(false);
-
-  useEffect(() => {
-    if (reduce || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    if (r.top > window.innerHeight || r.bottom < 0) {
-      armed.current = true;
-      // Off screen at mount: start from zero where nobody sees the change.
-      setShown(0);
-    }
-  }, [reduce]);
-
-  useEffect(() => {
-    if (!seen || !armed.current) return;
-    const a = animate(0, value, { duration: 1.4, ease: EASE, onUpdate: (v) => setShown(Math.round(v)) });
-    return () => a.stop();
-  }, [seen, value]);
-
-  return (
-    <span ref={ref} className={`db-count ${className}`}>
-      <span aria-hidden="true" style={{ minWidth: `${String(value).length * 0.62}em` }}>
-        {shown}
-      </span>
-      <span className="db-sr">{value}</span>
-    </span>
   );
 }
