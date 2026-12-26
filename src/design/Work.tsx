@@ -26,18 +26,8 @@ function Facts({ id, dict, onOpen }: { id: FlagshipId; dict: Dict; onOpen: Open 
           <dd>{typesOf(p).map((t) => lab.types[t]).join(" + ")}</dd>
         </div>
         <div>
-          <dt>{f.role}</dt>
-          <dd>{lab.roles[p.role]}</dd>
-        </div>
-        <div>
           <dt>{f.stack}</dt>
           <dd>{p.stack.join(", ")}</dd>
-        </div>
-        <div>
-          <dt>{f.status}</dt>
-          <dd className="db-status" data-status={p.status}>
-            {lab.status[p.status]}
-          </dd>
         </div>
       </dl>
       <div className="db-panel-actions">

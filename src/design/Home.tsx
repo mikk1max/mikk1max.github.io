@@ -25,7 +25,7 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
     { id: "education", label: dict.education.title },
     { id: "awards", label: dict.awards.title },
     { id: "projects", label: dict.projects.title },
-    { id: "start", label: extra[lang].start },
+    { id: "pricing", label: extra[lang].start },
     { id: "contact", label: dict.nav.contact },
   ];
   const [active, setActive] = useState("");
