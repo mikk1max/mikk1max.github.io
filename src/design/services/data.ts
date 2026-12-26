@@ -2,7 +2,7 @@ import type { Lang } from "@/content/site";
 import { strings } from "./strings";
 
 // Key technologies per service, in the order of dict.services.items. Every name comes from the
-// tool vocabulary in src/content/site.ts (`stack`) and, except EAS Build and Next.js (named in the
+// tool vocabulary in src/content/site.ts (`stack`) and, except EAS and Next.js (named in the
 // service text and in `stack`), from the stack of at least one project. "@" marks a word that is
 // translated, not a product name.
 export const serviceTech: string[][] = [
@@ -15,7 +15,7 @@ export const serviceTech: string[][] = [
     "Zustand",
     "Supabase",
     "Firebase",
-    "EAS Build",
+    "EAS",
     "Jest",
   ],
   [
@@ -26,7 +26,7 @@ export const serviceTech: string[][] = [
     "Tailwind CSS",
     "Motion",
     "Redux Toolkit",
-    "Headless WordPress",
+    "WordPress",
     "@a11y",
   ],
   [

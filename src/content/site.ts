@@ -28,7 +28,8 @@ export type ProjectStatus = "live" | "building" | "delivered";
 export type ProjectKind = "client" | "own" | "study";
 export type ProjectType = "website" | "webapp" | "mobile" | "tool";
 export type ProjectRole = "sole" | "lead" | "member";
-export const typesOf = (p: Project): ProjectType[] => (p.also ? [p.type, p.also] : [p.type]);
+export const typesOf = (p: Project): ProjectType[] =>
+  p.also ? [p.type, p.also] : [p.type];
 export const projectKinds: ProjectKind[] = ["client", "own", "study"];
 
 export type Project = {
@@ -56,7 +57,23 @@ export const projects: Project[] = [
     also: "mobile",
     role: "sole",
     url: "https://frekwencjomat.vercel.app/",
-    stack: ["React", "React Native", "Expo", "TypeScript", "Tailwind CSS", "shadcn/ui", "Supabase", "Zustand", "PWA", "Vitest"],
+    stack: [
+      "React",
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Supabase",
+      "Zustand",
+      "PWA",
+      "Vitest",
+      "ESLint",
+      "Git",
+      "Vercel",
+      "EAS",
+      "Figma",
+    ],
   },
   {
     id: "hourflow",
@@ -67,7 +84,23 @@ export const projects: Project[] = [
     also: "mobile",
     role: "sole",
     url: "https://hourflow-web.vercel.app/",
-    stack: ["React", "React Native", "Expo", "TypeScript", "Tailwind CSS", "NativeWind", "Supabase", "Zustand", "Motion", "PWA"],
+    stack: [
+      "React",
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Tailwind CSS",
+      "NativeWind",
+      "Supabase",
+      "Zustand",
+      "Motion",
+      "PWA",
+      "ESLint",
+      "Prettier",
+      "Git",
+      "Vercel",
+      "Figma",
+    ],
   },
   {
     id: "fitplan",
@@ -77,7 +110,20 @@ export const projects: Project[] = [
     type: "webapp",
     role: "sole",
     url: "https://fitplan-eta.vercel.app/",
-    stack: ["React", "TypeScript", "Vite", "Supabase", "IndexedDB", "PWA", "Vitest"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Supabase",
+      "IndexedDB",
+      "PWA",
+      "Vitest",
+      "ESLint",
+      "Prettier",
+      "Git",
+      "Vercel",
+      "Figma",
+    ],
   },
   {
     id: "warranty",
@@ -86,7 +132,16 @@ export const projects: Project[] = [
     kind: "own",
     type: "mobile",
     role: "sole",
-    stack: ["React Native", "Expo", "Expo Router", "TypeScript", "Supabase", "TanStack Query", "Jest"],
+    stack: [
+      "React Native",
+      "Expo",
+      "Expo Router",
+      "TypeScript",
+      "Supabase",
+      "TanStack Query",
+      "Jest",
+      "Git",
+    ],
   },
   {
     id: "cipher",
@@ -95,7 +150,7 @@ export const projects: Project[] = [
     kind: "own",
     type: "tool",
     role: "sole",
-    stack: ["Remotion", "React", "TypeScript", "Node.js"],
+    stack: ["Remotion", "React", "TypeScript", "Node.js", "Git"],
   },
   {
     id: "neoblocks",
@@ -104,7 +159,16 @@ export const projects: Project[] = [
     kind: "own",
     type: "mobile",
     role: "sole",
-    stack: ["React Native", "Expo", "TypeScript", "Zustand", "Jest"],
+    stack: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Zustand",
+      "Jest",
+      "ESLint",
+      "Git",
+      "EAS",
+    ],
   },
   {
     id: "energy",
@@ -114,7 +178,7 @@ export const projects: Project[] = [
     type: "webapp",
     role: "member",
     url: "https://swisslana.github.io/Your_Energy/",
-    stack: ["JavaScript", "HTML", "CSS", "Vite", "REST"],
+    stack: ["JavaScript", "HTML", "CSS", "Vite", "REST", "Prettier", "Git"],
   },
   {
     id: "english",
@@ -124,7 +188,7 @@ export const projects: Project[] = [
     type: "website",
     role: "member",
     url: "https://volodymyrkh.github.io/goit-markup-fp/",
-    stack: ["HTML", "SCSS", "JavaScript", "Vite"],
+    stack: ["HTML", "SCSS", "JavaScript", "Vite", "Git"],
   },
   {
     id: "foodies",
@@ -134,7 +198,7 @@ export const projects: Project[] = [
     type: "webapp",
     role: "member",
     url: "https://project-nexus-sooty.vercel.app/",
-    stack: ["React", "TypeScript", "Redux Toolkit", "REST"],
+    stack: ["React", "TypeScript", "Redux Toolkit", "REST", "Git", "Vercel"],
   },
   {
     id: "trucks",
@@ -143,7 +207,7 @@ export const projects: Project[] = [
     kind: "study",
     type: "webapp",
     role: "sole",
-    stack: ["React", "Redux Toolkit", "Vite"],
+    stack: ["React", "Redux Toolkit", "Vite", "Git", "Vercel"],
   },
   {
     id: "vitadent",
@@ -153,7 +217,19 @@ export const projects: Project[] = [
     type: "website",
     role: "sole",
     url: "https://vitadent-web-dev.vercel.app/",
-    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Redux Toolkit", "Motion", "react-admin"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Redux Toolkit",
+      "Motion",
+      "react-admin",
+      "ESLint",
+      "Prettier",
+      "Git",
+      "Vercel",
+    ],
   },
   {
     id: "genichesk",
@@ -163,7 +239,19 @@ export const projects: Project[] = [
     type: "website",
     role: "sole",
     url: "https://genichesk-rda.gov.ua/",
-    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Redux Toolkit", "Motion", "Headless WordPress"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Redux Toolkit",
+      "Motion",
+      "WordPress",
+      "ESLint",
+      "Prettier",
+      "Git",
+      "Vercel",
+    ],
   },
   {
     id: "bilozerka",
@@ -173,7 +261,19 @@ export const projects: Project[] = [
     type: "website",
     role: "sole",
     url: "https://bilozerka-otg.gov.ua/",
-    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Redux Toolkit", "Motion", "Headless WordPress"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Redux Toolkit",
+      "Motion",
+      "WordPress",
+      "ESLint",
+      "Prettier",
+      "Git",
+      "Vercel",
+    ],
   },
   {
     id: "repair",
@@ -183,7 +283,17 @@ export const projects: Project[] = [
     type: "webapp",
     role: "lead",
     url: "https://sk.econews.org.ua/",
-    stack: ["React", "Vite", "Redux Toolkit", "Material UI", "react-admin"],
+    stack: [
+      "React",
+      "Vite",
+      "Redux Toolkit",
+      "Material UI",
+      "react-admin",
+      "ESLint",
+      "Prettier",
+      "Git",
+      "Vercel",
+    ],
   },
   // Client names and links are confidential: no url, no screenshots, no names anywhere.
   {
@@ -193,7 +303,17 @@ export const projects: Project[] = [
     kind: "client",
     type: "website",
     role: "sole",
-    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Motion"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Motion",
+      "ESLint",
+      "Prettier",
+      "Git",
+      "Vercel",
+    ],
   },
   {
     id: "b2bFinance",
@@ -202,7 +322,17 @@ export const projects: Project[] = [
     kind: "client",
     type: "website",
     role: "sole",
-    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Motion"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Motion",
+      "ESLint",
+      "Prettier",
+      "Git",
+      "Vercel",
+    ],
   },
   {
     id: "spendy",
@@ -211,7 +341,16 @@ export const projects: Project[] = [
     kind: "study",
     type: "webapp",
     role: "member",
-    stack: ["React", "Redux Toolkit", "Vite", "Node.js", "Express", "MongoDB", "Swagger"],
+    stack: [
+      "React",
+      "Redux Toolkit",
+      "Vite",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Swagger",
+      "Git",
+    ],
   },
   {
     id: "addressbook",
@@ -220,7 +359,7 @@ export const projects: Project[] = [
     kind: "study",
     type: "tool",
     role: "member",
-    stack: ["Python"],
+    stack: ["Python", "Git"],
   },
   {
     id: "rental",
@@ -229,7 +368,7 @@ export const projects: Project[] = [
     kind: "study",
     type: "webapp",
     role: "sole",
-    stack: ["React", "Redux Toolkit", "Material UI", "Vite"],
+    stack: ["React", "Redux Toolkit", "Material UI", "Vite", "Git"],
   },
   {
     id: "rent",
@@ -238,7 +377,16 @@ export const projects: Project[] = [
     kind: "study",
     type: "mobile",
     role: "sole",
-    stack: ["React Native", "Expo", "JavaScript", "Firebase"],
+    stack: [
+      "React Native",
+      "Expo",
+      "JavaScript",
+      "Firebase",
+      "ESLint",
+      "Prettier",
+      "Git",
+      "Figma",
+    ],
   },
   {
     id: "laravel",
@@ -247,7 +395,7 @@ export const projects: Project[] = [
     kind: "study",
     type: "webapp",
     role: "member",
-    stack: ["PHP", "Laravel", "MySQL"],
+    stack: ["PHP", "Laravel", "MySQL", "Git"],
   },
   {
     id: "swift",
@@ -256,7 +404,7 @@ export const projects: Project[] = [
     kind: "study",
     type: "mobile",
     role: "sole",
-    stack: ["Swift", "Core Data"],
+    stack: ["Swift", "Core Data", "Git"],
   },
   {
     id: "lloyd",
@@ -266,7 +414,7 @@ export const projects: Project[] = [
     type: "website",
     role: "member",
     url: "https://duard4.github.io/goit-lloyd-portfolio/",
-    stack: ["HTML", "CSS", "JavaScript", "Vite"],
+    stack: ["HTML", "CSS", "JavaScript", "Vite", "Prettier", "Git", "Figma"],
   },
   {
     id: "cv",
@@ -276,7 +424,7 @@ export const projects: Project[] = [
     type: "webapp",
     role: "sole",
     url: "https://cv-generator-mern.vercel.app/",
-    stack: ["React", "Node.js", "Express", "MongoDB", "JWT"],
+    stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "Git"],
   },
   {
     id: "yachtjet",
@@ -286,18 +434,27 @@ export const projects: Project[] = [
     type: "website",
     role: "lead",
     url: "https://mikk1max.github.io/goit-yachtjet/",
-    stack: ["HTML", "CSS", "JavaScript", "Vite"],
+    stack: ["HTML", "CSS", "JavaScript", "Vite", "Git"],
   },
 ];
 
 export const projectById = (id: string) => projects.find((p) => p.id === id)!;
 
 // The projects shown as large cards, in this order.
-export const flagship = ["frekwencjomat", "hourflow", "repair", "vitadent", "bilozerka"] as const;
+export const flagship = [
+  "frekwencjomat",
+  "hourflow",
+  "repair",
+  "vitadent",
+  "bilozerka",
+] as const;
 export type FlagshipId = (typeof flagship)[number];
 
 // The hero composition: one wide screen and three phones.
-export const heroShots = { main: "genichesk", phones: ["bilozerka", "frekwencjomat", "hourflow"] } as const;
+export const heroShots = {
+  main: "genichesk",
+  phones: ["bilozerka", "frekwencjomat", "hourflow"],
+} as const;
 
 // Apps that need an account show demo data, so their screenshots get a different caption.
 export const demoData = ["frekwencjomat", "hourflow", "fitplan", "cv"] as const;
@@ -305,13 +462,65 @@ export const demoData = ["frekwencjomat", "hourflow", "fitplan", "cv"] as const;
 // One vocabulary: the names here are also the names used in each project's stack, so a tool can be
 // traced to the projects that use it.
 export const stack = {
-  mobile: ["React Native", "Expo", "Expo Router", "NativeWind", "EAS Build", "Swift", "Core Data"],
-  web: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui", "Material UI", "react-admin", "Motion", "Remotion", "HTML", "CSS", "SCSS", "PWA", "Headless WordPress", "Vite"],
+  mobile: [
+    "React Native",
+    "Expo",
+    "Expo Router",
+    "NativeWind",
+    "EAS",
+    "Swift",
+    "Core Data",
+  ],
+  web: [
+    "TypeScript",
+    "JavaScript",
+    "React",
+    "Next.js",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "Material UI",
+    "react-admin",
+    "Motion",
+    "Remotion",
+    "HTML",
+    "CSS",
+    "SCSS",
+    "PWA",
+    "Vite",
+  ],
   state: ["Redux Toolkit", "Zustand", "TanStack Query", "MobX"],
-  data: ["Supabase", "Firebase", "IndexedDB", "Node.js", "Express", "MongoDB", "MySQL", "JWT", "REST", "Swagger", "WordPress", "PHP", "Laravel", "Python"],
-  tools: ["Git", "Vitest", "Jest", "ESLint", "Prettier", "Webpack", "Figma handoff", "Vercel", "Netlify", "VS Code", "WebStorm"],
+  data: [
+    "Supabase",
+    "Firebase",
+    "IndexedDB",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "MySQL",
+    "JWT",
+    "REST",
+    "Swagger",
+    "WordPress",
+    "PHP",
+    "Laravel",
+    "Python",
+  ],
+  tools: [
+    "Git",
+    "Vitest",
+    "Jest",
+    "ESLint",
+    "Prettier",
+    "Webpack",
+    "Figma",
+    "Vercel",
+    "Netlify",
+    "VS Code",
+    "WebStorm",
+  ],
 } as const;
 
 // Projects that list a tool, matched by name (a version number or a plain "CSS 4" suffix is ignored).
 const norm = (x: string) => x.toLowerCase().replace(/\s*\d+(\.\d+)*$/, "");
-export const projectsUsing = (tool: string) => projects.filter((p) => p.stack.some((x) => norm(x) === norm(tool)));
+export const projectsUsing = (tool: string) =>
+  projects.filter((p) => p.stack.some((x) => norm(x) === norm(tool)));
