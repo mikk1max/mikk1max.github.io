@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import type { Dict } from "@/content/en";
-import type { Lang } from "@/content/site";
-import { Chrome, type NavItem } from "./Chrome";
+import { site, type Lang } from "@/content/site";
+import { Chrome, Socials, type NavItem } from "./Chrome";
 import { extra } from "./copy";
 import { Hero } from "./Hero";
 import { ProjectIndex } from "./ProjectIndex";
@@ -77,11 +77,29 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
       </main>
       <footer className="db-foot">
         <div className="db-foot-in">
-          <p>{dict.footer.rights}</p>
-          <p>{extra[lang].built}</p>
-          <a className="db-link" href="#top">
-            {dict.footer.top}
-          </a>
+          <div className="db-foot-top">
+            <div className="db-foot-id">
+              <p className="db-foot-name">{site.name}</p>
+              <p className="db-foot-note">{dict.hero.status}</p>
+              <a className="db-foot-mail" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
+            </div>
+            <nav aria-label={dict.ui.menu} className="db-foot-nav">
+              <ul>
+                {items.map((i) => (
+                  <li key={i.id}>
+                    <a href={`#${i.id}`}>{i.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <Socials dict={dict} labelled className="db-foot-social" />
+          </div>
+          <div className="db-foot-base">
+            <p>{dict.footer.rights}</p>
+            <p>{extra[lang].built}</p>
+          </div>
         </div>
       </footer>
     </div>

@@ -130,7 +130,7 @@ const ICONS = {
 };
 
 // Links to the profiles and the e-mail address, as icons in the sidebar and as labelled buttons in the phone menu.
-function Socials({
+export function Socials({
   dict,
   labelled = false,
   className = "",
@@ -274,10 +274,6 @@ export function Chrome({
             ))}
           </ul>
         </nav>
-        <p className="db-avail">
-          <span className="db-avail-dot" aria-hidden="true" />
-          {dict.hero.status}
-        </p>
         <Socials dict={dict} className="db-rail-socials" />
         <div className="db-rail-tools">
           <LangSwitch lang={lang} label={dict.ui.language} up />
