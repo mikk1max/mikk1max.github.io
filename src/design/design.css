@@ -2707,3 +2707,78 @@ html[lang="uk"] .db {
 .db #approach {
   padding-bottom: clamp(3rem, calc(var(--u) * 6), 6rem);
 }
+
+/* availability line in the sidebar */
+.db .db-avail {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: auto 0 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.db .db-avail-dot {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-top: 0.3rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: db-avail 2.4s ease-in-out infinite;
+}
+@keyframes db-avail {
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 0%, transparent);
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .db .db-avail-dot {
+    animation: none;
+  }
+}
+.db .db-avail ~ .db-rail-socials {
+  margin-top: 0;
+}
+
+/* back to top */
+.db .db-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  opacity: 0;
+  transform: translateY(0.75rem);
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.25s var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+.db .db-top.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .db .db-top.is-on:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+    color: var(--accent-ink);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .db .db-top {
+    transition: opacity 0.01s;
+    transform: none;
+  }
+}

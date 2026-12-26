@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { langNames, langs, site, type Lang } from "@/content/site";
+import { extra } from "./copy";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export type NavItem = { id: string; label: string };
@@ -242,6 +243,14 @@ export function Chrome({
     return () => document.removeEventListener("keydown", onKey);
   }, [menu]);
 
+  const [showTop, setShowTop] = useState(false);
+  useEffect(() => {
+    const on = () => setShowTop(window.scrollY > window.innerHeight * 1.2);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+
   const current = items.find((i) => i.id === active);
 
   return (
@@ -265,6 +274,10 @@ export function Chrome({
             ))}
           </ul>
         </nav>
+        <p className="db-avail">
+          <span className="db-avail-dot" aria-hidden="true" />
+          {dict.hero.status}
+        </p>
         <Socials dict={dict} className="db-rail-socials" />
         <div className="db-rail-tools">
           <LangSwitch lang={lang} label={dict.ui.language} up />
@@ -316,6 +329,26 @@ export function Chrome({
           <Socials dict={dict} labelled className="db-menu-socials" />
         </div>
       </header>
+      <a
+        href="#top"
+        className={`db-top${showTop ? " is-on" : ""}`}
+        aria-label={extra[lang].top}
+        title={extra[lang].top}
+        tabIndex={showTop ? 0 : -1}
+        aria-hidden={showTop ? undefined : true}
+      >
+        <svg
+          viewBox="0 0 12 14"
+          width="14"
+          height="16"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        >
+          <path d="M6 13V2M1.5 6.5 6 2l4.5 4.5" />
+        </svg>
+      </a>
     </>
   );
 }
