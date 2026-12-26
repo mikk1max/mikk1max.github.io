@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "motion/react";
 import { useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { projectKinds, projects, typesOf, type ProjectKind } from "@/content/site";
@@ -19,6 +19,12 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
   const fine = useMedia("(hover: hover) and (pointer: fine)");
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<string | null>(null);
+  // The last project shown stays mounted while the preview fades out, so it never vanishes abruptly.
+  const [last, setLast] = useState<string | null>(null);
+  const hv = (id: string | null) => {
+    setHover(id);
+    if (id && id in shots) setLast(id);
+  };
   const [open, setOpen] = useState<string | null>(null);
   const [kind, setKind] = useState<ProjectKind | "all">("all");
   const [all, setAll] = useState(false);
@@ -40,7 +46,7 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
       const r = el.getBoundingClientRect();
       mx.jump(r.right - r.width * 0.28);
       my.jump(r.top + r.height / 2);
-      setHover(id);
+      hv(id);
     }
   };
 
@@ -61,7 +67,7 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
             onClick={() => {
               setKind(k);
               setAll(false);
-              setHover(null);
+              hv(null);
             }}
           >
             {k === "all" ? lab.all : lab.kinds[k]}
@@ -69,7 +75,7 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
           </button>
         ))}
       </div>
-      <ul className="db-list" onPointerMove={fine ? track : undefined} onPointerLeave={() => setHover(null)}>
+      <ul className="db-list" onPointerMove={fine ? track : undefined} onPointerLeave={() => hv(null)}>
         {shown.map((p) => {
           const t = dict.projects.items[p.id as keyof typeof dict.projects.items] as Item;
           const hasShots = p.id in shots;
@@ -94,10 +100,10 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
           );
           const hoverProps = {
             onFocus: (e: React.FocusEvent<HTMLElement>) => e.currentTarget.matches(":focus-visible") && focusAt(e.currentTarget, p.id),
-            onBlur: () => setHover(null),
+            onBlur: () => hv(null),
           };
           return (
-            <li key={p.id} className="db-item" onPointerEnter={() => fine && setHover(hasShots ? p.id : null)}>
+            <li key={p.id} className="db-item" onPointerEnter={() => fine && hv(hasShots ? p.id : null)}>
               <Rule />
               {hasShots ? (
                 <button
@@ -132,20 +138,16 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
       {fine ? (
         <motion.div className="db-preview" aria-hidden="true" style={{ x: sx, y: sy }}>
           <motion.div style={{ rotate: reduce ? 0 : tilt }}>
-            <AnimatePresence mode="popLayout">
-              {hover && hover in shots ? (
-                <motion.div
-                  key={hover}
-                  className="db-preview-card"
-                  initial={reduce ? false : { opacity: 0, scale: 0.86, clipPath: "inset(12% 12% 12% 12%)" }}
-                  animate={{ opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0%)" }}
-                  exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.14 } }}
-                  transition={{ duration: 0.38, ease: [0.2, 0.8, 0.2, 1] }}
-                >
-                  <Image src={shotSrc(hover, "desktop", "light")} alt="" width={1440} height={900} sizes="26rem" />
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            {last ? (
+              <motion.div
+                className="db-preview-card"
+                initial={false}
+                animate={hover && hover in shots ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.97 }}
+                transition={{ duration: hover ? 0.3 : 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+              >
+                <Image src={shotSrc(last, "desktop", "light")} alt="" width={1440} height={900} sizes="26rem" />
+              </motion.div>
+            ) : null}
           </motion.div>
         </motion.div>
       ) : null}
@@ -156,7 +158,7 @@ export function ProjectIndex({ dict }: { dict: Dict }) {
           dict={dict}
           onClose={() => {
             setOpen(null);
-            setHover(null);
+            hv(null);
             opener.current?.focus();
           }}
         />

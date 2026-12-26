@@ -145,7 +145,6 @@ export const projects: Project[] = [
     kind: "study",
     type: "webapp",
     role: "sole",
-    url: "https://goit-travel-trucks-xi.vercel.app/",
     stack: ["React", "Redux Toolkit", "Vite"],
   },
   {
@@ -214,7 +213,6 @@ export const projects: Project[] = [
     kind: "study",
     type: "webapp",
     role: "member",
-    url: "https://final-byte-frontend.vercel.app/",
     stack: ["React", "Redux Toolkit", "Vite", "Node.js", "Express", "MongoDB", "Swagger"],
   },
   {
@@ -234,7 +232,6 @@ export const projects: Project[] = [
     kind: "study",
     type: "webapp",
     role: "sole",
-    url: "https://rental-car-nine-phi.vercel.app/",
     stack: ["React", "Redux Toolkit", "Material UI", "Vite"],
   },
   {
@@ -254,7 +251,6 @@ export const projects: Project[] = [
     kind: "study",
     type: "webapp",
     role: "member",
-    repo: "https://github.com/mikk1max/laravel-project",
     stack: ["PHP", "Laravel", "MySQL"],
   },
   {

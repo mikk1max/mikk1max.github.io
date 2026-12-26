@@ -4,7 +4,6 @@ import Image from "next/image";
 import { Fragment, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { credentials } from "@/content/credentials";
-import { packages as packagesList } from "@/content/packages";
 import { site, type Lang } from "@/content/site";
 import { VariantSlot } from "./variants/context";
 import { Rise, Rule, SectionHead, Split } from "./primitives";
@@ -93,7 +92,6 @@ export function Education({ dict, lang }: { dict: Dict; lang: Lang }) {
           ))}
         </ul>
       </div>
-      <Rule />
     </section>
   );
 }
@@ -136,62 +134,6 @@ export function Awards({ dict }: { dict: Dict }) {
           );
         })}
       </ul>
-    </section>
-  );
-}
-
-// Which kind of work are you after? One choice, one clear next step.
-export function Start({ dict }: { dict: Dict }) {
-  const k = dict.packages;
-  const [sel, setSel] = useState<(typeof packagesList)[number]["id"]>(packagesList[0].id);
-  const t = k.items[sel];
-  const price = packagesList.find((x) => x.id === sel)?.price;
-  return (
-    <section id="start" className="db-section" aria-labelledby="start-title">
-      <SectionHead id="start" title={k.title} intro={k.intro} />
-      <div className="db-start">
-        <div className="db-start-pick" role="radiogroup" aria-label={k.title}>
-          {packagesList.map((pk) => {
-            const on = pk.id === sel;
-            return (
-              <button
-                key={pk.id}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                className={`db-start-opt${on ? " is-on" : ""}`}
-                onClick={() => setSel(pk.id)}
-                onKeyDown={(e) => {
-                  const i = packagesList.findIndex((x) => x.id === sel);
-                  const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
-                  if (!d) return;
-                  e.preventDefault();
-                  const n = packagesList[(i + d + packagesList.length) % packagesList.length].id;
-                  setSel(n);
-                  (e.currentTarget.parentElement?.querySelector(`[data-id="${n}"]`) as HTMLElement | null)?.focus();
-                }}
-                data-id={pk.id}
-                tabIndex={on ? 0 : -1}
-              >
-                {k.items[pk.id].name}
-              </button>
-            );
-          })}
-        </div>
-        <div className="db-start-detail" aria-live="polite">
-          <p className="db-start-for">{t.for}</p>
-          <ul className="db-start-points">
-            {t.points.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-          <p className="db-start-price">{price ?? k.quote}</p>
-          <a className="db-btn" href={`mailto:${site.email}?subject=${encodeURIComponent(`${k.subject}: ${t.name}`)}`}>
-            {k.ask}
-            <span className="db-sr"> ({t.name})</span>
-          </a>
-        </div>
-      </div>
     </section>
   );
 }

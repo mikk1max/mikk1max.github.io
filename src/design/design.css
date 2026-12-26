@@ -480,6 +480,9 @@ html:has(.db) body {
   bottom: calc(100% + 4px);
   right: auto;
   left: 0;
+  /* the rail is narrower than the default list; keep the whole box, border included, inside it */
+  min-width: 0;
+  width: 10.5rem;
 }
 .db-lang-list a {
   display: flex;
@@ -2197,4 +2200,9 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 
 .db-edu-detail {
   hyphens: manual;
+}
+
+/* Ukrainian: standard Cyrillic letter shapes in headlines (see fonts.ts) */
+html[lang="uk"] .db {
+  --font-display: var(--font-b-display-uk), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
 }
