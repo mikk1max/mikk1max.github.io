@@ -1,10 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useScroll, useSpring } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { langNames, langs, site, type Lang } from "@/content/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { useReduce } from "./hooks";
 
 export type NavItem = { id: string; label: string };
 
@@ -87,7 +88,7 @@ function LangSwitch({ lang, label, up = false, inline = false }: { lang: Lang; l
 }
 
 function Progress({ axis }: { axis: "x" | "y" }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const { scrollYProgress } = useScroll();
   const smooth = useSpring(scrollYProgress, { stiffness: 220, damping: 34, mass: 0.4 });
   const v = reduce ? scrollYProgress : smooth;

@@ -1,12 +1,14 @@
 "use client";
 
+import { motion, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { flagship, projectById, typesOf, type FlagshipId } from "@/content/site";
 import { DeviceShowcase } from "@/components/DeviceShowcase";
 import { shots } from "@/content/shots";
 import { ProjectDialog } from "./ProjectDialog";
-import { SectionHead } from "./primitives";
+import { Rise, Rule, SectionHead, Split } from "./primitives";
+import { useReduce } from "./hooks";
 
 type Open = (id: string, el: HTMLElement) => void;
 
@@ -19,7 +21,7 @@ function Facts({ id, dict, onOpen }: { id: FlagshipId; dict: Dict; onOpen: Open 
   const f = lab.fields;
   return (
     <>
-      <p className="db-panel-body">{t.body}</p>
+      <p className="db-proj-body">{t.body}</p>
       <dl className="db-facts">
         <div>
           <dt>{f.type}</dt>
@@ -40,64 +42,70 @@ function Facts({ id, dict, onOpen }: { id: FlagshipId; dict: Dict; onOpen: Open 
           </dd>
         </div>
       </dl>
-      <div className="db-panel-actions">
+      <div className="db-actions">
+        {more ? (
+          <button type="button" className="db-btn is-ghost" onClick={(e) => onOpen(id, e.currentTarget)}>
+            {dict.ui.viewer.open}
+            <span className="db-sr"> ({t.name})</span>
+          </button>
+        ) : null}
         {p.url ? (
           <a className="db-link" href={p.url} target="_blank" rel="noopener noreferrer">
             {dict.ui.visit}
             <span className="db-sr"> ({t.name})</span>
           </a>
         ) : null}
-        {more ? (
-          <button type="button" className="db-panel-more" onClick={(e) => onOpen(id, e.currentTarget)}>
-            {dict.ui.viewer.open}
-            <span className="db-sr"> ({t.name})</span>
-          </button>
-        ) : null}
       </div>
     </>
   );
 }
 
-// Sticky cards: native scrolling; each project settles and the next one slides over it.
-function WorkCards({ dict, onOpen }: { dict: Dict; onOpen: Open }) {
+// One project as a wide scene: the name runs across, the devices grow into place as they scroll in.
+function Scene({ id, k, dict, onOpen }: { id: FlagshipId; k: number; dict: Dict; onOpen: Open }) {
+  const t = dict.work.items[id];
+  const view = useRef<HTMLDivElement>(null);
+  const reduce = useReduce();
+  const { scrollYProgress } = useScroll({ target: view, offset: ["start end", "start 55%"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.88, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [70, 0]);
   return (
-    <ul className="db-cards">
-      {flagship.map((id, k) => {
-        const t = dict.work.items[id];
-        return (
-          <li key={id} style={{ ["--k" as string]: k }}>
-            <div className="db-card">
-              <div className="db-card-text">
-                <h3 className="db-panel-name">{t.name}</h3>
-                <p className="db-panel-kick">{t.kicker}</p>
-                <Facts id={id} dict={dict} onOpen={onOpen} />
-              </div>
-              <div className="db-panel-view">
-                <DeviceShowcase id={id} alt={t.name} labels={dict.ui.viewer} priority={k === 0} />
-              </div>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+    <li id={`work-${id}`} className={`db-proj${k % 2 ? " is-flip" : ""}`}>
+      <Rule />
+      <header className="db-proj-head">
+        <Split as="h3" text={t.name} className="db-proj-name" />
+        <p className="db-proj-kick">{t.kicker}</p>
+      </header>
+      <div className="db-proj-view" ref={view}>
+        <motion.div style={reduce ? undefined : { scale, y }}>
+          <DeviceShowcase id={id} alt={t.name} labels={dict.ui.viewer} priority={k === 0} />
+        </motion.div>
+      </div>
+      <Rise className="db-proj-text" delay={0.1}>
+        <Facts id={id} dict={dict} onOpen={onOpen} />
+      </Rise>
+    </li>
   );
 }
 
-
 export function Work({ dict }: { dict: Dict }) {
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<{ id: string; from: DOMRect } | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   const onOpen: Open = (id, el) => {
     opener.current = el;
-    setOpen(id);
+    setOpen({ id, from: el.getBoundingClientRect() });
   };
   return (
     <section id="work" className="db-section" aria-labelledby="work-title">
-      <SectionHead id="work" title={dict.work.title} intro={dict.work.intro} />
-      <WorkCards dict={dict} onOpen={onOpen} />
+      <SectionHead id="work" title={dict.work.title} intro={dict.work.intro} size="xl" />
+      <ul className="db-projs">
+        {flagship.map((id, k) => (
+          <Scene key={id} id={id} k={k} dict={dict} onOpen={onOpen} />
+        ))}
+      </ul>
       {open ? (
         <ProjectDialog
-          id={open}
+          id={open.id}
+          from={open.from}
           dict={dict}
           onClose={() => {
             setOpen(null);
