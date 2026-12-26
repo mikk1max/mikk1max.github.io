@@ -1,0 +1,126 @@
+/* ================= the portrait: shared base ================= */
+.db-hero-foot {
+  position: relative;
+}
+.db-hero-photo {
+  --tuck: 2.5rem; /* how much of the bottom edge hides behind the ticker */
+  --lift: clamp(
+    2.5rem,
+    5vw,
+    5rem
+  ); /* the hero's bottom margin, down to the ticker */
+  order: 3;
+  justify-self: end;
+  width: 9rem;
+  margin-bottom: calc((var(--lift) + var(--tuck)) * -1);
+  line-height: 0;
+  pointer-events: none;
+}
+.hp {
+  position: relative;
+}
+.hp-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hp-back {
+  display: none;
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .db-h1 {
+    position: relative;
+    z-index: 1;
+  }
+  .db-hero-photo {
+    position: absolute;
+    right: 0;
+    bottom: calc((var(--lift) + var(--tuck)) * -1);
+    margin: 0;
+    width: clamp(9rem, 15vw, 14rem);
+  }
+}
+
+/* 1 Rise: the portrait climbs out from behind the ticker and sinks back into it as you scroll */
+html:not([data-photo]) .hp-img,
+html[data-photo="1"] .hp-img {
+  transform: translateY(calc(var(--sc) * 22px + 22px));
+}
+
+/* 2 Pop-out: an orange panel grows out of the ticker and the head breaks through its top edge */
+html[data-photo="2"] .db-hero-photo {
+  width: clamp(10rem, 17vw, 16rem);
+  --tuck: 0rem;
+}
+html[data-photo="2"] .hp-back {
+  display: block;
+  left: -14%;
+  right: -6%;
+  bottom: -1.5rem;
+  height: calc(58% + 1.5rem);
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  transform: translate(calc(var(--mx) * -10px), calc(var(--sc) * 14px));
+}
+html[data-photo="2"] .hp-img {
+  transform: translate(calc(var(--mx) * 8px), calc(var(--sc) * -14px));
+}
+
+/* 3 Orbit: a large orange disc behind the head drifts against the pointer, the portrait fades into the ticker */
+html[data-photo="3"] .db-hero-photo {
+  width: clamp(10rem, 16vw, 15rem);
+}
+html[data-photo="3"] .hp-back {
+  display: block;
+  left: -30%;
+  width: 124%;
+  aspect-ratio: 1;
+  top: -6%;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(
+    calc(var(--mx) * -22px),
+    calc(var(--my) * -14px + var(--sc) * 36px)
+  );
+}
+html[data-photo="3"] .hp-img {
+  -webkit-mask-image: linear-gradient(#000 74%, transparent 97%);
+  mask-image: linear-gradient(#000 74%, transparent 97%);
+  transform: translate(calc(var(--mx) * 10px), calc(var(--sc) * -10px));
+}
+
+/* 4 Sticker: a hard orange shadow follows the silhouette and swings away from the pointer */
+html[data-photo="4"] .hp-img {
+  filter: drop-shadow(
+    calc(var(--mx) * -7px + 9px) calc(var(--my) * -6px + 8px) 0 var(--accent)
+  );
+  transform: translateY(calc(var(--sc) * 16px + 16px));
+}
+
+/* 5 Poster: large, tucked behind the headline, with a strong scroll parallax */
+html[data-photo="5"] .db-hero-photo {
+  --tuck: 5rem;
+  width: clamp(12rem, 22vw, 21rem);
+}
+html[data-photo="5"] .hp-img {
+  transform: translate(calc(var(--mx) * -10px), calc(var(--sc) * -56px));
+}
+@media (max-width: 899px) {
+  html[data-photo="5"] .db-hero-photo {
+    --tuck: 3rem;
+    width: 11rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-img,
+  .hp-back {
+    transform: none !important;
+  }
+}

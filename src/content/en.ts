@@ -258,7 +258,7 @@ const en = {
       {
         name: "Eduard Parkhomenko",
         role: "Senior Frontend Developer, React and React Native",
-        relation: "Same team, and we studied together at GoIT",
+        relation: "Same team",
         quote: "He proved to be a responsible and technically competent specialist who performed his tasks efficiently and supported the team.",
         text: "Max helped us organize our work with Git: he explained proper committing, branch structure, and merging. He also kept checking performance with webpage.speed.dev and suggested ways to improve speed and quality. I recommend him as a qualified specialist for positions in development and project management.",
       },
