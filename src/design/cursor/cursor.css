@@ -1,0 +1,251 @@
+/* The custom cursor (temporary options 1-5). The layer is a manual popover so it sits in the top
+   layer, above dialogs opened with showModal(). It never takes the pointer. */
+
+/* Hide the system cursor only while the custom one is on screen (the class exists only then).
+   Fields, frames, disabled or busy controls and the options panel keep the system cursor; keep this
+   list in sync with NATIVE in index.tsx. */
+html.cu-on,
+html.cu-on body,
+html.cu-on .db,
+html.cu-on
+  .db
+  :not(
+    input,
+    textarea,
+    select,
+    iframe,
+    [contenteditable]:not([contenteditable="false"]),
+    [contenteditable]:not([contenteditable="false"]) *,
+    :disabled,
+    :disabled *,
+    [aria-disabled="true"],
+    [aria-disabled="true"] *,
+    [aria-busy="true"],
+    [aria-busy="true"] *,
+    .db-options,
+    .db-options *
+  ),
+html.cu-on .db dialog::backdrop {
+  cursor: none !important;
+}
+
+.db .cu {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000; /* only used where popovers are not supported */
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0;
+  transition: opacity 0.16s linear;
+}
+.db .cu:not(:popover-open) {
+  /* Without popover support the layer still shows, as a fixed layer under the dialogs. */
+  display: block;
+}
+.db .cu::backdrop {
+  display: none;
+}
+.db .cu.is-shown {
+  opacity: 1;
+}
+.db .cu * {
+  pointer-events: none;
+}
+.db .cu > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+/* ---------- 1. point and ring ---------- */
+.db .cu-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--bg); /* stays readable over screenshots and dark buttons */
+  transition: background-color 0.2s var(--ease);
+}
+.db .cu-ring {
+  width: 100px;
+  height: 100px;
+  transform-origin: 50% 50%;
+}
+.db .cu-ring svg {
+  display: block;
+  overflow: visible;
+}
+.db .cu-ring circle {
+  fill: transparent;
+  stroke: var(--ink);
+  stroke-width: 1px;
+  transition:
+    stroke 0.2s var(--ease),
+    fill 0.2s var(--ease);
+}
+.db .cu[data-v="1"].is-hot .cu-ring circle {
+  stroke: var(--accent);
+  fill: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.db .cu[data-v="1"].is-hot .cu-dot {
+  background: var(--accent);
+}
+
+/* ---------- 2. label ---------- */
+.db .cu-sq {
+  width: 8px;
+  height: 8px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--bg);
+  transition:
+    background-color 0.18s var(--ease),
+    scale 0.18s var(--ease);
+}
+.db .cu[data-v="2"].is-hot .cu-sq {
+  background: var(--accent);
+}
+.db .cu[data-v="2"].is-down .cu-sq {
+  scale: 0.6;
+}
+.db .cu-tag {
+  display: block;
+  padding: 0.42rem 0.6rem 0.38rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 0.8125rem/1 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  clip-path: inset(0 100% 100% 0);
+  transition: clip-path 0.2s var(--ease);
+}
+.db .cu-tag[data-side="tr"] {
+  clip-path: inset(0 0 100% 100%);
+}
+.db .cu-tag[data-side="bl"] {
+  clip-path: inset(100% 100% 0 0);
+}
+.db .cu-tag[data-side="br"] {
+  clip-path: inset(100% 0 0 100%);
+}
+.db .cu[data-v="2"].is-hot .cu-tag {
+  clip-path: inset(0);
+}
+
+/* ---------- 3. viewfinder ---------- */
+.db .cu-pt {
+  width: 4px;
+  height: 4px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--bg);
+  transition: background-color 0.18s var(--ease);
+}
+.db .cu-corner {
+  width: 8px;
+  height: 8px;
+  border: 0 solid var(--ink);
+  transition: border-color 0.18s var(--ease);
+}
+.db .cu-corner.is-tl {
+  border-width: 1.5px 0 0 1.5px;
+}
+.db .cu-corner.is-tr {
+  border-width: 1.5px 1.5px 0 0;
+}
+.db .cu-corner.is-bl {
+  border-width: 0 0 1.5px 1.5px;
+}
+.db .cu-corner.is-br {
+  border-width: 0 1.5px 1.5px 0;
+}
+.db .cu[data-v="3"].is-hot .cu-corner {
+  border-color: var(--accent);
+}
+.db .cu[data-v="3"].is-hot .cu-pt {
+  background: var(--accent);
+}
+
+/* ---------- 4. negative ---------- */
+.db .cu-lens {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  transform-origin: 50% 50%;
+  /* Lightness inverted, hue turned back: ink and paper swap, the accent stays orange. */
+  -webkit-backdrop-filter: invert(1) hue-rotate(180deg);
+  backdrop-filter: invert(1) hue-rotate(180deg);
+}
+
+/* ---------- 5. measure ---------- */
+.db .cu-guide {
+  background: var(--ink);
+  opacity: 0.16;
+  transition:
+    opacity 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+.db .cu-guide.is-v {
+  width: 1px;
+  height: 100vh;
+}
+.db .cu-guide.is-h {
+  width: 100vw;
+  height: 1px;
+}
+.db .cu-guide.is-pair {
+  opacity: 0;
+}
+.db .cu[data-v="5"].is-hot .cu-guide {
+  background: var(--accent);
+  opacity: 0.75;
+}
+.db .cu-plus {
+  width: 13px;
+  height: 13px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 6px 0 / 1px 13px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 6px / 13px 1px no-repeat;
+}
+.db .cu[data-v="5"].is-hot .cu-plus {
+  background:
+    linear-gradient(var(--accent), var(--accent)) 6px 0 / 1px 13px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 0 6px / 13px 1px no-repeat;
+}
+.db .cu-read {
+  padding: 0.2rem 0.3rem;
+  background: var(--bg);
+  color: var(--muted);
+  font: 600 0.6875rem/1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease);
+}
+.db .cu[data-v="5"].is-hot .cu-read {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Reduced motion: no trailing (handled in the driver) and nothing grows or fades on the way. */
+.db .cu.is-calm,
+.db .cu.is-calm * {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .db .cu,
+  .db .cu * {
+    transition: none !important;
+  }
+}

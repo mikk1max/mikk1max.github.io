@@ -7,9 +7,15 @@ import type { Dict } from "@/content/en";
 import { credentials, type Credential } from "@/content/credentials";
 import type { Lang } from "@/content/site";
 import "./docs.css";
-import { DocDialog, type Doc } from "./DocDialog";
 import { docStrings } from "./strings";
 
+export type Doc = {
+  id: string;
+  name: string;
+  detail: string;
+  when: string;
+  kind?: string;
+};
 type Measure = { widths: number[]; room: number; gap: number };
 
 // Where every document sits in the row. The last one is shown whole; the others share what is left,
@@ -41,7 +47,14 @@ function Face({ e, c }: { e: Doc; c?: Credential }) {
   if (c?.image) {
     return (
       <span className={`ds-th${c.wide ? " is-wide" : ""}`}>
-        <Image src={c.image} alt="" width={c.wide ? 1400 : 990} height={c.wide ? 1000 : 1400} sizes="16rem" draggable={false} />
+        <Image
+          src={c.image}
+          alt=""
+          width={c.wide ? 1400 : 990}
+          height={c.wide ? 1000 : 1400}
+          sizes="16rem"
+          draggable={false}
+        />
       </span>
     );
   }
@@ -55,24 +68,39 @@ function Face({ e, c }: { e: Doc; c?: Credential }) {
 }
 
 // A group of documents lying in one row like a fanned stack, newest on top. Hover lifts one and
-// names it; a click opens it large in a dialog, where the arrows page through the group. The stack
+// names it; a click opens the file itself (the PDF, or the page it came from) in a new tab. The stack
 // only tightens as it grows, so a few documents or twenty sit in the same space.
-export function DocSpread({ id, title, items, dict, lang }: { id: string; title: string; items: readonly Doc[]; dict: Dict; lang: Lang }) {
+export function DocSpread({
+  id,
+  title,
+  items,
+  lang,
+}: {
+  id: string;
+  title: string;
+  items: readonly Doc[];
+  dict?: Dict;
+  lang: Lang;
+}) {
   const t = docStrings[lang];
   const reduce = useReducedMotion();
   const row = useRef<HTMLDivElement>(null);
-  const opener = useRef<HTMLElement | null>(null);
   const [m, setM] = useState<Measure | null>(null);
   const [peek, setPeek] = useState<number | null>(null);
-  const [open, setOpen] = useState<number | null>(null);
   // Oldest on the left, newest on top and whole at the right; `at` maps back to the list order.
   const order = useMemo(() => items.map((_, i) => i).reverse(), [items]);
 
   const measure = useCallback(() => {
     const el = row.current;
     if (!el) return;
-    const widths = Array.from(el.querySelectorAll<HTMLElement>(".ds-lift")).map((c) => c.offsetWidth);
-    setM({ widths, room: el.clientWidth, gap: parseFloat(getComputedStyle(el).fontSize) * 0.75 });
+    const widths = Array.from(el.querySelectorAll<HTMLElement>(".ds-lift")).map(
+      (c) => c.offsetWidth,
+    );
+    setM({
+      widths,
+      room: el.clientWidth,
+      gap: parseFloat(getComputedStyle(el).fontSize) * 0.75,
+    });
   }, []);
 
   useEffect(() => {
@@ -102,7 +130,9 @@ export function DocSpread({ id, title, items, dict, lang }: { id: string; title:
     });
     let furthest = -Infinity;
     for (let i = right.length - 1; i >= 0; i--) {
-      trims[i] = Number.isFinite(furthest) ? Math.max(0, right[i] - furthest) : 0;
+      trims[i] = Number.isFinite(furthest)
+        ? Math.max(0, right[i] - furthest)
+        : 0;
       furthest = Math.max(furthest, right[i]);
     }
   }
@@ -117,31 +147,38 @@ export function DocSpread({ id, title, items, dict, lang }: { id: string; title:
         <div ref={row} className={`ds-row${slots ? " is-set" : ""}`}>
           {order.map((at, vi) => {
             const e = items[at];
+            const c = credentials[e.id];
+            const href = c?.pdf ?? c?.online;
+            const Tag = href ? motion.a : motion.div;
             return (
-              <motion.button
+              <Tag
                 key={e.id}
                 layout={reduce ? false : "position"}
                 transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
-                type="button"
-                aria-haspopup="dialog"
+                {...(href
+                  ? { href, target: "_blank", rel: "noopener noreferrer" }
+                  : { tabIndex: 0 })}
                 className="ds-card"
                 style={{ zIndex: vi + 1, width: slots?.[vi] }}
                 onPointerEnter={() => setPeek(vi)}
                 onPointerLeave={() => setPeek(null)}
                 onFocus={() => setPeek(vi)}
                 onBlur={() => setPeek(null)}
-                onClick={(ev) => {
-                  opener.current = ev.currentTarget;
-                  setOpen(at);
-                }}
               >
-                <span className="ds-lift" style={trims[vi] ? { clipPath: `inset(-2rem ${trims[vi]}px -1rem -2rem)` } : undefined}>
-                  <Face e={e} c={credentials[e.id]} />
+                <span
+                  className="ds-lift"
+                  style={
+                    trims[vi]
+                      ? { clipPath: `inset(-2rem ${trims[vi]}px -1rem -2rem)` }
+                      : undefined
+                  }
+                >
+                  <Face e={e} c={c} />
                 </span>
                 <span className="db-sr">
-                  {e.name}, {e.when}. {t.open}
+                  {e.name}, {e.when}. {href ? t.open : ""}
                 </span>
-              </motion.button>
+              </Tag>
             );
           })}
         </div>
@@ -149,26 +186,17 @@ export function DocSpread({ id, title, items, dict, lang }: { id: string; title:
           {named ? (
             <>
               <strong>{named.name}</strong>
-              <span>{[named.kind, named.when, named.detail].filter(Boolean).join(" · ")}</span>
+              <span>
+                {[named.kind, named.when, named.detail]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </span>
             </>
           ) : (
             <span>{t.hint}</span>
           )}
         </p>
       </div>
-      {open !== null ? (
-        <DocDialog
-          items={items}
-          index={open}
-          onIndex={setOpen}
-          dict={dict}
-          lang={lang}
-          onClose={() => {
-            setOpen(null);
-            opener.current?.focus();
-          }}
-        />
-      ) : null}
     </div>
   );
 }

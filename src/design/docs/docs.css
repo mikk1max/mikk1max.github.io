@@ -142,37 +142,8 @@
   font-weight: 800;
   line-height: 1.05;
 }
-
-/* ---------- document dialog ---------- */
-.db .ds-dlg {
-  width: min(64rem, calc(100% - 1.5rem));
-}
-.db .ds-stage {
-  display: grid;
-  place-items: center;
-  min-height: 0;
-  padding: clamp(0.75rem, 2vw, 1.5rem);
-  background: var(--shade);
-}
-.db .ds-scan {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: min(64svh, 46rem);
-  border: 1px solid var(--hair);
-  background: #fff;
-  object-fit: contain;
-}
-.db .ds-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-}
-.db .ds-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1rem;
+.db .ds-card {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
 }

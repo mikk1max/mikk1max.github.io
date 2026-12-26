@@ -1091,9 +1091,9 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   translate: 16% -50%;
 }
 .db-preview-card {
-  border: 2px solid var(--ink);
+  border: 1px solid var(--ink);
   background: var(--bg);
-  box-shadow: 10px 10px 0 var(--ink);
+  box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.35);
   line-height: 0;
 }
 .db-preview-card img {
@@ -1414,12 +1414,20 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   top: 0;
   left: 0;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   transform: translateY(-50%);
   padding: 3px 6px;
   background: var(--bg);
   color: var(--accent-ink);
-  line-height: 0;
+  line-height: 1;
   pointer-events: none;
+}
+.db-moved-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 .db-moved svg {
   display: block;
@@ -2449,5 +2457,41 @@ html[lang="uk"] .db {
   }
   .db .db-btn[aria-busy="true"]::after {
     animation-duration: 2s;
+  }
+}
+
+/* touch: every control reaches at least 40px so it is easy to hit */
+@media (pointer: coarse) {
+  .db .db-tool {
+    min-height: 2.5rem;
+  }
+  .db .db-name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+/* a document thumbnail that is itself the link to the file */
+.db .db-doc-open {
+  display: inline-block;
+  line-height: 0;
+  text-decoration: none;
+  transition:
+    transform var(--t-med) var(--ease),
+    box-shadow var(--t-med) var(--ease);
+}
+@media (hover: hover) {
+  .db .db-doc-open:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -12px rgb(0 0 0 / 0.4);
+  }
+}
+.db .db-doc-open:active {
+  transform: translateY(-1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .db .db-doc-open {
+    transition-duration: 0.01s;
   }
 }

@@ -132,7 +132,7 @@ const pl: Dict = {
   },
   approach: {
     title: "Samodzielnie albo w twoim zespole.",
-    intro: "Cztery role, w których pracowałem, każda poparta konkretnymi projektami. Wybierz tę, której potrzebuje twój projekt.",
+    intro: "Cztery role, w których pracowałem. Wybierz tę, której potrzebuje twój projekt.",
     proofLabel: "Przykłady",
     roles: [
       {

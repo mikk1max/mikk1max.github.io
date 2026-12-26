@@ -130,7 +130,7 @@ const en = {
   },
   approach: {
     title: "One developer or part of your team.",
-    intro: "Four roles I have worked in, each backed by real projects. Pick the one your project needs.",
+    intro: "Four roles I have worked in. Pick the one your project needs.",
     proofLabel: "Seen in",
     roles: [
       {
