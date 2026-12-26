@@ -2631,3 +2631,79 @@ html[lang="uk"] .db {
     transform: none;
   }
 }
+
+/* profile links: icons in the sidebar, labelled buttons in the phone menu */
+.db .db-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.db .db-rail-socials {
+  margin-top: auto;
+  margin-bottom: -1rem;
+}
+.db .db-menu-socials {
+  margin-top: 1.5rem;
+}
+.db .db-social-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  text-decoration: none;
+  transition:
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease),
+    color var(--t-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+.db .db-social.is-labelled .db-social-link {
+  padding: 0 1rem;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--ink);
+}
+.db .db-social-link::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+@media (hover: hover) {
+  .db .db-social-link:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+    color: var(--accent-ink);
+  }
+}
+.db .db-social-link:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .db .db-social-link {
+    transition-duration: 0.01s;
+  }
+  .db .db-social-link:hover,
+  .db .db-social-link:active {
+    transform: none;
+  }
+}
+.db .db-rail-socials + .db-rail-tools {
+  margin-top: 0;
+}
+/* the approach section sat flush against the shaded band below it */
+.db #approach {
+  padding-bottom: clamp(3rem, calc(var(--u) * 6), 6rem);
+}
