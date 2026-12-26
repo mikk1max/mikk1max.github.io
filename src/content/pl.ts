@@ -237,6 +237,20 @@ const pl: Dict = {
         text: "Twoja praca stała się fundamentem, dzięki któremu nasze pomysły są dostępne, a nasz przekaz widoczny. Dziękujemy za profesjonalizm, wsparcie i udział w tym ważnym kroku ku bardziej zrównoważonej przyszłości.",
       },
       {
+        name: "Klient poufny",
+        role: "Właściciel firmy handlowej z USA (dwie strony)",
+        relation: "Klient, powiedział w rozmowie, spisane przeze mnie",
+        quote: "Dałem brief, a Maksym wrócił ze stroną, z której da się korzystać. Dwa projekty i jedna sprawna współpraca.",
+        text: "Ten sam klient, dwie strony: firma hurtowa i firma finansowania handlu. Jasna komunikacja, dotrzymane terminy, a przy drugim projekcie klient wrócił sam.",
+      },
+      {
+        name: "Wspólnota Biłozerka",
+        role: "Wspólnota terytorialna, obwód chersoński",
+        relation: "Klient, powiedział w rozmowie, spisane przeze mnie",
+        quote: "Strona robi to, czego potrzebowaliśmy: mieszkańcy znajdują potrzebne informacje, a nasi pracownicy mogą ją sami aktualizować.",
+        text: "Opinia o oficjalnej stronie wspólnoty, przekazana w rozmowie i spisana tutaj moimi słowami.",
+      },
+      {
         name: "Veronika Karpina",
         role: "Frontend Developer",
         relation: "Ten sam zespół",

@@ -39,6 +39,8 @@ export function ProjectIndex({ dict, lang }: { dict: Dict; lang: Lang }) {
     setHover(id);
     if (id && id in shots) setLast(id);
   };
+  // While the pointer is on a status, its explanation is shown and the preview steps aside.
+  const [tip, setTip] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [kind, setKind] = useState<ProjectKind | "all">("all");
   const [all, setAll] = useState(false);
@@ -123,7 +125,10 @@ export function ProjectIndex({ dict, lang }: { dict: Dict; lang: Lang }) {
       <ul
         className="db-list"
         onPointerMove={fine ? track : undefined}
-        onPointerLeave={() => hv(null)}
+        onPointerLeave={() => {
+          hv(null);
+          setTip(false);
+        }}
       >
         {shown.map((p) => {
           const t = dict.projects.items[
@@ -154,6 +159,8 @@ export function ProjectIndex({ dict, lang }: { dict: Dict; lang: Lang }) {
                   className="db-status"
                   data-status={p.status}
                   data-tip={extra[lang].statusTip[p.status]}
+                  onPointerEnter={() => setTip(true)}
+                  onPointerLeave={() => setTip(false)}
                 >
                   {lab.status[p.status]}
                 </span>
@@ -230,7 +237,7 @@ export function ProjectIndex({ dict, lang }: { dict: Dict; lang: Lang }) {
                 className="db-preview-card"
                 initial={false}
                 animate={
-                  hover && hover in shots
+                  hover && hover in shots && !tip
                     ? { opacity: 1, scale: 1 }
                     : { opacity: 0, scale: 0.97 }
                 }

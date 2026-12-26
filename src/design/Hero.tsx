@@ -101,6 +101,12 @@ export function Hero({ dict }: { dict: Dict }) {
           </p>
           <p className="db-status-line">{dict.hero.status}</p>
         </Rise>
+        {site.photo ? (
+          <Rise delay={0.8} className="db-hero-photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={site.photo} alt="" width={400} height={500} />
+          </Rise>
+        ) : null}
         <Rise delay={0.65} className="db-hero-actions">
           <Magnetic>
             <a className="db-btn" href={`mailto:${site.email}`}>
