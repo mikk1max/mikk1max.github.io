@@ -1,0 +1,547 @@
+/* Pricing: a typeset price list you can tick, with a running estimate beside it. Scoped under .db, prefix .pr- */
+
+/* the section sits on the tinted band, like the other selling sections */
+.db .pr-section {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+}
+.db .pr-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100vmax;
+  z-index: -1;
+  background: var(--shade);
+}
+
+.db .pr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4rem) var(--gap);
+  align-items: start;
+}
+@media (min-width: 1000px) {
+  .db .pr-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .db .pr-list {
+    grid-column: 1 / 8;
+  }
+  .db .pr-est {
+    grid-column: 8 / -1;
+    position: sticky;
+    top: calc(var(--bar-h) + 1.5rem);
+  }
+}
+@media (min-width: 1300px) {
+  .db .pr-list {
+    grid-column: 1 / 8;
+  }
+  .db .pr-est {
+    grid-column: 9 / -1;
+  }
+}
+
+/* ---------- the list ---------- */
+.db .pr-list {
+  position: relative;
+  min-width: 0;
+  container: pr-list / inline-size;
+}
+.db .pr-group + .pr-group {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.db .pr-group-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, calc(var(--u) * 2), 2rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.85rem;
+  border-bottom: 3px solid var(--ink);
+}
+.db .pr-rows {
+  display: grid;
+}
+.db .pr-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  column-gap: 1rem;
+  row-gap: 0.4rem;
+  margin-inline: -0.75rem;
+  padding: 1.15rem 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--hair);
+  cursor: pointer;
+}
+/* a ticked line becomes a cut of plain paper on the tinted band */
+.db .pr-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+.db .pr-row.is-on::before {
+  opacity: 1;
+}
+.db .pr-row:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+.db .pr-row :focus-visible {
+  outline: none;
+}
+
+/* the box: a real checkbox (or a toggle button for bundles) with a drawn tick */
+.db .pr-ctl {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: 0.1rem;
+}
+.db .pr-box {
+  grid-area: 1 / 1;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--bg);
+  cursor: pointer;
+}
+.db .pr-row.is-on .pr-box {
+  background: var(--accent);
+}
+.db .pr-ctl svg {
+  grid-area: 1 / 1;
+  place-self: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--on-accent);
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.3s var(--ease);
+}
+.db .pr-row.is-on .pr-ctl svg {
+  clip-path: inset(0 0 0 0);
+}
+
+/* name ........ price */
+.db .pr-line {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: baseline;
+  align-items: last baseline;
+  gap: 0 0.6rem;
+  min-width: 0;
+  cursor: pointer;
+}
+/* the label (or the bundle button) stretches over the whole line, so anywhere on it toggles */
+.db .pr-row label.pr-line::after,
+.db .pr-row.is-bundle .pr-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.db .pr-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, calc(var(--u) * 2.25), 2.25rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  hyphens: manual;
+  transition: transform 0.4s var(--ease);
+}
+.db .pr-dots {
+  flex: 1 1 1.25rem;
+  min-width: 1.25rem;
+  border-bottom: 2px dotted var(--hair);
+  transform: translateY(-0.28em);
+}
+.db .pr-price {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, calc(var(--u) * 2.25), 2.25rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+.db .pr-row.is-on .pr-price {
+  color: var(--accent-ink);
+}
+.db .pr-desc {
+  grid-column: 2;
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.db .pr-meta {
+  grid-column: 2;
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+.db .pr-meta s {
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration-thickness: 1.5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .db .pr-row:hover .pr-name {
+    transform: translateX(0.35rem);
+  }
+  .db .pr-row:hover .pr-box {
+    border-width: 3px;
+  }
+}
+/* in a narrow list the price moves under the name: no leaders, no squeezed names */
+@container pr-list (max-width: 440px) {
+  .db .pr-line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+  .db .pr-dots {
+    display: none;
+  }
+  .db .pr-price {
+    font-size: 1.35rem;
+  }
+}
+
+/* hours counter for the hourly line */
+.db .pr-hours {
+  grid-column: 2;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+  margin-top: 0.35rem;
+  cursor: default;
+}
+.db .pr-hours-label {
+  font-size: 0.93rem;
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+.db .pr-step {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+}
+.db .pr-step:hover:not([aria-disabled="true"]) {
+  background: var(--ink);
+  color: var(--bg);
+}
+.db .pr-step[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.db .pr-step:focus-visible {
+  outline: 3px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+.db .pr-hours-n {
+  min-width: 4.5rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.db .pr-hours-sum {
+  margin-left: 0.4rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- the estimate ---------- */
+.db .pr-est {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  scroll-margin-top: calc(var(--bar-h) + 1rem);
+}
+.db .pr-est-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.db .pr-est-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, calc(var(--u) * 3), 2.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+.db .pr-clear {
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.28em;
+}
+.db .pr-clear:hover {
+  color: var(--accent-ink);
+}
+.db .pr-empty {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.db .pr-lines {
+  display: grid;
+}
+.db .pr-l {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 1rem;
+  align-items: baseline;
+  padding-block: 0.6rem;
+  border-bottom: 1px dotted var(--hair);
+  font-size: 0.98rem;
+}
+.db .pr-l:first-child {
+  border-top: 1px dotted var(--hair);
+}
+.db .pr-l-amt {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.db .pr-l-save {
+  grid-column: 1 / -1;
+  color: var(--accent-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.db .pr-total {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 3px solid var(--ink);
+}
+.db .pr-total-label {
+  font-weight: 600;
+}
+.db .pr-total-num {
+  display: grid;
+  overflow: clip;
+  overflow-clip-margin: 0.1em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, calc(var(--u) * 4.6), 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.db .pr-total-v {
+  grid-area: 1 / 1;
+  display: block;
+  padding-block: 0.05em;
+}
+.db .pr-total-note,
+.db .pr-total-time {
+  font-size: 0.98rem;
+}
+.db .pr-total-time span {
+  color: var(--muted);
+}
+.db .pr-total-time span::after {
+  content: ":";
+}
+.db .pr-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+.db .pr-send {
+  padding-inline: 1.5rem;
+  text-align: center;
+}
+.db .pr-fine {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* ---------- the dock: the running total follows the list on screens without the side column ---------- */
+.db .pr-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin: 1.5rem -0.75rem 0;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.45s var(--ease),
+    opacity 0.3s var(--ease);
+}
+.db .pr-dock.is-on {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+.db .pr-dock-sum {
+  display: grid;
+  min-width: 0;
+}
+.db .pr-dock-n {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.db .pr-dock-v {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.db .pr-dock-go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.db .pr-dock-go:focus-visible {
+  outline: 3px solid var(--bg);
+  outline-offset: 2px;
+}
+/* keep a focused or scrolled-to control clear of the dock */
+.db .pr-box,
+.db .pr-step {
+  scroll-margin-bottom: 6rem;
+}
+@media (min-width: 1000px) {
+  .db .pr-dock {
+    display: none;
+  }
+  .db .pr-box,
+  .db .pr-step {
+    scroll-margin-bottom: 0;
+  }
+}
+
+/* ---------- what changes the price, what happens next ---------- */
+.db .pr-more {
+  display: grid;
+  gap: clamp(3rem, 6vw, 4rem) var(--gap);
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+.db .pr-dl {
+  display: grid;
+  gap: 0 var(--gap);
+}
+.db .pr-dl > div {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 0.9rem 1rem;
+  border-bottom: 1px solid var(--hair);
+}
+.db .pr-dl dt {
+  font-weight: 650;
+}
+.db .pr-dl dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  text-wrap: pretty;
+}
+.db .pr-ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.db .pr-ol li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  padding-block: 0.9rem 1rem;
+  border-bottom: 1px solid var(--hair);
+}
+.db .pr-ol-n {
+  grid-row: span 2;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.2rem;
+  line-height: 0.9;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+.db .pr-ol-name {
+  font-weight: 650;
+}
+.db .pr-ol-what {
+  color: var(--muted);
+  font-size: 0.98rem;
+  text-wrap: pretty;
+}
+@media (min-width: 640px) {
+  .db .pr-dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .db .pr-more {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .db .pr-factors {
+    grid-column: 1 / 8;
+  }
+  .db .pr-steps {
+    grid-column: 8 / -1;
+  }
+}
+@media (min-width: 1300px) {
+  .db .pr-steps {
+    grid-column: 9 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .db .pr-row::before,
+  .db .pr-ctl svg,
+  .db .pr-name,
+  .db .pr-dock {
+    transition: none;
+  }
+}
