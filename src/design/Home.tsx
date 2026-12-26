@@ -5,7 +5,6 @@ import type { Dict } from "@/content/en";
 import type { Lang } from "@/content/site";
 import { Chrome, type NavItem } from "./Chrome";
 import { extra } from "./copy";
-import { Facts } from "./Facts";
 import { Hero } from "./Hero";
 import { ProjectIndex } from "./ProjectIndex";
 import { Approach, Experience, Proof, Services, Tools } from "./Interactive";
@@ -15,14 +14,14 @@ import { Work } from "./Work";
 export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
   const items: NavItem[] = [
     { id: "work", label: dict.nav.work },
-    { id: "projects", label: dict.projects.title },
-    { id: "services", label: dict.nav.services },
     { id: "approach", label: dict.nav.approach },
+    { id: "services", label: dict.nav.services },
     { id: "experience", label: dict.nav.experience },
     { id: "tools", label: dict.stack.title },
     { id: "proof", label: dict.proof.title },
     { id: "education", label: dict.education.title },
     { id: "awards", label: dict.awards.title },
+    { id: "projects", label: dict.projects.title },
     { id: "start", label: extra[lang].start },
     { id: "contact", label: dict.nav.contact },
   ];
@@ -60,17 +59,16 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
       </div>
       <Chrome lang={lang} dict={dict} items={items} active={active} />
       <main id="main" className="db-main">
-        <Hero dict={dict} lang={lang} />
+        <Hero dict={dict} />
         <Work dict={dict} />
-        <Facts dict={dict} lang={lang} />
-        <ProjectIndex dict={dict} />
-        <Services dict={dict} />
         <Approach dict={dict} />
-        <Experience dict={dict} lang={lang} />
+        <Services dict={dict} />
+        <Experience dict={dict} />
         <Tools dict={dict} />
         <Proof dict={dict} />
         <Education dict={dict} />
         <Awards dict={dict} />
+        <ProjectIndex dict={dict} />
         <Start dict={dict} />
         <Contact dict={dict} />
       </main>

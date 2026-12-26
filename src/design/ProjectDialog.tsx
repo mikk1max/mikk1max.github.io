@@ -8,8 +8,7 @@ import { DeviceShowcase } from "@/components/DeviceShowcase";
 
 // A native <dialog>: focus is trapped, Escape closes it and the page behind is inert.
 // The screens of the project can be paged with the arrows, the buttons or the dots.
-// With `from` (the rect of whatever opened it) the dialog grows out of that element.
-export function ProjectDialog({ id, dict, onClose, from }: { id: string; dict: Dict; onClose: () => void; from?: DOMRect }) {
+export function ProjectDialog({ id, dict, onClose }: { id: string; dict: Dict; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const project = projectById(id);
   const t = dict.projects.items[id as keyof typeof dict.projects.items];
@@ -21,28 +20,11 @@ export function ProjectDialog({ id, dict, onClose, from }: { id: string; dict: D
 
   useEffect(() => {
     const el = ref.current;
-    if (el && !el.open) {
-      el.showModal();
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (from && !reduce) {
-        const to = el.getBoundingClientRect();
-        const ease = "cubic-bezier(0.16, 1, 0.3, 1)";
-        el.animate(
-          [
-            { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`, opacity: 0.6 },
-            { transform: "none", opacity: 1 },
-          ],
-          { duration: 560, easing: ease },
-        );
-        el.querySelector(".db-dlg-body")?.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }], { duration: 620, easing: ease });
-      }
-    }
+    if (el && !el.open) el.showModal();
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
     };
-    // The opening animation runs once, from the rect it was opened with.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const go = (to: number) => setScreen(((to - 1 + total) % total) + 1);
@@ -50,7 +32,7 @@ export function ProjectDialog({ id, dict, onClose, from }: { id: string; dict: D
   return (
     <dialog
       ref={ref}
-      className={`db-dlg${from ? " is-grow" : ""}`}
+      className="db-dlg"
       aria-labelledby="dlg-title"
       onClose={onClose}
       onClick={(e) => {
