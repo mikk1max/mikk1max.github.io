@@ -2615,7 +2615,7 @@ html[lang="uk"] .db {
   height: auto;
   /* the orange silhouette is a fixed offset to the right and below, in proportion to the portrait, so it never swings */
   filter: drop-shadow(
-    calc(var(--pw, 10rem) * 0.075) calc(var(--pw, 10rem) * 0.045) 0
+    calc(var(--pw, 10rem) * 0.045) calc(var(--pw, 10rem) * 0.03) 0
       var(--accent)
   );
   transform: translateY(calc(var(--sc) * 12px + 12px));
