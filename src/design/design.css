@@ -573,12 +573,6 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   flex-direction: column;
   padding-top: 1.6rem;
 }
-/* on a wide landscape screen the hero fills the window; on a squarer or portrait one it keeps its natural height, so nothing is stretched */
-@media (min-aspect-ratio: 3/2) {
-  .db-hero {
-    min-height: min(calc(100svh - var(--bar-h)), 58rem);
-  }
-}
 .db-status-line {
   margin-top: 0.9rem;
   color: var(--accent-ink);
@@ -586,7 +580,7 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   font-weight: 600;
 }
 .db-h1 {
-  margin-block: clamp(1.75rem, 4vw, 4rem) clamp(2rem, 4vw, 4rem);
+  margin-block: clamp(1.75rem, 4vw, 4rem) clamp(1.25rem, 2.6vw, 2.75rem);
   font-size: max(3.7rem, 19vw);
   line-height: 0.96; /* keeps descenders (p, g, y) clear of the ascenders and dots on the next line */
   letter-spacing: -0.025em;
@@ -616,15 +610,33 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   padding: 1.25rem;
   margin: -1.25rem;
 }
+/* the headline leaves room on the right for the portrait; the portrait is fitted into that room by HeroPhoto */
 @media (min-width: 700px) {
   .db-h1 {
-    font-size: clamp(3.7rem, min(calc(var(--u) * 16), 28svh), 17rem);
+    font-size: clamp(3.7rem, min(calc(var(--u) * 13.4), 28svh), 15rem);
   }
   html:lang(pl) .db-h1 {
-    font-size: clamp(3.7rem, min(calc(var(--u) * 12.5), 26svh), 15rem);
+    font-size: clamp(3.7rem, min(calc(var(--u) * 10.6), 26svh), 13rem);
   }
   html:lang(uk) .db-h1 {
-    font-size: clamp(3.7rem, min(calc(var(--u) * 11), 24svh), 13rem);
+    font-size: clamp(3.7rem, min(calc(var(--u) * 9.4), 24svh), 11.5rem);
+  }
+}
+@media (min-width: 700px) and (max-width: 899px) {
+  /* a narrower intro leaves the right side of the foot to the portrait */
+  .db-hero-context {
+    max-width: 23rem;
+  }
+}
+@media (min-width: 900px) {
+  .db-h1 {
+    font-size: clamp(3.7rem, min(calc(var(--u) * 12.4), 30svh), 15rem);
+  }
+  html:lang(pl) .db-h1 {
+    font-size: clamp(3.7rem, min(calc(var(--u) * 9.8), 28svh), 13rem);
+  }
+  html:lang(uk) .db-h1 {
+    font-size: clamp(3.7rem, min(calc(var(--u) * 8.7), 26svh), 11.5rem);
   }
 }
 @media (min-width: 900px) {

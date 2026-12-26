@@ -81,7 +81,7 @@ export function Hero({ dict }: { dict: Dict }) {
         delay={0.15}
       />
       <div className="db-hero-foot">
-        <Rise delay={0.5} className="db-hero-context">
+        <Rise now delay={0.5} className="db-hero-context">
           <p>
             {dict.hero.context.split("Iterators").flatMap((part, i, arr) =>
               i < arr.length - 1
@@ -103,7 +103,7 @@ export function Hero({ dict }: { dict: Dict }) {
           <p className="db-status-line">{dict.hero.status}</p>
         </Rise>
         {site.photo ? <HeroPhoto src={site.photo} /> : null}
-        <Rise delay={0.65} className="db-hero-actions">
+        <Rise now delay={0.65} className="db-hero-actions">
           <Magnetic>
             <a className="db-btn" href={`mailto:${site.email}`}>
               {dict.hero.primary}

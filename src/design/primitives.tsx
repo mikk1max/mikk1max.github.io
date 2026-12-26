@@ -82,18 +82,26 @@ export function Rise({
   children,
   delay = 0,
   className = "",
+  now = false,
 }: {
   children: React.ReactNode;
   delay?: number;
   className?: string;
+  /** Animate on load instead of when scrolled into view (for the hero, whatever the window height). */
+  now?: boolean;
 }) {
   const reduce = useReducedMotion();
+  const trigger = now
+    ? { animate: { opacity: 1, y: 0 } }
+    : {
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, margin: "0px 0px -6% 0px" },
+      };
   return (
     <motion.div
       className={className}
       initial={reduce ? false : { opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -6% 0px" }}
+      {...trigger}
       transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1], delay }}
     >
       {children}

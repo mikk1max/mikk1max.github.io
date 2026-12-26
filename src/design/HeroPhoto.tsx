@@ -26,7 +26,7 @@ function fit(root: HTMLElement): number | null {
   const ticker = hero?.querySelector<HTMLElement>(".db-ticker");
   if (!hero || !foot || !ticker) return null;
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-  const gap = rem * 0.9;
+  const gap = rem * 0.6;
   const f = foot.getBoundingClientRect();
   const stand = ticker.getBoundingClientRect().top + rem * 1.5; // the cut edge hides behind the ticker
   const boxes: Box[] = [];
@@ -67,12 +67,8 @@ function fit(root: HTMLElement): number | null {
     );
   };
   let lo = rem * 6;
-  // never wider than 42% of the content, 30rem, or what keeps the portrait under 55% of the window height
-  let hi = Math.min(
-    rem * 30,
-    f.width * 0.42,
-    (window.innerHeight * 0.55) / RATIO,
-  );
+  // never wider than half the content or 30rem
+  let hi = Math.min(rem * 30, f.width * 0.5);
   if (clash(lo)) return null;
   for (let i = 0; i < 24; i++) {
     const mid = (lo + hi) / 2;
@@ -112,12 +108,16 @@ export function HeroPhoto({ src }: { src: string }) {
     const wrap = el?.closest<HTMLElement>(".db-hero-photo");
     if (!el || !wrap) return;
     let timer = 0;
+    let retries = 0;
     const run = () => {
       const w = fit(el);
       if (w === null) {
         wrap.style.setProperty("--fit", "0");
         setSized(false);
+        // there may simply be no room yet while the page is still settling: look again a few times
+        if (retries++ < 4) later(800);
       } else {
+        retries = 0;
         wrap.style.setProperty("--pw", `${w}px`);
         wrap.style.setProperty("--fit", "1");
         setSized(true);
@@ -143,7 +143,7 @@ export function HeroPhoto({ src }: { src: string }) {
   }, []);
 
   return (
-    <Rise delay={0.8} className="db-hero-photo">
+    <Rise now delay={0.8} className="db-hero-photo">
       <motion.div
         ref={ref}
         className={`hp${sized ? " is-sized" : ""}`}
