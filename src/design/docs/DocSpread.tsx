@@ -132,8 +132,6 @@ function Slider({
     el.scrollBy({ left: dir * step, behavior: reduce ? "auto" : "smooth" });
   };
 
-  const range =
-    at.first === at.last ? `${at.first + 1}` : `${at.first + 1}–${at.last + 1}`;
   const many = count > 1;
 
   return (
@@ -146,19 +144,16 @@ function Slider({
           <div className="ds-pager">
             <button
               type="button"
-              className="db-say-page ds-page"
+              className="ds-page"
               onClick={() => go(-1)}
               disabled={at.first === 0}
               aria-label={t.prev ?? "Previous"}
             >
               ‹
             </button>
-            <span className="ds-count" aria-live="polite">
-              {range} / {count}
-            </span>
             <button
               type="button"
-              className="db-say-page ds-page"
+              className="ds-page"
               onClick={() => go(1)}
               disabled={at.last >= count - 1}
               aria-label={t.next ?? "Next"}
