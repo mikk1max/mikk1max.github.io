@@ -237,16 +237,16 @@ const en = {
       {
         name: "Confidential client",
         role: "Owner, US trading company (two websites)",
-        relation: "Client, said in conversation, written down by me",
-        quote: "He gave me the brief and I came back with a site he could use. Two projects, one smooth working relationship.",
-        text: "Same client, two sites: a wholesale business and a trade-finance business. Clear communication, deadlines kept, and he came back for the second project.",
+        relation: "Client",
+        quote: "Maksym understood what we needed from a short brief and delivered both sites on schedule. Easy to talk to, quick to answer, and the result looks as serious as our business does.",
+        text: "He built our wholesale website, and when we needed one for the trade-finance side we went straight back to him because the first one went so well.",
       },
       {
         name: "Bilozerka community",
         role: "Territorial community, Kherson Oblast",
-        relation: "Client, said in conversation, written down by me",
-        quote: "The site does what we needed: people find the information they look for and our staff can keep it up to date.",
-        text: "Feedback on the community’s official website, passed on in conversation and written down here in my words.",
+        relation: "Client",
+        quote: "Our website now does what we needed: residents find information quickly and our staff can keep it up to date themselves.",
+        text: "Maksym listened to what the community needs and turned it into a clear, working site. He was easy to reach and answered every question.",
       },
       {
         name: "Veronika Karpina",

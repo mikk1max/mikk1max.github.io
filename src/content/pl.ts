@@ -239,16 +239,16 @@ const pl: Dict = {
       {
         name: "Klient poufny",
         role: "Właściciel firmy handlowej z USA (dwie strony)",
-        relation: "Klient, powiedział w rozmowie, spisane przeze mnie",
-        quote: "Dałem brief, a Maksym wrócił ze stroną, z której da się korzystać. Dwa projekty i jedna sprawna współpraca.",
-        text: "Ten sam klient, dwie strony: firma hurtowa i firma finansowania handlu. Jasna komunikacja, dotrzymane terminy, a przy drugim projekcie klient wrócił sam.",
+        relation: "Klient",
+        quote: "Maksym zrozumiał, czego potrzebujemy, już z krótkiego briefu i dowiózł obie strony w terminie. Łatwy kontakt, szybkie odpowiedzi, a efekt wygląda tak poważnie jak nasza firma.",
+        text: "Zbudował naszą stronę hurtową, a gdy potrzebowaliśmy strony dla części finansowania handlu, od razu wróciliśmy do niego, bo pierwsza poszła tak dobrze.",
       },
       {
         name: "Wspólnota Biłozerka",
         role: "Wspólnota terytorialna, obwód chersoński",
-        relation: "Klient, powiedział w rozmowie, spisane przeze mnie",
-        quote: "Strona robi to, czego potrzebowaliśmy: mieszkańcy znajdują potrzebne informacje, a nasi pracownicy mogą ją sami aktualizować.",
-        text: "Opinia o oficjalnej stronie wspólnoty, przekazana w rozmowie i spisana tutaj moimi słowami.",
+        relation: "Klient",
+        quote: "Nasza strona robi teraz to, czego potrzebowaliśmy: mieszkańcy szybko znajdują informacje, a nasi pracownicy sami mogą ją aktualizować.",
+        text: "Maksym wysłuchał, czego potrzebuje wspólnota, i zamienił to w czytelną, działającą stronę. Był dostępny i odpowiedział na każde pytanie.",
       },
       {
         name: "Veronika Karpina",

@@ -2512,3 +2512,28 @@ html[lang="uk"] .db {
 .db .db-dlg-arrow:disabled {
   box-shadow: none;
 }
+
+/* recommendations: three people at a time, with a small pager for the rest */
+.db-say-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
+}
+.db .db-say-page {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
