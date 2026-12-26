@@ -278,7 +278,7 @@ const uk: Dict = {
           name: "Київський авіаційний інститут",
           detail: "Кібербезпека, Computer and Software Engineering, бакалавр",
           when: "2021 до 2022",
-          moved: "Перевівся до Любліна у 2022",
+          moved: "Переведення",
         },
       ],
     },

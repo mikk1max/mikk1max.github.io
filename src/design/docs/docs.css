@@ -157,20 +157,53 @@
 }
 
 /* touch and narrow screens: every document is a fully visible, tappable tile */
+.db .ds-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+.db .ds-head .db-edu-sub {
+  margin-bottom: 0;
+}
+.db .ds-pager {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+}
+.db .ds-count {
+  min-width: 3.6rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
 .db .ds-grid {
-  --th: 7.4rem;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem 1rem;
-  margin: 0;
-  padding: 1.25rem 0 0.5rem;
+  --th: 11rem;
+  display: flex;
+  gap: 1rem;
+  margin: 0 calc(var(--gut) * -1);
+  padding: 1.25rem var(--gut) 1rem;
   list-style: none;
   border-top: 1px solid var(--hair);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gut);
+  scrollbar-width: none;
+}
+.db .ds-grid::-webkit-scrollbar {
+  display: none;
+}
+.db .ds-grid > li {
+  flex: 0 0 min(15rem, 68vw);
+  scroll-snap-align: start;
 }
 @media (min-width: 560px) {
-  .db .ds-grid {
-    --th: 8.5rem;
-    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  .db .ds-grid > li {
+    flex-basis: 16rem;
   }
 }
 .db .ds-tile {

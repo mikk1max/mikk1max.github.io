@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Dict } from "@/content/en";
 import { site, type Lang } from "@/content/site";
-import { Chrome, Socials, type NavItem } from "./Chrome";
+import { Chrome, type NavItem } from "./Chrome";
 import { extra } from "./copy";
 import { Hero } from "./Hero";
 import { ProjectIndex } from "./ProjectIndex";
@@ -85,16 +85,6 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
                 {site.email}
               </a>
             </div>
-            <nav aria-label={dict.ui.menu} className="db-foot-nav">
-              <ul>
-                {items.map((i) => (
-                  <li key={i.id}>
-                    <a href={`#${i.id}`}>{i.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <Socials dict={dict} labelled className="db-foot-social" />
           </div>
           <div className="db-foot-base">
             <p>{dict.footer.rights}</p>

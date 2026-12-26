@@ -278,7 +278,7 @@ const pl: Dict = {
           name: "Kijowski Instytut Lotnictwa",
           detail: "Cyberbezpieczeństwo, Computer and Software Engineering, licencjat",
           when: "2021 do 2022",
-          moved: "Przeniosłem się do Lublina w 2022",
+          moved: "Przeniesienie",
         },
       ],
     },

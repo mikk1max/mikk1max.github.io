@@ -71,6 +71,108 @@ function Face({ e, c }: { e: Doc; c?: Credential }) {
 // A group of documents lying in one row like a fanned stack, newest on top. Hover lifts one and
 // names it; a click opens the file itself (the PDF, or the page it came from) in a new tab. The stack
 // only tightens as it grows, so a few documents or twenty sit in the same space.
+// Touch layout: a row of tiles that snaps as it is swiped, with previous and next buttons and a counter.
+// Every tile stays a normal link, so any number of documents remains reachable.
+function Slider({
+  id,
+  title,
+  count,
+  t,
+  children,
+}: {
+  id: string;
+  title: string;
+  count: number;
+  t: { open: string; prev?: string; next?: string };
+  children: React.ReactNode;
+}) {
+  const track = useRef<HTMLUListElement>(null);
+  const [at, setAt] = useState({ first: 0, last: 0 });
+
+  const read = useCallback(() => {
+    const el = track.current;
+    if (!el) return;
+    const tiles = Array.from(el.children) as HTMLElement[];
+    const view = el.getBoundingClientRect();
+    let first = -1;
+    let last = 0;
+    tiles.forEach((c, i) => {
+      const r = c.getBoundingClientRect();
+      if (r.right > view.left + 8 && r.left < view.right - 8) {
+        if (first < 0) first = i;
+        last = i;
+      }
+    });
+    setAt({ first: Math.max(first, 0), last });
+  }, []);
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    read();
+    el.addEventListener("scroll", read, { passive: true });
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", read);
+      ro.disconnect();
+    };
+  }, [read]);
+
+  const go = (dir: 1 | -1) => {
+    const el = track.current;
+    if (!el) return;
+    const tile = el.children[0] as HTMLElement | undefined;
+    const step = (tile?.offsetWidth ?? 200) + 16;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    el.scrollBy({ left: dir * step, behavior: reduce ? "auto" : "smooth" });
+  };
+
+  const range =
+    at.first === at.last ? `${at.first + 1}` : `${at.first + 1}–${at.last + 1}`;
+  const many = count > 1;
+
+  return (
+    <div className="db-edu-block">
+      <div className="ds-head">
+        <h3 className="db-h3 db-edu-sub" id={id}>
+          {title}
+        </h3>
+        {many ? (
+          <div className="ds-pager">
+            <button
+              type="button"
+              className="db-say-page ds-page"
+              onClick={() => go(-1)}
+              disabled={at.first === 0}
+              aria-label={t.prev ?? "Previous"}
+            >
+              ‹
+            </button>
+            <span className="ds-count" aria-live="polite">
+              {range} / {count}
+            </span>
+            <button
+              type="button"
+              className="db-say-page ds-page"
+              onClick={() => go(1)}
+              disabled={at.last >= count - 1}
+              aria-label={t.next ?? "Next"}
+            >
+              ›
+            </button>
+          </div>
+        ) : null}
+      </div>
+      <ul className="ds-grid" aria-labelledby={id} ref={track}>
+        {children}
+      </ul>
+    </div>
+  );
+}
+
 export function DocSpread({
   id,
   title,
@@ -147,36 +249,31 @@ export function DocSpread({
 
   if (grid) {
     return (
-      <div className="db-edu-block">
-        <h3 className="db-h3 db-edu-sub" id={id}>
-          {title}
-        </h3>
-        <ul className="ds-grid" aria-labelledby={id}>
-          {order.map((at) => {
-            const e = items[at];
-            const c = credentials[e.id];
-            const href = c?.pdf ?? c?.online;
-            const Tag = href ? "a" : "div";
-            return (
-              <li key={e.id}>
-                <Tag
-                  className="ds-tile"
-                  {...(href
-                    ? { href, target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                >
-                  <Face e={e} c={c} />
-                  <span className="ds-tile-name">{e.name}</span>
-                  <span className="ds-tile-when">
-                    {[e.kind, e.when].filter(Boolean).join(" · ")}
-                  </span>
-                  {href ? <span className="db-sr">{t.open}</span> : null}
-                </Tag>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <Slider id={id} title={title} count={order.length} t={t}>
+        {order.map((at) => {
+          const e = items[at];
+          const c = credentials[e.id];
+          const href = c?.pdf ?? c?.online;
+          const Tag = href ? "a" : "div";
+          return (
+            <li key={e.id}>
+              <Tag
+                className="ds-tile"
+                {...(href
+                  ? { href, target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                <Face e={e} c={c} />
+                <span className="ds-tile-name">{e.name}</span>
+                <span className="ds-tile-when">
+                  {[e.kind, e.when].filter(Boolean).join(" · ")}
+                </span>
+                {href ? <span className="db-sr">{t.open}</span> : null}
+              </Tag>
+            </li>
+          );
+        })}
+      </Slider>
     );
   }
 

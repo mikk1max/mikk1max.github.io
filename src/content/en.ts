@@ -276,7 +276,7 @@ const en = {
           name: "Kyiv Aviation Institute",
           detail: "Cybersecurity, Computer and Software Engineering, Bachelor’s",
           when: "2021 to 2022",
-          moved: "Transferred to Lublin in 2022",
+          moved: "Transferred",
         },
       ],
     },

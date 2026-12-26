@@ -2848,3 +2848,39 @@ html[lang="uk"] .db {
 .db .db-foot-base p {
   margin: 0;
 }
+
+/* transfer marker: on the right on narrow screens, as before on desktop */
+@media (max-width: 899px) {
+  .db-moved {
+    left: auto;
+    right: 0;
+    flex-direction: row-reverse;
+  }
+}
+
+/* footer, kept short: name and e-mail on the left, profile icons on the right, one thin line below */
+@media (min-width: 900px) {
+  .db .db-foot-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+.db .db-foot-top {
+  gap: 1.5rem 3rem;
+}
+.db .db-foot-name {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+}
+.db .db-foot-social {
+  flex-direction: row;
+  align-items: center;
+}
+.db .db-foot-social .db-social-link {
+  width: auto;
+}
+.db .db-foot-base {
+  margin-top: 2rem;
+}
+.db .db-foot-top {
+  grid-template-columns: minmax(0, 1fr);
+}
