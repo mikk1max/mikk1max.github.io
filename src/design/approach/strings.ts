@@ -1,7 +1,14 @@
 import type { Lang } from "@/content/site";
 
 // Words used only by the role graphics. Stage names (brief, design, build...) live in copy.ts.
-type Strings = { upTo10: string; oneOfTeam: string; myPart: string; decisions: string; coordination: string; delivery: string };
+type Strings = {
+  upTo10: string;
+  oneOfTeam: string;
+  myPart: string;
+  decisions: string;
+  coordination: string;
+  delivery: string;
+};
 
 export const strings: Record<Lang, Strings> = {
   en: {

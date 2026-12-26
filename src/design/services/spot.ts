@@ -27,7 +27,10 @@ export function useSpot<T extends HTMLElement>(name: string) {
     p.y += (target.current.y - p.y) * k;
     el.style.setProperty(`--${name}-x`, `${p.x.toFixed(1)}px`);
     el.style.setProperty(`--${name}-y`, `${p.y.toFixed(1)}px`);
-    raf.current = Math.abs(target.current.x - p.x) + Math.abs(target.current.y - p.y) > 0.4 ? requestAnimationFrame(paint) : 0;
+    raf.current =
+      Math.abs(target.current.x - p.x) + Math.abs(target.current.y - p.y) > 0.4
+        ? requestAnimationFrame(paint)
+        : 0;
   };
   const onPointerMove = (e: React.PointerEvent<T>) => {
     if (!fine || e.pointerType === "touch") return;
@@ -43,7 +46,7 @@ export function useSpot<T extends HTMLElement>(name: string) {
     target.current = { x, y };
     if (!raf.current) raf.current = requestAnimationFrame(paint);
   };
-  const onPointerLeave = (e: React.PointerEvent<T>) => e.currentTarget.style.setProperty(`--${name}-on`, "0");
+  const onPointerLeave = (e: React.PointerEvent<T>) =>
+    e.currentTarget.style.setProperty(`--${name}-on`, "0");
   return { ref, fine, handlers: { onPointerMove, onPointerLeave } };
 }
-

@@ -43,7 +43,11 @@ export function Services({ dict, lang }: { dict: Dict; lang: Lang }) {
   }, [fine, ref]);
 
   return (
-    <section id="services" className="db-section sv1" aria-labelledby="services-title">
+    <section
+      id="services"
+      className="db-section sv1"
+      aria-labelledby="services-title"
+    >
       <SectionHead id="services" title={dict.services.title} />
       <div ref={ref} className="sv1-grid" {...handlers}>
         <div className="sv1-wash" aria-hidden="true" />
@@ -63,7 +67,10 @@ export function Services({ dict, lang }: { dict: Dict; lang: Lang }) {
         {fine ? (
           <div className="sv1-lit" aria-hidden="true">
             {lines.map((l, i) => (
-              <i key={i} style={{ left: l.x, top: l.y, width: l.w, height: l.h }} />
+              <i
+                key={i}
+                style={{ left: l.x, top: l.y, width: l.w, height: l.h }}
+              />
             ))}
           </div>
         ) : null}

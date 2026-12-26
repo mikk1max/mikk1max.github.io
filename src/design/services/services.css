@@ -65,7 +65,11 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(30rem circle at var(--sv1-x, 50%) var(--sv1-y, 50%), color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%);
+    background: radial-gradient(
+      30rem circle at var(--sv1-x, 50%) var(--sv1-y, 50%),
+      color-mix(in srgb, var(--accent) 15%, transparent),
+      transparent 70%
+    );
     opacity: var(--sv1-on);
     transition: opacity 0.45s var(--ease);
     pointer-events: none;
@@ -76,8 +80,18 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    -webkit-mask-image: radial-gradient(18rem circle at var(--sv1-x, 50%) var(--sv1-y, 50%), #000 0%, rgb(0 0 0 / 0.5) 35%, transparent 70%);
-    mask-image: radial-gradient(18rem circle at var(--sv1-x, 50%) var(--sv1-y, 50%), #000 0%, rgb(0 0 0 / 0.5) 35%, transparent 70%);
+    -webkit-mask-image: radial-gradient(
+      18rem circle at var(--sv1-x, 50%) var(--sv1-y, 50%),
+      #000 0%,
+      rgb(0 0 0 / 0.5) 35%,
+      transparent 70%
+    );
+    mask-image: radial-gradient(
+      18rem circle at var(--sv1-x, 50%) var(--sv1-y, 50%),
+      #000 0%,
+      rgb(0 0 0 / 0.5) 35%,
+      transparent 70%
+    );
     opacity: var(--sv1-on);
     transition: opacity 0.45s var(--ease);
   }
@@ -86,4 +100,3 @@
     background: var(--accent);
   }
 }
-

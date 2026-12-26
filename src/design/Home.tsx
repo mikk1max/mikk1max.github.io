@@ -13,9 +13,6 @@ import { Contact, Education } from "./Sections";
 import { Services } from "./services";
 import { Pricing } from "./pricing";
 import { Work } from "./Work";
-import { Cursor } from "./cursor";
-import { OptionsPanel, OptionsProvider } from "./options";
-import "./options/options.css";
 
 export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
   const items: NavItem[] = [
@@ -55,42 +52,38 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
   }, [lang]);
 
   return (
-    <OptionsProvider>
-      <div className="db" id="top">
-        <a className="db-skip" href="#main">
-          {dict.ui.skip}
-        </a>
-        <div className="db-cols" aria-hidden="true">
-          {Array.from({ length: 12 }, (_, i) => (
-            <i key={i} />
-          ))}
-        </div>
-        <Chrome lang={lang} dict={dict} items={items} active={active} />
-        <main id="main" className="db-main">
-          <Hero dict={dict} />
-          <Work dict={dict} />
-          <Approach dict={dict} lang={lang} />
-          <Services dict={dict} lang={lang} />
-          <Experience dict={dict} />
-          <Tools dict={dict} />
-          <Proof dict={dict} />
-          <Education dict={dict} lang={lang} />
-          <ProjectIndex dict={dict} />
-          <Pricing dict={dict} lang={lang} />
-          <Contact dict={dict} />
-        </main>
-        <footer className="db-foot">
-          <div className="db-foot-in">
-            <p>{dict.footer.rights}</p>
-            <p>{extra[lang].built}</p>
-            <a className="db-link" href="#top">
-              {dict.footer.top}
-            </a>
-          </div>
-        </footer>
-        <Cursor />
-        <OptionsPanel />
+    <div className="db" id="top">
+      <a className="db-skip" href="#main">
+        {dict.ui.skip}
+      </a>
+      <div className="db-cols" aria-hidden="true">
+        {Array.from({ length: 12 }, (_, i) => (
+          <i key={i} />
+        ))}
       </div>
-    </OptionsProvider>
+      <Chrome lang={lang} dict={dict} items={items} active={active} />
+      <main id="main" className="db-main">
+        <Hero dict={dict} />
+        <Work dict={dict} />
+        <Approach dict={dict} lang={lang} />
+        <Services dict={dict} lang={lang} />
+        <Experience dict={dict} />
+        <Tools dict={dict} />
+        <Proof dict={dict} />
+        <Education dict={dict} lang={lang} />
+        <ProjectIndex dict={dict} />
+        <Pricing dict={dict} lang={lang} />
+        <Contact dict={dict} />
+      </main>
+      <footer className="db-foot">
+        <div className="db-foot-in">
+          <p>{dict.footer.rights}</p>
+          <p>{extra[lang].built}</p>
+          <a className="db-link" href="#top">
+            {dict.footer.top}
+          </a>
+        </div>
+      </footer>
+    </div>
   );
 }

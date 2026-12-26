@@ -1,13 +1,17 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+} from "motion/react";
 import { useRef, useState, useSyncExternalStore } from "react";
 import type { Dict } from "@/content/en";
 import type { Lang } from "@/content/site";
 import "./approach/approach.css";
-import { GRAPHICS } from "./approach/graphics";
-import { MOTIONS, type Ctx, type Origin } from "./approach/motion";
-import { useOption } from "./options";
+import { Graphic } from "./approach/graphics";
+import { MOTION, type Ctx, type Origin } from "./approach/motion";
 import { SectionHead } from "./primitives";
 
 type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
@@ -35,13 +39,14 @@ const noop = () => () => {};
 
 export function Approach({ dict, lang }: { dict: Dict; lang: Lang }) {
   const roles = dict.approach.roles;
-  const graphic = useOption("approachGraphic");
-  const motionStyle = useOption("approachMotion");
-  const Graphic = GRAPHICS[(graphic - 1 + GRAPHICS.length) % GRAPHICS.length];
-  const style = MOTIONS[motionStyle] ?? MOTIONS[1];
+  const style = MOTION;
   // The reduced-motion preference is only known in the browser; until hydration is done render as
   // the server did, so the markup matches.
-  const hydrated = useSyncExternalStore(noop, () => true, () => false);
+  const hydrated = useSyncExternalStore(
+    noop,
+    () => true,
+    () => false,
+  );
   const prefersReduced = useReducedMotion();
   const reduce = hydrated && !!prefersReduced;
   const [st, setSt] = useState<{ i: number; dir: 1 | -1 }>({ i: 0, dir: 1 });
@@ -58,7 +63,11 @@ export function Approach({ dict, lang }: { dict: Dict; lang: Lang }) {
     if (!t || !l) return { x: 0, y: 0, r: 2000 };
     const x = Math.min(Math.max(t.left + t.width / 2 - l.left, 0), l.width);
     const y = Math.min(Math.max(t.top + t.height / 2 - l.top, 0), l.height);
-    return { x, y, r: Math.hypot(Math.max(x, l.width - x), Math.max(y, l.height - y)) + 2 };
+    return {
+      x,
+      y,
+      r: Math.hypot(Math.max(x, l.width - x), Math.max(y, l.height - y)) + 2,
+    };
   };
   const ctx: Ctx = { dir: st.dir, origin };
 
@@ -66,8 +75,20 @@ export function Approach({ dict, lang }: { dict: Dict; lang: Lang }) {
     if (n !== i) setSt({ i: n, dir });
   };
   const move = (e: React.KeyboardEvent, k: number) => {
-    const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
-    const n = e.key === "Home" ? 0 : e.key === "End" ? roles.length - 1 : d ? (k + d + roles.length) % roles.length : -1;
+    const d =
+      e.key === "ArrowDown" || e.key === "ArrowRight"
+        ? 1
+        : e.key === "ArrowUp" || e.key === "ArrowLeft"
+          ? -1
+          : 0;
+    const n =
+      e.key === "Home"
+        ? 0
+        : e.key === "End"
+          ? roles.length - 1
+          : d
+            ? (k + d + roles.length) % roles.length
+            : -1;
     if (n < 0) return;
     e.preventDefault();
     pick(n, d ? (d as 1 | -1) : n > k ? 1 : -1);
@@ -78,10 +99,22 @@ export function Approach({ dict, lang }: { dict: Dict; lang: Lang }) {
   const r = roles[i];
 
   return (
-    <section id="approach" className="db-section" aria-labelledby="approach-title">
-      <SectionHead id="approach" title={dict.approach.title} intro={dict.approach.intro} />
+    <section
+      id="approach"
+      className="db-section"
+      aria-labelledby="approach-title"
+    >
+      <SectionHead
+        id="approach"
+        title={dict.approach.title}
+        intro={dict.approach.intro}
+      />
       <div className="db-appr">
-        <div className="db-appr-tabs" role="tablist" aria-orientation="vertical">
+        <div
+          className="db-appr-tabs"
+          role="tablist"
+          aria-orientation="vertical"
+        >
           {roles.map((x, k) => (
             <button
               key={x.name}
@@ -98,12 +131,28 @@ export function Approach({ dict, lang }: { dict: Dict; lang: Lang }) {
               onClick={() => pick(k, k > i ? 1 : -1)}
               onKeyDown={(e) => move(e, k)}
             >
-              {k === i ? <motion.i layoutId="appr-bar" className="db-appr-bar" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 34 }} /> : null}
+              {k === i ? (
+                <motion.i
+                  layoutId="appr-bar"
+                  className="db-appr-bar"
+                  transition={
+                    reduce
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 380, damping: 34 }
+                  }
+                />
+              ) : null}
               <span>{x.name}</span>
             </button>
           ))}
         </div>
-        <div className={`ap-panel ap-m${motionStyle} is-g${graphic}`} role="tabpanel" id="role-panel" aria-labelledby={`role-tab-${i}`} tabIndex={0}>
+        <div
+          className={`ap-panel ap-m3 is-g4`}
+          role="tabpanel"
+          id="role-panel"
+          aria-labelledby={`role-tab-${i}`}
+          tabIndex={0}
+        >
           {/* Sizer: the tallest role decides the panel height, so switching never moves the page. */}
           <div className="ap-sizer" aria-hidden="true">
             <div className="ap-stage" />
@@ -115,8 +164,16 @@ export function Approach({ dict, lang }: { dict: Dict; lang: Lang }) {
               ))}
             </div>
           </div>
-          <div ref={layer} className={`ap-layer${style.clip ? " is-clip" : ""}`}>
-            <AnimatePresence key={reduce ? "r" : motionStyle} mode={reduce ? "sync" : style.mode} initial={false} custom={ctx}>
+          <div
+            ref={layer}
+            className={`ap-layer${style.clip ? " is-clip" : ""}`}
+          >
+            <AnimatePresence
+              key={reduce ? "r" : "m"}
+              mode={reduce ? "sync" : style.mode}
+              initial={false}
+              custom={ctx}
+            >
               <motion.div
                 key={key}
                 className="ap-slide"
@@ -127,12 +184,19 @@ export function Approach({ dict, lang }: { dict: Dict; lang: Lang }) {
                 exit={reduce || key === "pre" ? undefined : "exit"}
               >
                 {style.edge && !reduce ? (
-                  <motion.i className={`ap-edge is-${st.dir > 0 ? "r" : "l"}`} aria-hidden="true" custom={ctx} variants={style.edge} />
+                  <motion.i
+                    className={`ap-edge is-${st.dir > 0 ? "r" : "l"}`}
+                    aria-hidden="true"
+                    custom={ctx}
+                    variants={style.edge}
+                  />
                 ) : null}
                 <div className="ap-stage" aria-hidden="true">
                   <Graphic k={i} lang={lang} />
                 </div>
-                <p className="db-appr-text ap-text">{motionStyle === 3 && !reduce ? <Words text={r.text} /> : r.text}</p>
+                <p className="db-appr-text ap-text">
+                  {!reduce ? <Words text={r.text} /> : r.text}
+                </p>
               </motion.div>
             </AnimatePresence>
           </div>

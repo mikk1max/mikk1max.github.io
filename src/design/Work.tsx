@@ -2,7 +2,12 @@
 
 import { useRef, useState } from "react";
 import type { Dict } from "@/content/en";
-import { flagship, projectById, typesOf, type FlagshipId } from "@/content/site";
+import {
+  flagship,
+  projectById,
+  typesOf,
+  type FlagshipId,
+} from "@/content/site";
 import { DeviceShowcase } from "@/components/DeviceShowcase";
 import { shots } from "@/content/shots";
 import { ProjectDialog } from "./ProjectDialog";
@@ -11,7 +16,15 @@ import { SectionHead } from "./primitives";
 type Open = (id: string, el: HTMLElement) => void;
 
 // Body, facts and actions of one project.
-function Facts({ id, dict, onOpen }: { id: FlagshipId; dict: Dict; onOpen: Open }) {
+function Facts({
+  id,
+  dict,
+  onOpen,
+}: {
+  id: FlagshipId;
+  dict: Dict;
+  onOpen: Open;
+}) {
   const t = dict.work.items[id];
   const p = projectById(id);
   const more = shots[id].screens > 1;
@@ -23,7 +36,11 @@ function Facts({ id, dict, onOpen }: { id: FlagshipId; dict: Dict; onOpen: Open 
       <dl className="db-facts">
         <div>
           <dt>{f.type}</dt>
-          <dd>{typesOf(p).map((t) => lab.types[t]).join(" + ")}</dd>
+          <dd>
+            {typesOf(p)
+              .map((t) => lab.types[t])
+              .join(" + ")}
+          </dd>
         </div>
         <div>
           <dt>{f.stack}</dt>
@@ -32,13 +49,22 @@ function Facts({ id, dict, onOpen }: { id: FlagshipId; dict: Dict; onOpen: Open 
       </dl>
       <div className="db-panel-actions">
         {p.url ? (
-          <a className="db-link" href={p.url} target="_blank" rel="noopener noreferrer">
+          <a
+            className="db-link"
+            href={p.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {dict.ui.visit}
             <span className="db-sr"> ({t.name})</span>
           </a>
         ) : null}
         {more ? (
-          <button type="button" className="db-panel-more" onClick={(e) => onOpen(id, e.currentTarget)}>
+          <button
+            type="button"
+            className="db-panel-more"
+            onClick={(e) => onOpen(id, e.currentTarget)}
+          >
             {dict.ui.viewer.open}
             <span className="db-sr"> ({t.name})</span>
           </button>
@@ -63,7 +89,12 @@ function WorkCards({ dict, onOpen }: { dict: Dict; onOpen: Open }) {
                 <Facts id={id} dict={dict} onOpen={onOpen} />
               </div>
               <div className="db-panel-view">
-                <DeviceShowcase id={id} alt={t.name} labels={dict.ui.viewer} priority={k === 0} />
+                <DeviceShowcase
+                  id={id}
+                  alt={t.name}
+                  labels={dict.ui.viewer}
+                  priority={k === 0}
+                />
               </div>
             </div>
           </li>
@@ -72,7 +103,6 @@ function WorkCards({ dict, onOpen }: { dict: Dict; onOpen: Open }) {
     </ul>
   );
 }
-
 
 export function Work({ dict }: { dict: Dict }) {
   const [open, setOpen] = useState<string | null>(null);
