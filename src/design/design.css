@@ -608,10 +608,8 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   gap: 0.5rem 1.75rem;
 }
 .db-hero-photo {
-  width: 6.5rem;
-  border: 1px solid var(--ink);
+  width: 7.5rem;
   line-height: 0;
-  overflow: hidden;
 }
 .db-hero-photo img {
   display: block;
@@ -645,11 +643,19 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
     grid-column: 6 / 10;
     justify-content: flex-start;
   }
+  .db-hero-foot {
+    position: relative;
+  }
+  .db-h1 {
+    position: relative;
+    z-index: 1;
+  }
   .db-hero-photo {
-    grid-column: 10 / -1;
-    grid-row: 1;
-    justify-self: end;
-    width: min(100%, 9.5rem);
+    /* the cut-out stands on the ticker below the hero and takes no room of its own */
+    position: absolute;
+    right: 0;
+    bottom: calc(clamp(2.5rem, 5vw, 5rem) * -1);
+    width: clamp(9rem, 15vw, 14rem);
   }
 }
 .db-ticker {
