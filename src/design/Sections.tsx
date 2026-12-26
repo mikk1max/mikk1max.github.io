@@ -124,7 +124,7 @@ export function Contact({ dict }: { dict: Dict }) {
         </a>
       </Rise>
       <div className="db-contact-actions">
-        <button type="button" className="db-btn" onClick={copy}>
+        <button type="button" className={`db-btn${copied ? " is-done" : ""}`} onClick={copy}>
           {copied ? dict.ui.copied : dict.ui.copy}
         </button>
         <a className="db-link" href={site.linkedin} target="_blank" rel="noopener noreferrer">

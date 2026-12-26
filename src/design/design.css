@@ -2203,3 +2203,251 @@ html[lang="uk"] .db {
     offset-distance: 25%;
   }
 }
+
+/* =====================================================================================
+   Interaction states: one system for every button, link and control.
+   Hover fills from the left (only where a real hover exists, never on touch), a press sinks
+   1px, keyboard focus gets a clear ring, disabled and busy are explicit, and reduced motion
+   turns the movement off but keeps every state readable.
+   ===================================================================================== */
+.db {
+  --t-fast: 0.16s;
+  --t-med: 0.34s;
+}
+
+/* primary button: solid accent, an ink fill sweeps in on hover */
+.db .db-btn {
+  position: relative;
+  background-color: var(--accent);
+  background-image: linear-gradient(var(--ink), var(--ink));
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 0% 100%;
+  color: var(--on-accent);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-size var(--t-med) var(--ease),
+    background-color var(--t-fast),
+    color var(--t-fast),
+    transform var(--t-fast) var(--ease);
+}
+.db .db-btn:hover {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+@media (hover: hover) {
+  .db .db-btn:hover {
+    background-size: 100% 100%;
+    color: var(--bg);
+  }
+}
+.db .db-btn:active {
+  transform: translateY(1px);
+  background-size: 100% 100%;
+  color: var(--bg);
+}
+/* quiet: outlined, for secondary actions and the small ones inside a list */
+.db .db-btn.is-quiet {
+  min-height: 2.75rem;
+  padding: 0.25rem 1.1rem;
+  background-color: transparent;
+  color: var(--ink);
+  border-width: 1px;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+.db .db-btn.is-quiet:hover {
+  background-color: transparent;
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .db .db-btn.is-quiet:hover {
+    color: var(--bg);
+  }
+}
+.db .db-btn.is-quiet:active {
+  color: var(--bg);
+}
+/* done: the action went through (for example the e-mail was copied) */
+.db .db-btn.is-done,
+.db .db-btn.is-done:hover {
+  background-color: var(--ink);
+  background-size: 100% 100%;
+  color: var(--bg);
+}
+/* disabled and busy */
+.db .db-btn:disabled,
+.db .db-btn[aria-disabled="true"] {
+  background-color: transparent;
+  background-size: 0% 100%;
+  border-color: var(--hair);
+  color: var(--muted);
+  cursor: not-allowed;
+  transform: none;
+  pointer-events: none;
+}
+.db .db-btn[aria-busy="true"] {
+  cursor: progress;
+  pointer-events: none;
+}
+.db .db-btn[aria-busy="true"]::after {
+  content: "";
+  width: 1em;
+  height: 1em;
+  margin-left: 0.7em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: db-spin 0.7s linear infinite;
+}
+@keyframes db-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* outlined controls: the same fill sweep, so every box-shaped control answers the pointer alike */
+.db .db-more,
+.db .db-filter button,
+.db .db-lang-btn,
+.db .theme-btn,
+.db .db-dlg-close,
+.db .db-dlg-arrow {
+  background-image: linear-gradient(var(--ink), var(--ink));
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 0% 100%;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-size var(--t-med) var(--ease),
+    background-color var(--t-fast),
+    color var(--t-fast),
+    transform var(--t-fast) var(--ease);
+}
+.db .db-more:hover,
+.db .db-filter button:hover,
+.db .db-lang-btn:hover,
+.db .theme-btn:hover,
+.db .db-dlg-close:hover,
+.db .db-dlg-arrow:hover {
+  background-color: transparent;
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .db .db-more:hover,
+  .db .db-filter button:hover,
+  .db .db-lang-btn:hover,
+  .db .theme-btn:hover,
+  .db .db-dlg-close:hover,
+  .db .db-dlg-arrow:hover {
+    background-size: 100% 100%;
+    color: var(--bg);
+  }
+}
+.db .db-more:active,
+.db .db-filter button:active,
+.db .db-lang-btn:active,
+.db .theme-btn:active,
+.db .db-dlg-close:active,
+.db .db-dlg-arrow:active {
+  transform: translateY(1px);
+  background-size: 100% 100%;
+  color: var(--bg);
+}
+.db .db-dlg-arrow:active {
+  transform: translateY(calc(1px));
+}
+.db .db-more:disabled,
+.db .db-filter button:disabled,
+.db .db-dlg-arrow:disabled,
+.db .db-lang-btn:disabled {
+  border-color: var(--hair);
+  color: var(--muted);
+  cursor: not-allowed;
+  background-size: 0% 100%;
+  transform: none;
+  pointer-events: none;
+}
+/* selected and open states keep their solid fill */
+.db .db-filter button[aria-pressed="true"],
+.db .db-lang-btn[aria-expanded="true"] {
+  background-color: var(--ink);
+  background-size: 0% 100%;
+  color: var(--bg);
+}
+
+/* text links and text buttons: the underline thickens and the colour warms, a press goes ink */
+.db .db-link,
+.db .db-panel-more {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.28em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--t-fast),
+    text-decoration-thickness var(--t-fast),
+    text-underline-offset var(--t-med) var(--ease);
+}
+@media (hover: hover) {
+  .db .db-link:hover,
+  .db .db-panel-more:hover {
+    color: var(--accent-ink);
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.2em;
+  }
+}
+.db .db-link:active,
+.db .db-panel-more:active {
+  color: var(--ink);
+  text-decoration-thickness: 4px;
+}
+.db .db-link[aria-disabled="true"],
+.db .db-panel-more:disabled {
+  color: var(--muted);
+  text-decoration-line: line-through;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* keyboard focus: one ring everywhere, on a contrasting offset so it is never lost */
+.db :where(a, button, [role="tab"], [role="radio"], summary):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.db .db-btn:focus-visible {
+  outline-color: var(--accent-ink);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+.db .db-dlg :where(a, button):focus-visible {
+  outline-color: var(--accent-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .db .db-btn,
+  .db .db-more,
+  .db .db-filter button,
+  .db .db-lang-btn,
+  .db .theme-btn,
+  .db .db-dlg-close,
+  .db .db-dlg-arrow,
+  .db .db-link,
+  .db .db-panel-more {
+    transition-duration: 0.01s;
+  }
+  .db .db-btn:active,
+  .db .db-more:active,
+  .db .db-filter button:active,
+  .db .db-lang-btn:active,
+  .db .theme-btn:active,
+  .db .db-dlg-close:active,
+  .db .db-dlg-arrow:active {
+    transform: none;
+  }
+  .db .db-btn[aria-busy="true"]::after {
+    animation-duration: 2s;
+  }
+}
