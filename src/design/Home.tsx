@@ -7,12 +7,12 @@ import { Chrome, type NavItem } from "./Chrome";
 import { extra } from "./copy";
 import { Hero } from "./Hero";
 import { ProjectIndex } from "./ProjectIndex";
-import { Approach, Experience, Proof, Services, Tools } from "./Interactive";
-import { Awards, Contact, Education } from "./Sections";
+import { Experience, Proof, Tools } from "./Interactive";
+import { Approach } from "./Approach";
+import { Contact, Education } from "./Sections";
+import { Services } from "./services";
 import { Pricing } from "./pricing";
 import { Work } from "./Work";
-import { VariantPanel, VariantProvider, VariantSlot } from "./variants/context";
-import "./variants/panel.css";
 
 export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
   const items: NavItem[] = [
@@ -23,7 +23,6 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
     { id: "tools", label: dict.stack.title },
     { id: "proof", label: dict.proof.title },
     { id: "education", label: dict.education.title },
-    { id: "awards", label: dict.awards.title },
     { id: "projects", label: dict.projects.title },
     { id: "pricing", label: extra[lang].start },
     { id: "contact", label: dict.nav.contact },
@@ -53,57 +52,38 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
   }, [lang]);
 
   return (
-    <VariantProvider>
-      <div className="db" id="top">
-        <a className="db-skip" href="#main">
-          {dict.ui.skip}
-        </a>
-        <div className="db-cols" aria-hidden="true">
-          {Array.from({ length: 12 }, (_, i) => (
-            <i key={i} />
-          ))}
-        </div>
-        <Chrome lang={lang} dict={dict} items={items} active={active} />
-        <main id="main" className="db-main">
-          <Hero dict={dict} />
-          <Work dict={dict} />
-          <VariantSlot
-            section="approach"
-            current={Approach}
-            dict={dict}
-            lang={lang}
-          />
-          <VariantSlot
-            section="services"
-            current={Services}
-            dict={dict}
-            lang={lang}
-          />
-          <Experience dict={dict} />
-          <Tools dict={dict} />
-          <Proof dict={dict} />
-          <Education dict={dict} lang={lang} />
-          <VariantSlot
-            section="recognition"
-            current={Awards}
-            dict={dict}
-            lang={lang}
-          />
-          <ProjectIndex dict={dict} />
-          <Pricing dict={dict} lang={lang} />
-          <Contact dict={dict} />
-        </main>
-        <footer className="db-foot">
-          <div className="db-foot-in">
-            <p>{dict.footer.rights}</p>
-            <p>{extra[lang].built}</p>
-            <a className="db-link" href="#top">
-              {dict.footer.top}
-            </a>
-          </div>
-        </footer>
-        <VariantPanel />
+    <div className="db" id="top">
+      <a className="db-skip" href="#main">
+        {dict.ui.skip}
+      </a>
+      <div className="db-cols" aria-hidden="true">
+        {Array.from({ length: 12 }, (_, i) => (
+          <i key={i} />
+        ))}
       </div>
-    </VariantProvider>
+      <Chrome lang={lang} dict={dict} items={items} active={active} />
+      <main id="main" className="db-main">
+        <Hero dict={dict} />
+        <Work dict={dict} />
+        <Approach dict={dict} lang={lang} />
+        <Services dict={dict} lang={lang} />
+        <Experience dict={dict} />
+        <Tools dict={dict} />
+        <Proof dict={dict} />
+        <Education dict={dict} lang={lang} />
+        <ProjectIndex dict={dict} />
+        <Pricing dict={dict} lang={lang} />
+        <Contact dict={dict} />
+      </main>
+      <footer className="db-foot">
+        <div className="db-foot-in">
+          <p>{dict.footer.rights}</p>
+          <p>{extra[lang].built}</p>
+          <a className="db-link" href="#top">
+            {dict.footer.top}
+          </a>
+        </div>
+      </footer>
+    </div>
   );
 }

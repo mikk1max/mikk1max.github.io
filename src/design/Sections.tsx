@@ -5,7 +5,7 @@ import { Fragment, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import { credentials } from "@/content/credentials";
 import { site, type Lang } from "@/content/site";
-import { VariantSlot } from "./variants/context";
+import { DocSpread } from "./docs/DocSpread";
 import { Rise, Rule, SectionHead, Split } from "./primitives";
 
 type Entry = { id: string; name: string; detail: string; when: string; moved?: string };
@@ -67,10 +67,6 @@ function EntryList({ title, items, id, dict }: { title: string; items: readonly 
   );
 }
 
-function CertsCurrent({ dict }: { dict: Dict }) {
-  return <EntryList id="edu-cert" title={dict.education.certificates.title} items={dict.education.certificates.items} dict={dict} />;
-}
-
 export function Education({ dict, lang }: { dict: Dict; lang: Lang }) {
   const e = dict.education;
   const m = dict.languages;
@@ -78,7 +74,8 @@ export function Education({ dict, lang }: { dict: Dict; lang: Lang }) {
     <section id="education" className="db-section" aria-labelledby="education-title">
       <SectionHead id="education" title={e.title} />
       <EntryList id="edu-uni" title={e.universities.title} items={e.universities.items} dict={dict} />
-      <VariantSlot section="certs" current={CertsCurrent} dict={dict} lang={lang} />
+      <DocSpread id="edu-cert" title={e.certificates.title} items={e.certificates.items} dict={dict} lang={lang} />
+      <DocSpread id="edu-award" title={dict.awards.title} items={dict.awards.items} dict={dict} lang={lang} />
       <div className="db-edu-block">
         <h3 className="db-h3 db-edu-sub" id="edu-lang">
           {m.title}
@@ -92,48 +89,6 @@ export function Education({ dict, lang }: { dict: Dict; lang: Lang }) {
           ))}
         </ul>
       </div>
-    </section>
-  );
-}
-
-// Awards and publications live in one list. Add an entry to `awards.items` in the dictionaries (and,
-// optionally, a scan or PDF in src/content/credentials.ts) and a new card appears.
-export function Awards({ dict }: { dict: Dict }) {
-  const r = dict.awards;
-  return (
-    <section id="awards" className="db-section" aria-labelledby="awards-title">
-      <SectionHead id="awards" title={r.title} />
-      <ul className="db-awards">
-        {r.items.map((e) => {
-          const c = credentials[e.id];
-          return (
-            <li key={e.id} className="db-award">
-              {c?.image ? (
-                <span className="db-award-doc">
-                  <Image src={c.image} alt="" width={640} height={450} sizes="(min-width: 900px) 24rem, 90vw" />
-                </span>
-              ) : null}
-              <p className="db-edu-when">
-                {e.kind} · {e.when}
-              </p>
-              <h3 className="db-award-name">{e.name}</h3>
-              <p className="db-edu-detail">{e.detail}</p>
-              {c?.online ? (
-                <a className="db-link" href={c.online} target="_blank" rel="noopener noreferrer">
-                  {dict.ui.viewer.online}
-                  <span className="db-sr"> ({e.name})</span>
-                </a>
-              ) : null}
-              {c?.pdf ? (
-                <a className="db-link" href={c.pdf} target="_blank" rel="noopener noreferrer">
-                  {dict.ui.viewer.pdf}
-                  <span className="db-sr"> ({e.name})</span>
-                </a>
-              ) : null}
-            </li>
-          );
-        })}
-      </ul>
     </section>
   );
 }

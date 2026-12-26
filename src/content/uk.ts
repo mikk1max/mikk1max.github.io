@@ -284,7 +284,7 @@ const uk: Dict = {
     ],
   },
   awards: {
-    title: "Досягнення",
+    title: "Нагорода і публікація",
     items: [
       { id: "award-komora", kind: "Нагорода", name: "Certificate of Appreciation", detail: "Spilna Komora | Ecological News", when: "вер. 2025" },
       {

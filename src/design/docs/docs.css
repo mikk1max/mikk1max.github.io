@@ -1,0 +1,178 @@
+/* Document spread and viewer. Everything is scoped under .db and prefixed ds-. */
+
+.db .ds-th {
+  display: block;
+  flex: 0 0 auto;
+  width: fit-content;
+  height: var(--th, 6rem);
+  border: 1px solid var(--hair);
+  background: #fff;
+}
+.db .ds-th img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.db .ds-th.is-wide {
+  width: calc(var(--th, 6rem) * 1.4);
+}
+.db .ds-th.is-wide img {
+  width: 100%;
+  object-fit: contain;
+}
+.db .ds-cover {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5em;
+  width: calc(var(--th, 6rem) * 0.72);
+  height: var(--th, 6rem);
+  padding: calc(var(--th, 6rem) * 0.08);
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: calc(var(--th, 6rem) * 0.085);
+  overflow: hidden;
+}
+.db .ds-cover-who {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.02;
+  hyphens: auto;
+}
+.db .ds-cover-year {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.9em;
+  line-height: 0.9;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.db .ds-row {
+  --th: clamp(7.5rem, 15vw, 13rem);
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  padding: 1.5rem 0 1.1rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hair) transparent;
+}
+.db .ds-row.is-set {
+  gap: 0;
+}
+.db .ds-card {
+  position: relative;
+  flex: 0 0 auto;
+  display: block;
+  text-align: left;
+}
+.db .ds-card:focus-visible {
+  outline: none;
+}
+.db .ds-card:focus-visible .ds-lift {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.db .ds-lift {
+  position: relative;
+  display: block;
+  width: max-content;
+  clip-path: inset(-2rem -0.5rem -1rem -2rem);
+  transition:
+    transform 0.45s var(--ease),
+    clip-path 0.5s var(--ease);
+}
+.db .ds-row.is-set .ds-lift {
+  box-shadow: -12px 0 18px -12px rgb(0 0 0 / 0.4);
+}
+.db .ds-lift > * {
+  display: block;
+}
+.db .ds-card:hover .ds-lift {
+  transform: translateY(-0.4rem);
+}
+/* in the spread a stand-in reads like a spine: the issuer runs up its left edge */
+.db .ds .ds-cover {
+  flex-direction: row;
+  align-items: stretch;
+}
+.db .ds .ds-cover-who {
+  display: block;
+  max-height: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 1.25em;
+}
+.db .ds .ds-cover-year {
+  align-self: flex-end;
+}
+
+.db .ds-row {
+  --th: clamp(7rem, 13vw, 11.5rem);
+}
+.db .ds {
+  border-top: 1px solid var(--hair);
+}
+.db .ds-caption {
+  display: grid;
+  gap: 0.15rem;
+  min-height: 3.4rem;
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.db .ds-caption strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+/* ---------- document dialog ---------- */
+.db .ds-dlg {
+  width: min(64rem, calc(100% - 1.5rem));
+}
+.db .ds-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  background: var(--shade);
+}
+.db .ds-scan {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(64svh, 46rem);
+  border: 1px solid var(--hair);
+  background: #fff;
+  object-fit: contain;
+}
+.db .ds-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+.db .ds-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}

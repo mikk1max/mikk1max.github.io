@@ -12,30 +12,8 @@ export const serviceTech: string[][] = [
   ["Git", "TypeScript", "ESLint", "Prettier", "@docs", "@review"],
 ];
 
-// Projects that show each service in practice. Only projects with screenshots (they open in the
-// project dialog), never the confidential B2B ones.
-export const serviceProof: string[][] = [
-  ["frekwencjomat", "hourflow"],
-  ["genichesk", "bilozerka", "vitadent"],
-  ["fitplan", "repair", "hourflow"],
-  ["bilozerka", "vitadent", "genichesk"],
-];
-
 export const techName = (t: string, lang: Lang) => {
   if (!t.startsWith("@")) return t;
   const w = strings[lang].words;
   return t === "@a11y" ? w.a11y : t === "@docs" ? w.docs : w.review;
 };
-
-// Every technology once, interleaving the services so neighbours in a list belong to different ones.
-export const allTech = (() => {
-  const out: string[] = [];
-  const longest = Math.max(...serviceTech.map((l) => l.length));
-  for (let i = 0; i < longest; i++) {
-    for (const list of serviceTech) {
-      const t = list[i];
-      if (t && !out.includes(t)) out.push(t);
-    }
-  }
-  return out;
-})();
