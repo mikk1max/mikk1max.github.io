@@ -77,6 +77,11 @@ const pl: Dict = {
         kicker: "Ewidencja godzin i zarobków, 2026",
         body: "Liczy godziny, zarobki netto i nadgodziny w okresach rozliczeniowych dla osób na umowie o pracę. Aplikacja webowa w React i aplikacja React Native (Expo) działają na jednym backendzie Supabase. Produkt, UX i kod są moje, a aktualizacje wynikają z opinii użytkowników.",
       },
+      repair: {
+        name: "Portal Repair & Reuse",
+        kicker: "Platforma społeczna, 2025",
+        body: "Platforma gospodarki obiegu zamkniętego organizacji Ecological News. Prowadziłem zespół do 10 programistów i projektantów i odpowiadałem za architekturę: backend, frontend, bazę danych i panel administracyjny.",
+      },
       fitplan: {
         name: "FitPlan",
         kicker: "Aplikacja z planem treningowym, 2026",

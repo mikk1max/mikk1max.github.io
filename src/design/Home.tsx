@@ -5,6 +5,7 @@ import type { Dict } from "@/content/en";
 import type { Lang } from "@/content/site";
 import { Chrome, type NavItem } from "./Chrome";
 import { extra } from "./copy";
+import { BtnStyle } from "./btnstyle";
 import { Hero } from "./Hero";
 import { ProjectIndex } from "./ProjectIndex";
 import { Experience, Proof, Tools } from "./Interactive";
@@ -71,7 +72,7 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
         <Tools dict={dict} />
         <Proof dict={dict} />
         <Education dict={dict} lang={lang} />
-        <ProjectIndex dict={dict} />
+        <ProjectIndex dict={dict} lang={lang} />
         <Pricing dict={dict} lang={lang} />
         <Contact dict={dict} />
       </main>
@@ -84,6 +85,7 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
           </a>
         </div>
       </footer>
+      <BtnStyle />
     </div>
   );
 }

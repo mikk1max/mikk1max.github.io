@@ -52,7 +52,20 @@ function Stop({
       <div className="db-tl-body">
         <h3 className="db-h3">
           {x.role}
-          <span className="db-exp-org">{x.org}</span>
+          <span className="db-exp-org">
+            {x.org.startsWith("Iterators") ? (
+              <a
+                className="db-inline-link"
+                href="https://www.iteratorshq.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {x.org}
+              </a>
+            ) : (
+              x.org
+            )}
+          </span>
         </h3>
         <p className="db-exp-text">{x.text}</p>
       </div>

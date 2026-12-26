@@ -294,7 +294,7 @@ export const projects: Project[] = [
 export const projectById = (id: string) => projects.find((p) => p.id === id)!;
 
 // The projects shown as large cards, in this order.
-export const flagship = ["frekwencjomat", "hourflow", "fitplan", "vitadent", "genichesk"] as const;
+export const flagship = ["frekwencjomat", "hourflow", "repair", "vitadent", "bilozerka"] as const;
 export type FlagshipId = (typeof flagship)[number];
 
 // The hero composition: one wide screen and three phones.

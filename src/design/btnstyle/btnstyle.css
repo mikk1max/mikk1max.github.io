@@ -1,0 +1,259 @@
+.bs-panel {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2147483000;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  background: #0e1018;
+  color: #f2f3f7;
+  border-radius: 0.6rem;
+  font:
+    500 12px/1.2 system-ui,
+    sans-serif;
+  box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.5);
+}
+.bs-head,
+.bs-row button {
+  all: unset;
+  cursor: pointer;
+}
+.bs-head {
+  font-weight: 700;
+  padding: 0.2rem 0.3rem;
+}
+.bs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  max-width: 17rem;
+}
+.bs-row button {
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.3rem;
+  background: rgb(255 255 255 / 0.1);
+}
+.bs-row button[aria-pressed="true"] {
+  background: #f2f3f7;
+  color: #0e1018;
+}
+.bs-head:focus-visible,
+.bs-row button:focus-visible {
+  outline: 2px solid #9db0ff;
+}
+
+/* Global button reaction styles (temporary choice, see src/design/btnstyle). 1 = the default in design.css. */
+
+html[data-btn="2"] .db .db-btn,
+html[data-btn="2"] .db .db-more,
+html[data-btn="2"] .db .db-filter button,
+html[data-btn="2"] .db .db-lang-btn,
+html[data-btn="2"] .db .theme-btn,
+html[data-btn="2"] .db .db-dlg-close,
+html[data-btn="2"] .db .db-dlg-arrow {
+  background-image: none;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition:
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease),
+    background-color var(--t-fast),
+    color var(--t-fast);
+}
+html[data-btn="2"] .db .db-btn:hover,
+html[data-btn="2"] .db .db-more:hover,
+html[data-btn="2"] .db .db-filter button:hover,
+html[data-btn="2"] .db .db-lang-btn:hover,
+html[data-btn="2"] .db .theme-btn:hover,
+html[data-btn="2"] .db .db-dlg-close:hover,
+html[data-btn="2"] .db .db-dlg-arrow:hover {
+  background-image: none;
+  color: inherit;
+}
+html[data-btn="2"] .db .db-btn:hover {
+  color: var(--on-accent);
+}
+@media (hover: hover) {
+  html[data-btn="2"] .db .db-btn:hover,
+  html[data-btn="2"] .db .db-more:hover,
+  html[data-btn="2"] .db .db-filter button:hover,
+  html[data-btn="2"] .db .db-lang-btn:hover,
+  html[data-btn="2"] .db .theme-btn:hover,
+  html[data-btn="2"] .db .db-dlg-close:hover,
+  html[data-btn="2"] .db .db-dlg-arrow:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+    background-size: 0% 100%;
+  }
+}
+html[data-btn="2"] .db .db-btn:active,
+html[data-btn="2"] .db .db-more:active,
+html[data-btn="2"] .db .db-filter button:active,
+html[data-btn="2"] .db .db-lang-btn:active,
+html[data-btn="2"] .db .theme-btn:active,
+html[data-btn="2"] .db .db-dlg-close:active,
+html[data-btn="2"] .db .db-dlg-arrow:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+  background-image: none;
+  color: inherit;
+}
+html[data-btn="2"] .db .db-btn:active {
+  color: var(--on-accent);
+}
+html[data-btn="2"] .db .db-filter button[aria-pressed="true"],
+html[data-btn="2"] .db .db-lang-btn[aria-expanded="true"] {
+  color: var(--bg);
+}
+
+html[data-btn="3"] .db .db-btn,
+html[data-btn="3"] .db .db-more,
+html[data-btn="3"] .db .db-filter button,
+html[data-btn="3"] .db .db-lang-btn,
+html[data-btn="3"] .db .theme-btn,
+html[data-btn="3"] .db .db-dlg-close,
+html[data-btn="3"] .db .db-dlg-arrow {
+  background-image: none;
+  transition:
+    background-color var(--t-fast),
+    color var(--t-fast),
+    border-color var(--t-fast),
+    transform var(--t-fast) var(--ease);
+}
+@media (hover: hover) {
+  html[data-btn="3"] .db .db-btn:hover {
+    background-color: transparent;
+    color: var(--ink);
+  }
+  html[data-btn="3"] .db .db-more:hover,
+  html[data-btn="3"] .db .db-filter button:hover,
+  html[data-btn="3"] .db .db-lang-btn:hover,
+  html[data-btn="3"] .db .theme-btn:hover,
+  html[data-btn="3"] .db .db-dlg-close:hover,
+  html[data-btn="3"] .db .db-dlg-arrow:hover,
+  html[data-btn="3"] .db .db-btn.is-quiet:hover {
+    background-color: transparent;
+    border-color: var(--accent-ink);
+    color: var(--accent-ink);
+  }
+}
+html[data-btn="3"] .db .db-btn:active {
+  background-color: var(--shade);
+  color: var(--ink);
+  transform: scale(0.98);
+  background-image: none;
+}
+html[data-btn="3"] .db .db-more:active,
+html[data-btn="3"] .db .db-filter button:active,
+html[data-btn="3"] .db .db-lang-btn:active,
+html[data-btn="3"] .db .theme-btn:active,
+html[data-btn="3"] .db .db-dlg-close:active,
+html[data-btn="3"] .db .db-dlg-arrow:active,
+html[data-btn="3"] .db .db-btn.is-quiet:active {
+  background-color: var(--shade);
+  border-color: var(--ink);
+  color: var(--ink);
+  transform: scale(0.98);
+  background-image: none;
+}
+html[data-btn="3"] .db .db-filter button[aria-pressed="true"],
+html[data-btn="3"] .db .db-lang-btn[aria-expanded="true"] {
+  color: var(--bg);
+}
+
+html[data-btn="4"] .db .db-btn,
+html[data-btn="4"] .db .db-more,
+html[data-btn="4"] .db .db-filter button,
+html[data-btn="4"] .db .db-lang-btn,
+html[data-btn="4"] .db .theme-btn,
+html[data-btn="4"] .db .db-dlg-close,
+html[data-btn="4"] .db .db-dlg-arrow {
+  background-image: none;
+  transition:
+    background-color var(--t-fast),
+    color var(--t-fast),
+    transform var(--t-fast) var(--ease);
+}
+@media (hover: hover) {
+  html[data-btn="4"] .db .db-btn:hover {
+    background-color: var(--accent-ink);
+    color: #fff;
+  }
+  html[data-btn="4"] .db .db-more:hover,
+  html[data-btn="4"] .db .db-filter button:hover,
+  html[data-btn="4"] .db .db-lang-btn:hover,
+  html[data-btn="4"] .db .theme-btn:hover,
+  html[data-btn="4"] .db .db-dlg-close:hover,
+  html[data-btn="4"] .db .db-dlg-arrow:hover,
+  html[data-btn="4"] .db .db-btn.is-quiet:hover {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+}
+html[data-btn="4"] .db .db-btn:active {
+  background-color: var(--ink);
+  color: var(--bg);
+  transform: translateY(1px);
+  background-image: none;
+}
+html[data-btn="4"] .db .db-more:active,
+html[data-btn="4"] .db .db-filter button:active,
+html[data-btn="4"] .db .db-lang-btn:active,
+html[data-btn="4"] .db .theme-btn:active,
+html[data-btn="4"] .db .db-dlg-close:active,
+html[data-btn="4"] .db .db-dlg-arrow:active,
+html[data-btn="4"] .db .db-btn.is-quiet:active {
+  background-color: var(--accent-ink);
+  color: #fff;
+  transform: translateY(1px);
+  background-image: none;
+}
+html[data-btn="4"] .db .db-filter button[aria-pressed="true"],
+html[data-btn="4"] .db .db-lang-btn[aria-expanded="true"] {
+  color: var(--bg);
+}
+
+html[data-btn="5"] .db .db-btn,
+html[data-btn="5"] .db .db-more,
+html[data-btn="5"] .db .db-filter button,
+html[data-btn="5"] .db .db-lang-btn,
+html[data-btn="5"] .db .theme-btn,
+html[data-btn="5"] .db .db-dlg-close,
+html[data-btn="5"] .db .db-dlg-arrow {
+  background-image: linear-gradient(var(--ink), var(--ink));
+  background-position: 0 100%;
+  background-size: 100% 0%;
+  transition:
+    background-size 0.4s var(--ease),
+    background-color var(--t-fast),
+    color var(--t-fast),
+    transform var(--t-fast) var(--ease);
+}
+@media (hover: hover) {
+  html[data-btn="5"] .db .db-btn:hover,
+  html[data-btn="5"] .db .db-more:hover,
+  html[data-btn="5"] .db .db-filter button:hover,
+  html[data-btn="5"] .db .db-lang-btn:hover,
+  html[data-btn="5"] .db .theme-btn:hover,
+  html[data-btn="5"] .db .db-dlg-close:hover,
+  html[data-btn="5"] .db .db-dlg-arrow:hover {
+    background-size: 100% 100%;
+    color: var(--bg);
+  }
+}
+html[data-btn="5"] .db .db-btn:active,
+html[data-btn="5"] .db .db-more:active,
+html[data-btn="5"] .db .db-filter button:active,
+html[data-btn="5"] .db .db-lang-btn:active,
+html[data-btn="5"] .db .theme-btn:active,
+html[data-btn="5"] .db .db-dlg-close:active,
+html[data-btn="5"] .db .db-dlg-arrow:active {
+  background-size: 100% 100%;
+  color: var(--bg);
+  transform: translateY(2px);
+}
+html[data-btn="5"] .db .db-filter button[aria-pressed="true"],
+html[data-btn="5"] .db .db-lang-btn[aria-expanded="true"] {
+  background-size: 0% 0%;
+  color: var(--bg);
+}

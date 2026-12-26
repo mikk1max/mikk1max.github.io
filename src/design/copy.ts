@@ -8,6 +8,7 @@ export const extra: Record<
     nav: string;
     projects: string;
     start: string;
+    statusTip: { live: string; building: string; delivered: string };
     stages: {
       brief: string;
       design: string;
@@ -19,6 +20,7 @@ export const extra: Record<
   }
 > = {
   en: {
+    statusTip: { live: "A public site you can open now.", building: "Still being built. A preview may already be online.", delivered: "Finished and handed over. Not public, so there is nothing to open." },
     built: "Built with Next.js. Set in Sofia Sans Condensed and Golos Text.",
     nav: "Sections",
     projects: "Projects",
@@ -33,6 +35,7 @@ export const extra: Record<
     },
   },
   pl: {
+    statusTip: { live: "Publiczna strona, którą można otworzyć.", building: "Wciąż w budowie. Podgląd może już być online.", delivered: "Skończony i przekazany. Nie jest publiczny, więc nie ma czego otworzyć." },
     built: "Zbudowane w Next.js. Skład: Sofia Sans Condensed i Golos Text.",
     nav: "Sekcje",
     projects: "Projekty",
@@ -47,6 +50,7 @@ export const extra: Record<
     },
   },
   uk: {
+    statusTip: { live: "Публічний сайт, який можна відкрити.", building: "Ще в розробці. Попередній перегляд може бути вже онлайн.", delivered: "Завершено й передано. Не публічний, тож відкривати нічого." },
     built: "Зроблено на Next.js. Шрифти: Sofia Sans Condensed і Golos Text.",
     nav: "Розділи",
     projects: "Проєкти",
