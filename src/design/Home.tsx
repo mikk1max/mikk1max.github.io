@@ -40,9 +40,16 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
       { rootMargin: "-45% 0px -50% 0px" },
     );
     els.forEach((el) => io.observe(el));
+    // Before the first section reaches the middle of the screen nothing is current; from then on the
+    // first section is current until the observer reports a later one.
     const top = () => {
-      if (window.scrollY < window.innerHeight * 0.4) setActive("");
+      const first = els[0];
+      if (!first) return;
+      const before =
+        first.getBoundingClientRect().top > window.innerHeight * 0.5;
+      setActive((a) => (before ? "" : a === "" ? first.id : a));
     };
+    top();
     window.addEventListener("scroll", top, { passive: true });
     return () => {
       io.disconnect();
