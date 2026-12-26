@@ -102,6 +102,7 @@ export function Hero({ dict }: { dict: Dict }) {
           </p>
           <p className="db-status-line">{dict.hero.status}</p>
         </Rise>
+        {site.photo ? <HeroPhoto src={site.photo} /> : null}
         <Rise delay={0.65} className="db-hero-actions">
           <Magnetic>
             <a className="db-btn" href={`mailto:${site.email}`}>
@@ -113,10 +114,7 @@ export function Hero({ dict }: { dict: Dict }) {
           </a>
         </Rise>
       </div>
-      <div className="db-ticker-wrap">
-        {site.photo ? <HeroPhoto src={site.photo} /> : null}
-        <Ticker />
-      </div>
+      <Ticker />
     </section>
   );
 }

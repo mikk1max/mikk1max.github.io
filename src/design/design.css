@@ -571,7 +571,8 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 .db-hero {
   display: flex;
   flex-direction: column;
-  min-height: calc(100svh - var(--bar-h));
+  /* fills the screen, but never stretches on very tall ones */
+  min-height: min(calc(100svh - var(--bar-h)), 58rem);
   padding-top: 1.6rem;
 }
 .db-status-line {
@@ -635,14 +636,10 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
     justify-content: flex-start;
   }
 }
-.db-ticker-wrap {
-  position: relative;
-  margin-top: auto;
-  margin-inline: calc(var(--gut) * -1);
-}
 .db-ticker {
   position: relative;
   z-index: 3;
+  margin-inline: calc(var(--gut) * -1);
   overflow: clip;
   background: var(--accent);
   color: var(--on-accent);
@@ -2572,16 +2569,18 @@ html[lang="uk"] .db {
    --sc (scroll) and --mx / --my (pointer) are set by HeroPhoto. The orange silhouette only shifts a little. */
 .db-hero-foot {
   position: relative;
+  margin-top: auto; /* extra height goes above the foot, so the foot, the portrait and the ticker stay together */
 }
 .db-h1 {
   position: relative;
   z-index: 1;
 }
 .db-hero-photo {
+  --lift: clamp(2.5rem, 5vw, 5rem); /* the foot's bottom margin, down to the ticker */
   position: absolute;
-  right: var(--gut);
-  /* it stands on the ticker: its cut edge is hidden 1.5rem behind it, whatever the height of the hero */
-  bottom: calc(100% - 1.5rem);
+  right: 0;
+  /* it stands on the ticker: its cut edge is hidden 1.5rem behind it */
+  bottom: calc((var(--lift) + 1.5rem) * -1);
   width: clamp(8rem, 15vw, 14rem);
   line-height: 0;
   pointer-events: none;
