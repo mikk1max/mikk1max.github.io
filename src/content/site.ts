@@ -376,7 +376,7 @@ export const projects: Project[] = [
     status: "delivered",
     kind: "study",
     type: "mobile",
-    role: "sole",
+    role: "member",
     stack: [
       "React Native",
       "Expo",

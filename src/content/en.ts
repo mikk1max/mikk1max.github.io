@@ -120,7 +120,7 @@ const en = {
       repair: { name: "Repair & Reuse Portal", text: "A circular-economy platform for the NGO Ecological News, built by a team of up to 10 that I led." },
       b2bTrade: { name: "B2B wholesale website", text: "A company website for a US wholesale trading business, built from scratch with the client. The client is kept confidential." },
       b2bFinance: { name: "B2B trade-finance website", text: "A company website for a US trade-finance business, from brief to launch. The client is kept confidential." },
-      rent: { name: "RENT & WEAR", text: "A clothing rental app on React Native and Firebase, released as an Android build. Study project." },
+      rent: { name: "RENT & WEAR", text: "A clothing rental app on React Native and Firebase, released as an Android build. Our engineering thesis, built with one other developer." },
       cv: { name: "CV Generator", text: "A MERN app for building CVs, with JWT authentication. University project." },
       spendy: { name: "Spendy: Money Guard", text: "A personal finance tracker with Redux state and validated forms. Bootcamp team project." },
       yachtjet: { name: "YachtJet", text: "A yacht charter landing page. Study project where I was the team lead." },

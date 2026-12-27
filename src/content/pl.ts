@@ -122,7 +122,7 @@ const pl: Dict = {
       repair: { name: "Portal Naprawa i Ponowne Użycie", text: "Platforma gospodarki obiegu zamkniętego dla organizacji Ecological News, tworzona przez zespół do 10 osób, który prowadziłem." },
       b2bTrade: { name: "Strona B2B: handel hurtowy", text: "Strona firmowa amerykańskiej firmy handlu hurtowego, zbudowana od zera we współpracy z klientem. Dane klienta są poufne." },
       b2bFinance: { name: "Strona B2B: finansowanie handlu", text: "Strona firmowa amerykańskiej firmy z branży finansowania handlu, od briefu do startu. Dane klienta są poufne." },
-      rent: { name: "RENT & WEAR", text: "Aplikacja do wypożyczania ubrań w React Native i Firebase, wydana jako build na Androida. Projekt edukacyjny." },
+      rent: { name: "RENT & WEAR", text: "Aplikacja do wypożyczania ubrań w React Native i Firebase, wydana jako build na Androida. Nasza praca inżynierska, zrobiona z jednym innym developerem." },
       cv: { name: "CV Generator", text: "Aplikacja MERN do tworzenia CV z uwierzytelnianiem JWT. Projekt uczelniany." },
       spendy: { name: "Spendy: Money Guard", text: "Aplikacja do kontroli finansów ze stanem w Redux i walidacją formularzy. Projekt zespołowy z bootcampu." },
       yachtjet: { name: "YachtJet", text: "Landing page czarteru jachtów. Projekt edukacyjny, w którym byłem team leadem." },
