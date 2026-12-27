@@ -40,7 +40,7 @@ const en = {
   hero: {
     title: "Mobile apps and websites, from brief to launch.",
     context:
-      "I’m Maksym Shepeta, a React and React Native developer in Warsaw. I build client projects on my own, have led a team of up to 10, and ship production mobile code at Iterators.",
+      "I’m Maksym Shepeta, a React and React Native developer in Warsaw. I build client projects on my own, have led a team of up to 10, and work on production mobile projects at Iterators.",
     primary: "Email me",
     secondary: "See the work",
     status: "Open to client projects and a full-time role.",
@@ -68,12 +68,12 @@ const en = {
       frekwencjomat: {
         name: "Frekwencjomat",
         kicker: "Attendance tracker, 2026",
-        body: "A free app for students of post-secondary and extramural schools: session schedule, attendance marking and attendance per subject in hours and as a percentage. I designed and built it alone: a React web app (installable PWA) and a React Native iOS app on one Supabase backend.",
+        body: "A free app for students of post-secondary and extramural schools: class schedule, attendance marking and attendance per subject. I built it alone: a React PWA and a React Native iOS app on one Supabase backend.",
       },
       hourflow: {
         name: "HourFlow",
         kicker: "Hours and earnings tracker, 2026",
-        body: "Tracks hours, net pay and overtime across settlement periods for people on Polish employment contracts. A React web app and a React Native (Expo) app share one Supabase backend. Product, UX and code are mine, and updates follow user feedback.",
+        body: "Tracks hours, net pay and overtime across settlement periods for people on Polish employment contracts. A React web app and a React Native app share one Supabase backend. Product, UX and code are mine.",
       },
       repair: {
         name: "Repair & Reuse Portal",
@@ -155,7 +155,7 @@ const en = {
       },
       {
         name: "Team member",
-        text: "In an agile team I ship features in a production React Native app, work alongside senior developers and follow the team’s code review standards.",
+        text: "In an agile team I ship features in production React Native apps across different projects, work alongside senior developers and follow the team’s code review standards.",
         proof: "Iterators Mobile",
       },
     ],
@@ -193,14 +193,14 @@ const en = {
         org: "Iterators Mobile",
         when: "Dec 2025 to present",
         where: "Warsaw, hybrid",
-        text: "I ship features in a production cross-platform mobile app as part of an agile team. I work alongside senior developers and follow the team’s code review and quality standards.",
+        text: "I ship features in production cross-platform mobile apps across different projects as part of an agile team. I work alongside senior developers and follow the team’s code review and quality standards.",
       },
       {
         role: "React Developer, freelance",
         org: "Independent",
         when: "May 2025 to present",
         where: "Poland, remote",
-        text: "I work with clients on my own, from the first call to launch. So far: two public-sector portals, a dental clinic site with an admin panel, two sites for US B2B companies and a mobile app.",
+        text: "I work with clients on my own, from the first call to launch: websites, web apps and mobile apps for clients in different industries.",
       },
       {
         role: "Lead Full Stack Web Developer",

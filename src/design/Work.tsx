@@ -44,7 +44,7 @@ function Facts({
         </div>
         <div>
           <dt>{f.stack}</dt>
-          <dd>{p.stack.join(", ")}</dd>
+          <dd>{p.stack.slice(0, 7).join(", ")}</dd>
         </div>
       </dl>
       <div className="db-panel-actions">

@@ -42,7 +42,7 @@ const pl: Dict = {
   hero: {
     title: "Aplikacje mobilne i strony internetowe, od briefu do wdrożenia.",
     context:
-      "Jestem Maksym Shepeta, programista React i React Native z Warszawy. Samodzielnie realizuję projekty dla klientów, prowadziłem zespół do 10 osób, a w Iterators rozwijam produkcyjną aplikację mobilną.",
+      "Jestem Maksym Shepeta, programista React i React Native z Warszawy. Samodzielnie realizuję projekty dla klientów, prowadziłem zespół do 10 osób, a w Iterators pracuję przy produkcyjnych projektach mobilnych.",
     primary: "Napisz do mnie",
     secondary: "Zobacz realizacje",
     status: "Otwarty na zlecenia i pracę na etacie.",
@@ -70,12 +70,12 @@ const pl: Dict = {
       frekwencjomat: {
         name: "Frekwencjomat",
         kicker: "Aplikacja do śledzenia frekwencji, 2026",
-        body: "Darmowa aplikacja dla słuchaczy szkół policealnych i zaocznych: plan zjazdów, zaznaczanie obecności i frekwencja z każdego przedmiotu w godzinach i procentach. Zaprojektowałem i zbudowałem ją sam: aplikacja webowa w React (instalowalna PWA) i aplikacja iOS w React Native na jednym backendzie Supabase.",
+        body: "Darmowa aplikacja dla słuchaczy szkół policealnych i zaocznych: plan zjazdów, obecności i frekwencja z przedmiotów. Zbudowałem ją sam: PWA w React i aplikacja iOS w React Native na jednym backendzie Supabase.",
       },
       hourflow: {
         name: "HourFlow",
         kicker: "Ewidencja godzin i zarobków, 2026",
-        body: "Liczy godziny, zarobki netto i nadgodziny w okresach rozliczeniowych dla osób na umowie o pracę. Aplikacja webowa w React i aplikacja React Native (Expo) działają na jednym backendzie Supabase. Produkt, UX i kod są moje, a aktualizacje wynikają z opinii użytkowników.",
+        body: "Liczy godziny, zarobki netto i nadgodziny w okresach rozliczeniowych dla osób na umowie o pracę. Aplikacja webowa w React i aplikacja React Native działają na jednym backendzie Supabase. Produkt, UX i kod są moje.",
       },
       repair: {
         name: "Portal Repair & Reuse",
@@ -157,7 +157,7 @@ const pl: Dict = {
       },
       {
         name: "Członek zespołu",
-        text: "W zespole agile dostarczam funkcje w produkcyjnej aplikacji React Native, współpracuję z seniorami i trzymam się zespołowych standardów code review.",
+        text: "W zespole agile dostarczam funkcje w produkcyjnych aplikacjach React Native w różnych projektach, współpracuję z seniorami i trzymam się zespołowych standardów code review.",
         proof: "Iterators Mobile",
       },
     ],
@@ -195,14 +195,14 @@ const pl: Dict = {
         org: "Iterators Mobile",
         when: "od grudnia 2025",
         where: "Warszawa, hybrydowo",
-        text: "Rozwijam funkcje produkcyjnej, wieloplatformowej aplikacji mobilnej w zespole agile. Pracuję z seniorami i trzymam się zespołowych standardów code review i jakości.",
+        text: "Rozwijam funkcje produkcyjnych, wieloplatformowych aplikacji mobilnych w różnych projektach, w zespole agile. Pracuję z seniorami i trzymam się zespołowych standardów code review i jakości.",
       },
       {
         role: "React Developer, freelance",
         org: "Działalność własna",
         when: "od maja 2025",
         where: "Polska, zdalnie",
-        text: "Samodzielnie prowadzę projekty klientów od pierwszej rozmowy do wdrożenia. Dotąd: dwa portale instytucji publicznych, strona kliniki z panelem administracyjnym, dwie strony dla firm B2B z USA i aplikacja mobilna.",
+        text: "Samodzielnie prowadzę projekty klientów od pierwszej rozmowy do wdrożenia: strony, aplikacje webowe i aplikacje mobilne dla klientów z różnych branż.",
       },
       {
         role: "Lead Full Stack Web Developer",
