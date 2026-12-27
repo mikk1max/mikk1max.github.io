@@ -1583,6 +1583,14 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
   }
   .db-cards {
     gap: 6rem;
+    /* every card as tall as the tallest, so a card sliding over another covers it completely */
+    grid-auto-rows: 1fr;
+  }
+  .db-cards > li {
+    display: flex;
+  }
+  .db-cards > li > .db-card {
+    flex: 1;
   }
   .db-card {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
@@ -1593,7 +1601,8 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 }
 /* Pinning only where a whole card fits under the bar: otherwise the lower part of a card would stay
    covered by the next one and could never be reached. Shorter windows get a plain list. */
-@media (min-width: 900px) and (min-height: 700px) {
+@media (min-width: 1280px) and (min-height: 760px),
+  (min-width: 900px) and (max-width: 1279px) and (min-height: 880px) {
   .db-cards > li {
     position: sticky;
     top: calc(var(--bar-h) + 1rem + var(--k) * 1.1rem);
@@ -2059,13 +2068,9 @@ html[lang="uk"] .db {
   background-color: transparent;
   color: var(--ink);
 }
-@media (hover: hover) {
-  .db .db-btn.is-quiet:hover {
-    color: var(--bg);
-  }
-}
+/* Lift has no fill sweep, so a quiet button keeps its ink text on hover and press */
 .db .db-btn.is-quiet:active {
-  color: var(--bg);
+  color: var(--ink);
 }
 /* done: the action went through (for example the e-mail was copied) */
 .db .db-btn.is-done,
@@ -2570,7 +2575,11 @@ html[lang="uk"] .db {
   z-index: 1;
 }
 .db-hero-photo {
-  --lift: clamp(2.5rem, 5vw, 5rem); /* the foot's bottom margin, down to the ticker */
+  --lift: clamp(
+    2.5rem,
+    5vw,
+    5rem
+  ); /* the foot's bottom margin, down to the ticker */
   position: absolute;
   right: 0;
   /* it stands on the ticker: its cut edge is hidden 1.5rem behind it */
@@ -2592,10 +2601,7 @@ html[lang="uk"] .db {
   width: 100%;
   height: auto;
   /* the orange silhouette is a fixed offset straight to the right, in proportion to the portrait (no vertical offset, so nothing shows on the left), so it never swings */
-  filter: drop-shadow(
-    calc(var(--pw, 10rem) * 0.05) 0 0
-      var(--accent)
-  );
+  filter: drop-shadow(calc(var(--pw, 10rem) * 0.05) 0 0 var(--accent));
   transform: translateY(calc(var(--sc) * 12px + 12px));
 }
 /* phones and small tablets: the headline and the buttons need the whole width, so the portrait is left out */
