@@ -86,7 +86,7 @@ html:has(.db) body {
   font-optical-sizing: auto;
   hyphens: auto;
   hyphenate-limit-chars: 8 4 4;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -2904,4 +2904,51 @@ html[lang="uk"] .db {
   .db .db-menu-btn:active {
     transform: none;
   }
+}
+
+/* ---------- language switch: open state stays outlined, long names never push the chevron out ---------- */
+.db .db-lang-btn {
+  gap: 0.5rem;
+  padding-inline: 0.75rem;
+}
+.db .db-lang-btn .db-lang-long,
+.db .db-lang-btn .db-lang-short {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.db .db-lang-btn svg {
+  flex: none;
+  transition: transform var(--t-fast) var(--ease);
+}
+.db .db-lang-btn[aria-expanded="true"] {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+.db .db-lang-btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.db .db-lang-list.is-up {
+  width: 12rem;
+}
+.db .db-rail-tools .db-lang-btn {
+  gap: 0.35rem;
+  padding-inline: 0.6rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- robustness: unusually long words or names never break the layout ---------- */
+.db-w,
+.db-wi {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.db .db-bar .db-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.db-bar-tools,
+.db .db-menu-btn {
+  flex-shrink: 0;
 }
