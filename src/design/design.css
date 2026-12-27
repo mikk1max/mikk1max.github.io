@@ -12,11 +12,6 @@ html:has(.db) {
   --hair: rgb(14 14 15 / 0.2);
   --grid: rgb(14 14 15 / 0.07);
   --shade: rgb(14 14 15 / 0.07);
-  --slab-bg: #e3e3dd;
-  --slab-ink: #0e0e0f;
-  --slab-muted: #55565b;
-  --slab-hair: rgb(14 14 15 / 0.25);
-  --slab-accent-ink: #b92a06;
   --font-display:
     var(--font-b-display), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --font-text:
@@ -43,11 +38,6 @@ html:has(.db) {
     --hair: rgb(236 236 231 / 0.22);
     --grid: rgb(236 236 231 / 0.06);
     --shade: rgb(236 236 231 / 0.07);
-    --slab-bg: #17171a;
-    --slab-ink: #ecece7;
-    --slab-muted: #a3a3a9;
-    --slab-hair: rgb(236 236 231 / 0.22);
-    --slab-accent-ink: #ff7448;
   }
 }
 html[data-theme="dark"]:has(.db) {
@@ -60,11 +50,6 @@ html[data-theme="dark"]:has(.db) {
   --hair: rgb(236 236 231 / 0.22);
   --grid: rgb(236 236 231 / 0.06);
   --shade: rgb(236 236 231 / 0.07);
-  --slab-bg: #17171a;
-  --slab-ink: #ecece7;
-  --slab-muted: #a3a3a9;
-  --slab-hair: rgb(236 236 231 / 0.22);
-  --slab-accent-ink: #ff7448;
 }
 @media (min-width: 1100px) {
   html:has(.db) {
@@ -1564,16 +1549,9 @@ html[data-theme="dark"] .db .theme-btn .i-moon {
 .db #start {
   padding-bottom: clamp(3rem, 6vw, 5.5rem);
 }
-.db #contact {
-  --bg: var(--slab-bg);
-  --ink: var(--slab-ink);
-  --muted: var(--slab-muted);
-  --hair: var(--slab-hair);
-  --accent-ink: var(--slab-accent-ink);
-  color: var(--ink);
-}
+/* the closing section sits on the plain page background, like the rest */
 .db #contact::before {
-  background: var(--slab-bg);
+  background: none;
 }
 
 /* ---------- selected work: sticky cards ---------- */
@@ -2839,9 +2817,7 @@ html[lang="uk"] .db {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 2rem;
-  margin-top: 3rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--hair);
+  margin-top: 1.25rem;
   color: var(--muted);
   font-size: 0.9rem;
 }
@@ -2889,8 +2865,6 @@ html[lang="uk"] .db {
 }
 .db .db-foot-base {
   margin-top: 0;
-  padding-top: 1.25rem;
-  border-top: 3px solid var(--ink);
 }
 
 /* the Menu button follows the same Lift style as the other buttons */
