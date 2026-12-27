@@ -9,7 +9,11 @@ export function generateStaticParams() {
   return langs.map((lang) => ({ lang }));
 }
 
-export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const dict = getDict(lang);
@@ -22,12 +26,30 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         "@id": `${site.url}/#me`,
         name: site.name,
         jobTitle: "React & React Native developer",
+        description: dict.meta.description,
+        image: `${site.url}/me.webp`,
         url: `${site.url}/${lang}/`,
         sameAs: [site.github, site.linkedin],
-        address: { "@type": "PostalAddress", addressLocality: "Warsaw", addressCountry: "PL" },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Warsaw",
+          addressCountry: "PL",
+        },
         knowsLanguage: ["en", "pl", "uk", "ru"],
-        knowsAbout: ["React", "React Native", "Expo", "TypeScript", "Next.js", "Supabase", "Progressive web apps"],
-        worksFor: { "@type": "Organization", name: "Iterators", url: "https://www.iteratorshq.com" },
+        knowsAbout: [
+          "React",
+          "React Native",
+          "Expo",
+          "TypeScript",
+          "Next.js",
+          "Supabase",
+          "Progressive web apps",
+        ],
+        worksFor: {
+          "@type": "Organization",
+          name: "Iterators",
+          url: "https://www.iteratorshq.com",
+        },
       },
       {
         "@type": "ProfessionalService",
@@ -35,14 +57,32 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         url: `${site.url}/${lang}/`,
         provider: { "@id": `${site.url}/#me` },
         areaServed: ["PL", "UA", "EU"],
-        serviceType: ["Website development", "Web app development", "Mobile app development", "Website redesign", "Support and maintenance"],
+        serviceType: [
+          "Website development",
+          "Web app development",
+          "Mobile app development",
+          "Website redesign",
+          "Support and maintenance",
+        ],
       },
-      { "@type": "WebSite", url: `${site.url}/${lang}/`, name: site.name, inLanguage: lang },
+      {
+        "@type": "WebSite",
+        "@id": `${site.url}/#site`,
+        url: `${site.url}/${lang}/`,
+        name: site.name,
+        inLanguage: lang,
+        publisher: { "@id": `${site.url}/#me` },
+      },
     ],
   };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(ld).replace(/</g, "\\u003c"),
+        }}
+      />
       <Home lang={lang as Lang} dict={dict} />
     </>
   );

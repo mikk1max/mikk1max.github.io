@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ThemeScript } from "@/components/ThemeScript";
 import { langs, site } from "@/content/site";
 import "@/app/root.css";
@@ -10,10 +10,24 @@ export function generateStaticParams() {
   return langs.map((lang) => ({ lang }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ecece8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
+  ],
+};
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
   const locale = { en: "en_US", pl: "pl_PL", uk: "uk_UA" }[lang] ?? "en_US";
+  const og = [
+    { url: `/og-${lang}.png`, width: 1200, height: 630, alt: d.meta.title },
+  ];
   return {
     metadataBase: new URL(site.url),
     title: d.meta.title,
@@ -28,10 +42,20 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       url: `/${lang}/`,
       siteName: site.name,
       locale,
+      alternateLocale: Object.values({
+        en: "en_US",
+        pl: "pl_PL",
+        uk: "uk_UA",
+      }).filter((x) => x !== locale),
       type: "website",
-      images: [{ url: "/og.png", width: 1200, height: 630 }],
+      images: og,
     },
-    twitter: { card: "summary_large_image", title: d.meta.title, description: d.meta.description, images: ["/og.png"] },
+    twitter: {
+      card: "summary_large_image",
+      title: d.meta.title,
+      description: d.meta.description,
+      images: og,
+    },
   };
 }
 
