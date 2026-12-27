@@ -203,7 +203,7 @@ const en = {
         text: "I work with clients on my own, from the first call to launch. So far: two public-sector portals, a dental clinic site with an admin panel, two sites for US B2B companies and a mobile app.",
       },
       {
-        role: "Full Stack Web Developer and Team Lead",
+        role: "Lead Full Stack Web Developer",
         org: "NGO Ecological News",
         when: "Feb to Oct 2025",
         where: "Ukraine, remote",

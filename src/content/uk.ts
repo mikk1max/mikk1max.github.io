@@ -205,7 +205,7 @@ const uk: Dict = {
         text: "Самостійно веду проєкти клієнтів від першої розмови до запуску. Наразі: два портали органів влади, сайт клініки з адмінпанеллю, два сайти для B2B-компаній із США і мобільний застосунок.",
       },
       {
-        role: "Full Stack Web Developer і Team Lead",
+        role: "Lead Full Stack Web Developer",
         org: "ГО Ecological News",
         when: "лют. до жовт. 2025",
         where: "Україна, віддалено",

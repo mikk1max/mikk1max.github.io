@@ -205,7 +205,7 @@ const pl: Dict = {
         text: "Samodzielnie prowadzę projekty klientów od pierwszej rozmowy do wdrożenia. Dotąd: dwa portale instytucji publicznych, strona kliniki z panelem administracyjnym, dwie strony dla firm B2B z USA i aplikacja mobilna.",
       },
       {
-        role: "Full Stack Web Developer i Team Lead",
+        role: "Lead Full Stack Web Developer",
         org: "NGO Ecological News",
         when: "lut do paź 2025",
         where: "Ukraina, zdalnie",
