@@ -17,16 +17,17 @@ const display = Sofia_Sans_Condensed({
 // to a Ukrainian eye. The Ukrainian page sets its headlines in a condensed face with standard shapes instead.
 const displayUk = Fira_Sans_Extra_Condensed({
   subsets: ["latin", "cyrillic"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["700", "800"],
   variable: "--font-b-display-uk",
-  display: "block",
-  preload: true,
+  display: "swap",
+  // Only the Ukrainian page uses this face, so the other languages never download it.
+  preload: false,
 });
 
 const text = Golos_Text({
   subsets: ["latin", "latin-ext", "cyrillic"],
   variable: "--font-b-text",
-  display: "block",
+  display: "swap",
   preload: true,
 });
 

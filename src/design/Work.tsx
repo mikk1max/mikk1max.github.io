@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import {
@@ -10,7 +11,10 @@ import {
 } from "@/content/site";
 import { DeviceShowcase } from "@/components/DeviceShowcase";
 import { shots } from "@/content/shots";
-import { ProjectDialog } from "./ProjectDialog";
+// Only needed once a project is opened, so it stays out of the first download.
+const ProjectDialog = dynamic(() =>
+  import("./ProjectDialog").then((m) => m.ProjectDialog),
+);
 import { SectionHead } from "./primitives";
 
 type Open = (id: string, el: HTMLElement) => void;

@@ -57,18 +57,27 @@ export function Split({
       {words.map((w, i) => (
         <span key={i}>
           <span className="db-w">
-            <motion.span
-              className="db-wi"
-              initial={reduce ? false : { y: "118%", opacity: 0 }}
-              {...trigger}
-              transition={{
-                duration: 0.9,
-                ease: [0.2, 0.8, 0.2, 1],
-                delay: delay + i * 0.055,
-              }}
-            >
-              {w}
-            </motion.span>
+            {now ? (
+              <span
+                className="db-wi is-now"
+                style={{ ["--d" as string]: `${delay + i * 0.055}s` }}
+              >
+                {w}
+              </span>
+            ) : (
+              <motion.span
+                className="db-wi"
+                initial={reduce ? false : { y: "118%", opacity: 0 }}
+                {...trigger}
+                transition={{
+                  duration: 0.9,
+                  ease: [0.2, 0.8, 0.2, 1],
+                  delay: delay + i * 0.055,
+                }}
+              >
+                {w}
+              </motion.span>
+            )}
           </span>
           {i < words.length - 1 ? " " : ""}
         </span>
@@ -97,6 +106,18 @@ export function Rise({
         whileInView: { opacity: 1, y: 0 },
         viewport: { once: true, margin: "0px 0px -6% 0px" },
       };
+  // Above the fold the entrance is a CSS animation: the text is in the page from the first byte and
+  // never waits for the scripts, which keeps it out of the way of the largest contentful paint.
+  if (now) {
+    return (
+      <div
+        className={`${className} db-rise-now`}
+        style={{ ["--d" as string]: `${delay}s` }}
+      >
+        {children}
+      </div>
+    );
+  }
   return (
     <motion.div
       className={className}

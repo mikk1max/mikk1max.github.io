@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import {
   motion,
@@ -19,7 +20,10 @@ import {
   type ProjectKind,
 } from "@/content/site";
 import { shots, shotSrc } from "@/content/shots";
-import { ProjectDialog } from "./ProjectDialog";
+// Only needed once a project is opened, so it stays out of the first download.
+const ProjectDialog = dynamic(() =>
+  import("./ProjectDialog").then((m) => m.ProjectDialog),
+);
 import { extra } from "./copy";
 import { useMedia } from "./hooks";
 import { Rule, SectionHead } from "./primitives";
