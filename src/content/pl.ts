@@ -69,7 +69,7 @@ const pl: Dict = {
       },
       frekwencjomat: {
         name: "Frekwencjomat",
-        kicker: "Aplikacja do frekwencji, 2026",
+        kicker: "Aplikacja do śledzenia frekwencji, 2026",
         body: "Darmowa aplikacja dla słuchaczy szkół policealnych i zaocznych: plan zjazdów, zaznaczanie obecności i frekwencja z każdego przedmiotu w godzinach i procentach. Zaprojektowałem i zbudowałem ją sam: aplikacja webowa w React (instalowalna PWA) i aplikacja iOS w React Native na jednym backendzie Supabase.",
       },
       hourflow: {
@@ -89,7 +89,7 @@ const pl: Dict = {
       },
       vitadent: {
         name: "Vitadent",
-        kicker: "Strona kliniki stomatologicznej, 2025–26",
+        kicker: "Strona kliniki stomatologicznej, 2026",
         body: "Strona kliniki stomatologicznej w Warszawie z panelem administracyjnym, w którym zespół sam aktualizuje cennik, galerię i komunikaty. Wersja podglądowa jest publiczna, trwają przygotowania do startu.",
       },
     },
@@ -119,16 +119,16 @@ const pl: Dict = {
       vitadent: { name: "Vitadent", text: "Strona kliniki stomatologicznej z panelem do edycji cennika, galerii i komunikatów." },
       genichesk: { name: "Heniczeska administracja rejonowa", text: "Oficjalny portal rejonowej administracji państwowej na Ukrainie." },
       bilozerka: { name: "Wspólnota Biłozerka", text: "Oficjalna strona wspólnoty terytorialnej w obwodzie chersońskim." },
-      repair: { name: "Portal Naprawa i Ponowne Użycie", text: "Platforma gospodarki obiegu zamkniętego dla organizacji Ecological News, tworzona przez zespół do 10 osób, który prowadziłem." },
-      b2bTrade: { name: "Strona B2B: handel hurtowy", text: "Strona firmowa amerykańskiej firmy handlu hurtowego, zbudowana od zera we współpracy z klientem. Dane klienta są poufne." },
-      b2bFinance: { name: "Strona B2B: finansowanie handlu", text: "Strona firmowa amerykańskiej firmy z branży finansowania handlu, od briefu do startu. Dane klienta są poufne." },
-      rent: { name: "RENT & WEAR", text: "Aplikacja do wypożyczania ubrań w React Native i Firebase, wydana jako build na Androida. Nasza praca inżynierska, zrobiona z jednym innym developerem." },
+      repair: { name: "Portal Repair & Reuse", text: "Platforma gospodarki obiegu zamkniętego dla organizacji Ecological News, tworzona przez zespół do 10 osób, który prowadziłem." },
+      b2bTrade: { name: "Strona B2B: handel hurtowy", text: "Strona amerykańskiej firmy z branży handlu hurtowego, zbudowana od zera we współpracy z klientem. Dane klienta są poufne." },
+      b2bFinance: { name: "Strona B2B: finansowanie handlu", text: "Strona amerykańskiej firmy z branży finansowania handlu, od briefu do wdrożenia. Dane klienta są poufne." },
+      rent: { name: "RENT & WEAR", text: "Aplikacja do wypożyczania ubrań w React Native i Firebase, wydana jako build na Androida. Nasza praca inżynierska, zrealizowana wspólnie z drugim programistą." },
       cv: { name: "CV Generator", text: "Aplikacja MERN do tworzenia CV z uwierzytelnianiem JWT. Projekt uczelniany." },
-      spendy: { name: "Spendy: Money Guard", text: "Aplikacja do kontroli finansów ze stanem w Redux i walidacją formularzy. Projekt zespołowy z bootcampu." },
+      spendy: { name: "Spendy: Money Guard", text: "Aplikacja do kontroli finansów osobistych ze stanem w Redux i walidacją formularzy. Projekt zespołowy z bootcampu." },
       yachtjet: { name: "YachtJet", text: "Landing page czarteru jachtów. Projekt edukacyjny, w którym byłem team leadem." },
       neoblocks: { name: "Neo Blocks", text: "Gra logiczna z klockami na iPhone’a: przeciąganie elementów, punktacja, motywy i interfejs w stylu liquid glass, pokryta testami jednostkowymi." },
       energy: { name: "Your Energy", text: "Aplikacja fitness: ćwiczenia według mięśni, partii ciała lub sprzętu, ulubione i oceny treningów. Projekt zespołowy z bootcampu." },
-      english: { name: "English Excellence", text: "Landing page szkoły angielskiego z cennikiem, nauczycielami i formularzem zgłoszeniowym. Projekt zespołowy z bootcampu." },
+      english: { name: "English Excellence", text: "Landing page szkoły języka angielskiego z cennikiem, nauczycielami i formularzem zgłoszeniowym. Projekt zespołowy z bootcampu." },
       addressbook: { name: "Address Book", text: "Konsolowa aplikacja w Pythonie do kontaktów i notatek, instalowana jako polecenie. Projekt zespołowy z bootcampu." },
       laravel: { name: "Game Store", text: "Sklep internetowy z grami i czatem między użytkownikami, w Laravelu i MySQL. Projekt uczelniany." },
       swift: { name: "Travel Planner", text: "Aplikacja iOS w Swifcie, która zapisuje podróże i ulubione miejsca w Core Data. Projekt edukacyjny." },
@@ -147,7 +147,7 @@ const pl: Dict = {
       },
       {
         name: "Team lead",
-        text: "Prowadziłem do 10 programistów i projektantów przy platformie z publiczną stroną i panelem administracyjnym. Odpowiadałem za decyzje techniczne, koordynację i dowiezienie projektu.",
+        text: "Prowadziłem zespół do 10 programistów i projektantów przy platformie z publiczną stroną i panelem administracyjnym. Odpowiadałem za decyzje techniczne, koordynację i dowiezienie projektu.",
         proof: "Portal Naprawa i Ponowne Użycie, YachtJet",
       },
       {
@@ -181,7 +181,7 @@ const pl: Dict = {
         tags: ["TypeScript", "PWA", "MongoDB", "Supabase"],
       },
       {
-        name: "Czyste przekazanie",
+        name: "Porządne przekazanie projektu",
         text: "Bez uzależnienia ode mnie: przejrzysta struktura, typowany kod i pisemne notatki pozwalają twojemu zespołowi lub kolejnemu programiście przejąć projekt.",
         tags: ["Dokumentacja", "Git", "Code review"],
       },
@@ -193,7 +193,7 @@ const pl: Dict = {
       {
         role: "React Native Developer",
         org: "Iterators Mobile",
-        when: "od gru 2025",
+        when: "od grudnia 2025",
         where: "Warszawa, hybrydowo",
         text: "Rozwijam funkcje produkcyjnej, wieloplatformowej aplikacji mobilnej w zespole agile. Pracuję z seniorami i trzymam się zespołowych standardów code review i jakości.",
       },
@@ -207,9 +207,9 @@ const pl: Dict = {
       {
         role: "Lead Full Stack Web Developer",
         org: "NGO Ecological News",
-        when: "lut do paź 2025",
+        when: "od lutego do października 2025",
         where: "Ukraina, zdalnie",
-        text: "Prowadziłem do 10 programistów i projektantów przy Repair & Reuse Center, platformie gospodarki obiegu zamkniętego. Odpowiadałem za architekturę backendu, frontendu, bazy danych i panelu administracyjnego oraz za koordynację i dowiezienie projektu.",
+        text: "Prowadziłem zespół do 10 programistów i projektantów przy Repair & Reuse Center, platformie gospodarki obiegu zamkniętego. Odpowiadałem za architekturę backendu, frontendu, bazy danych i panelu administracyjnego oraz za koordynację i dowiezienie projektu.",
       },
     ],
   },
@@ -271,13 +271,13 @@ const pl: Dict = {
     universities: {
       title: "Uczelnie",
       items: [
-        { id: "neoversity", name: "Neoversity / WOOLF", detail: "Computer Software Engineering, magister", when: "2025 do 2027" },
-        { id: "lut", name: "Politechnika Lubelska", detail: "Informatyka, inżynier", when: "2021 do 2025" },
+        { id: "neoversity", name: "Neoversity / WOOLF", detail: "Computer Software Engineering, magister", when: "2025–2027" },
+        { id: "lut", name: "Politechnika Lubelska", detail: "Informatyka, inżynier", when: "2021–2025" },
         {
           id: "kai",
-          name: "Kijowski Instytut Lotnictwa",
-          detail: "Cyberbezpieczeństwo, Computer and Software Engineering, licencjat",
-          when: "2021 do 2022",
+          name: "Kijowski Instytut Lotniczy",
+          detail: "Cyberbezpieczeństwo, inżynieria komputerowa i oprogramowania, licencjat",
+          when: "2021–2022",
           moved: "Przeniesienie",
         },
       ],
@@ -296,7 +296,7 @@ const pl: Dict = {
   languages: {
     title: "Języki",
     items: [
-      { name: "Polski", level: "Zawodowy, B2-C1" },
+      { name: "Polski", level: "Zawodowy, B2–C1" },
       { name: "Angielski", level: "Średnio zaawansowany wyższy, B2" },
       { name: "Ukraiński", level: "Ojczysty" },
       { name: "Rosyjski", level: "Biegły" },

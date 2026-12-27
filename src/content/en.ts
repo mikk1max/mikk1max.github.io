@@ -68,7 +68,7 @@ const en = {
       frekwencjomat: {
         name: "Frekwencjomat",
         kicker: "Attendance tracker, 2026",
-        body: "A free app for students of post-secondary and extramural schools: session schedule, attendance marking and attendance per subject in hours and percent. I designed and built it alone: a React web app (installable PWA) and a React Native iOS app on one Supabase backend.",
+        body: "A free app for students of post-secondary and extramural schools: session schedule, attendance marking and attendance per subject in hours and as a percentage. I designed and built it alone: a React web app (installable PWA) and a React Native iOS app on one Supabase backend.",
       },
       hourflow: {
         name: "HourFlow",
@@ -87,7 +87,7 @@ const en = {
       },
       vitadent: {
         name: "Vitadent",
-        kicker: "Dental clinic website, 2025–26",
+        kicker: "Dental clinic website, 2026",
         body: "A website for a dental clinic in Warsaw, with an admin panel where the staff update prices, the gallery and notices themselves. The preview is public while the launch is being prepared.",
       },
     },
@@ -191,14 +191,14 @@ const en = {
       {
         role: "React Native Developer",
         org: "Iterators Mobile",
-        when: "Dec 2025 to now",
+        when: "Dec 2025 to present",
         where: "Warsaw, hybrid",
         text: "I ship features in a production cross-platform mobile app as part of an agile team. I work alongside senior developers and follow the team’s code review and quality standards.",
       },
       {
         role: "React Developer, freelance",
         org: "Independent",
-        when: "May 2025 to now",
+        when: "May 2025 to present",
         where: "Poland, remote",
         text: "I work with clients on my own, from the first call to launch. So far: two public-sector portals, a dental clinic site with an admin panel, two sites for US B2B companies and a mobile app.",
       },
@@ -294,7 +294,7 @@ const en = {
   languages: {
     title: "Languages",
     items: [
-      { name: "Polish", level: "Professional, B2-C1" },
+      { name: "Polish", level: "Professional, B2–C1" },
       { name: "English", level: "Upper-intermediate, B2" },
       { name: "Ukrainian", level: "Native" },
       { name: "Russian", level: "Fluent" },

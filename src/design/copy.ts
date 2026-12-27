@@ -9,6 +9,7 @@ export const extra: Record<
     nav: string;
     projects: string;
     start: string;
+    tools: string;
     statusTip: { live: string; building: string; delivered: string };
     stages: {
       brief: string;
@@ -32,6 +33,7 @@ export const extra: Record<
     nav: "Sections",
     projects: "Projects",
     start: "Pricing",
+    tools: "Tools",
     stages: {
       brief: "Brief",
       design: "Design",
@@ -49,10 +51,11 @@ export const extra: Record<
       delivered:
         "Skończony i przekazany. Nie jest publiczny, więc nie ma czego otworzyć.",
     },
-    built: "Zbudowane w Next.js. Skład: Sofia Sans Condensed i Golos Text.",
+    built: "Zbudowane w Next.js. Kroje pisma: Sofia Sans Condensed i Golos Text.",
     nav: "Sekcje",
     projects: "Projekty",
     start: "Cennik",
+    tools: "Narzędzia",
     stages: {
       brief: "Brief",
       design: "Projekt",
@@ -73,6 +76,7 @@ export const extra: Record<
     nav: "Розділи",
     projects: "Проєкти",
     start: "Ціни",
+    tools: "Інструменти",
     stages: {
       brief: "Бриф",
       design: "Дизайн",

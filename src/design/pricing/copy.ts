@@ -63,7 +63,7 @@ export const text: Record<Lang, Text> = {
     mail: {
       subject: "Quote request",
       hello: "Hello Maksym,",
-      about: "I am interested in",
+      about: "Service I am interested in",
       body: "A few words about my project:",
     },
   },
@@ -84,23 +84,23 @@ export const text: Record<Lang, Text> = {
     rows: {
       website: {
         name: "Strona lub landing page",
-        what: "Przejrzysty układ dla Twojej firmy, do 5 podstron, szybki, działa na telefonach, podstawowe SEO i pomoc przy uruchomieniu.",
-        time: "1 do 2 tygodni",
+        what: "Przejrzysty układ dla twojej firmy, do 5 podstron, szybki, działa na telefonach, podstawowe SEO i pomoc przy uruchomieniu.",
+        time: "1–2 tygodnie",
       },
       redesign: {
         name: "Redesign strony",
         what: "Nowy wygląd istniejącej strony. Treści przechodzą, a stare linki dalej działają.",
-        time: "1 do 3 tygodni",
+        time: "1–3 tygodnie",
       },
       webapp: {
         name: "Aplikacja webowa lub MVP",
         what: "Logowanie, baza danych, panel administracyjny i ekrany, których potrzebują użytkownicy. W razie potrzeby instalowalna jak aplikacja.",
-        time: "4 do 8 tygodni",
+        time: "4–8 tygodni",
       },
       mobile: {
         name: "Aplikacja mobilna",
         what: "Jedna aplikacja na iOS i Androida: projekt, wykonanie, publikacja w sklepach i pierwsze poprawki po starcie.",
-        time: "6 do 12 tygodni",
+        time: "6–12 tygodni",
       },
       support: {
         name: "Wsparcie i drobne poprawki",
@@ -131,27 +131,27 @@ export const text: Record<Lang, Text> = {
     linkedin: "LinkedIn",
     rows: {
       website: {
-        name: "Сайт або лендінг",
+        name: "Сайт або лендинг",
         what: "Чітка структура для вашого бізнесу, до 5 сторінок, швидкий, працює на телефонах, базове SEO і допомога із запуском.",
-        time: "1 до 2 тижнів",
+        time: "1–2 тижні",
       },
       redesign: {
         name: "Редизайн сайту",
         what: "Новий вигляд наявного сайту. Контент переноситься, а старі посилання працюють.",
-        time: "1 до 3 тижнів",
+        time: "1–3 тижні",
       },
       webapp: {
         name: "Вебзастосунок або MVP",
         what: "Вхід, база даних, панель адміністратора й екрани, потрібні користувачам. За потреби встановлюється як застосунок.",
-        time: "4 до 8 тижнів",
+        time: "4–8 тижнів",
       },
       mobile: {
         name: "Мобільний застосунок",
         what: "Один застосунок для iOS і Android: дизайн, розробка, публікація в магазинах і перші виправлення після запуску.",
-        time: "6 до 12 тижнів",
+        time: "6–12 тижнів",
       },
       support: {
-        name: "Підтримка і дрібні правки",
+        name: "Підтримка й дрібні правки",
         what: "Зміни, виправлення помилок, швидкість і доступність наявного сайту чи застосунку. Можливі місячні пакети.",
         time: "За потреби",
       },

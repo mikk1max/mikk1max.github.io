@@ -20,7 +20,7 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dict }) {
     { id: "approach", label: dict.nav.approach },
     { id: "services", label: dict.nav.services },
     { id: "experience", label: dict.nav.experience },
-    { id: "tools", label: dict.stack.title },
+    { id: "tools", label: extra[lang].tools },
     { id: "proof", label: dict.proof.title },
     { id: "education", label: dict.education.title },
     { id: "projects", label: dict.projects.title },
